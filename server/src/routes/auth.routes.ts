@@ -14,7 +14,7 @@ import {
 const router = Router();
 const authController = new AuthController();
 
-router.post('/register', validateRequest(registerSchema), authController.register);
+router.post('/register', sensitiveAuthRateLimiter, validateRequest(registerSchema), authController.register);
 router.post('/login', sensitiveAuthRateLimiter, validateRequest(loginSchema), authController.login);
 router.post('/logout', authenticate, authController.logout);
 router.post('/refresh', authController.refresh);
@@ -30,7 +30,7 @@ router.post(
   validateRequest(resetPasswordSchema),
   authController.resetPassword,
 );
-router.post('/verify-email', validateRequest(verifyEmailSchema), authController.verifyEmail);
+router.post('/verify-email', sensitiveAuthRateLimiter, validateRequest(verifyEmailSchema), authController.verifyEmail);
 router.get('/me', authenticate, authController.getMe);
 
 export default router;

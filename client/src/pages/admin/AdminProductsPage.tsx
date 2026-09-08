@@ -68,6 +68,9 @@ export function AdminProductsPage() {
     basePrice: 0,
     compareAtPrice: 0,
     currency: 'USD',
+    gstRate: 18,
+    isGstIncluded: true,
+    hsnCode: '6203',
     category: '',
     fabricRef: '',
     isCustomizable: true,
@@ -143,6 +146,9 @@ export function AdminProductsPage() {
       basePrice: 890,
       compareAtPrice: 1100,
       currency: 'USD',
+      gstRate: 18,
+      isGstIncluded: true,
+      hsnCode: '6203',
       category: categories[0]?.id || (categories[0] as any)?._id || '',
       fabricRef: fabrics[0]?.id || (fabrics[0] as any)?._id || '',
       isCustomizable: true,
@@ -218,6 +224,9 @@ export function AdminProductsPage() {
       basePrice: product.basePrice || 0,
       compareAtPrice: product.compareAtPrice || 0,
       currency: product.currency || 'USD',
+      gstRate: product.gstRate ?? 18,
+      isGstIncluded: product.isGstIncluded !== false,
+      hsnCode: product.hsnCode || '6203',
       category: catId || '',
       fabricRef: (product as any).fabricRef || '',
       isCustomizable: product.isCustomizable ?? true,
@@ -434,7 +443,7 @@ export function AdminProductsPage() {
         {/* Editor Form Card */}
         <form onSubmit={handleSaveProduct} className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           {/* Editor Navigation Tabs */}
-          <div className="flex items-center border-b border-slate-200/80 bg-slate-50/80 px-6 overflow-x-auto">
+          <div className="flex items-center border-b border-slate-200/80 bg-slate-50/80 px-4 sm:px-6 overflow-x-auto no-scrollbar">
             {[
               { id: 'basic', label: '1. Basic & Pricing', icon: Tag },
               { id: 'images', label: '2. Multi-Media & Images', icon: ImageIcon },
@@ -450,7 +459,7 @@ export function AdminProductsPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`py-4 px-5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 whitespace-nowrap ${
+                  className={`py-3 sm:py-4 px-3.5 sm:px-5 text-xs font-bold transition-all border-b-2 flex items-center gap-2 whitespace-nowrap ${
                     isActive
                       ? 'border-amber-600 text-amber-900 bg-white shadow-2xs'
                       : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/50'
@@ -463,7 +472,7 @@ export function AdminProductsPage() {
             })}
           </div>
 
-          <div className="p-8 space-y-6">
+          <div className="p-4 sm:p-6 lg:p-8 3xl:p-10 space-y-6">
             {/* TAB 1: BASIC & PRICING */}
             {activeTab === 'basic' && (
               <div className="space-y-6">
@@ -524,6 +533,57 @@ export function AdminProductsPage() {
                       { value: 'GBP', label: 'GBP (£)' },
                     ]}
                   />
+                </div>
+
+                {/* GST & HSN Configuration Section */}
+                <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-200/80 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                        Goods & Services Tax (GST) & HSN Compliance
+                      </h4>
+                      <p className="text-xs text-amber-700/80 mt-0.5">
+                        Configure statutory tax rates and itemized classification for compliant invoices
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-mono bg-amber-200/60 text-amber-900 px-2 py-0.5 rounded font-bold">
+                      INVOICE APPLICABLE
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                    <Select
+                      label="GST Tax Rate (%) *"
+                      value={String(formData.gstRate)}
+                      onChange={(e) => setFormData({ ...formData, gstRate: parseFloat(e.target.value) || 0 })}
+                      options={[
+                        { value: '0', label: '0% — Tax Exempt' },
+                        { value: '5', label: '5% — Standard Textiles' },
+                        { value: '12', label: '12% — Tailored Apparel' },
+                        { value: '18', label: '18% — Bespoke Suits / Luxury (Standard)' },
+                        { value: '28', label: '28% — Premium Accessories / Super Luxury' },
+                      ]}
+                    />
+
+                    <Input
+                      label="HSN / SAC Code *"
+                      value={formData.hsnCode}
+                      onChange={(e) => setFormData({ ...formData, hsnCode: e.target.value })}
+                      placeholder="e.g. 6203 for suits, 6205 for shirts"
+                    />
+
+                    <div className="flex items-center h-10 pb-1">
+                      <label className="flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={formData.isGstIncluded}
+                          onChange={(e) => setFormData({ ...formData, isGstIncluded: e.target.checked })}
+                          className="w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500"
+                        />
+                        <span>Base Price Includes GST (Tax-Inclusive MRP)</span>
+                      </label>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -95,6 +95,12 @@ const AdminBlogsPage = lazy(() =>
 const AdminAuditLogsPage = lazy(() =>
   import('./pages/admin/AdminAuditLogsPage').then((m) => ({ default: m.AdminAuditLogsPage })),
 );
+const AdminEmailCenterPage = lazy(() =>
+  import('./pages/admin/AdminEmailCenterPage').then((m) => ({ default: m.AdminEmailCenterPage })),
+);
+const AdminRolesPage = lazy(() =>
+  import('./pages/admin/AdminRolesPage').then((m) => ({ default: m.AdminRolesPage })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -167,6 +173,8 @@ function AppRoutes() {
                   <Route path="customizations" element={<AdminCustomizationPage />} />
                   <Route path="orders" element={<AdminOrdersPage />} />
                   <Route path="customers" element={<AdminCustomersPage />} />
+                  <Route path="emails" element={<AdminEmailCenterPage />} />
+                  <Route path="roles" element={<AdminRolesPage />} />
                   <Route path="coupons" element={<AdminCouponsPage />} />
                   <Route path="content" element={<AdminContentPage />} />
                   <Route path="blogs" element={<AdminBlogsPage />} />

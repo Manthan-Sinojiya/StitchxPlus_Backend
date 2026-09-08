@@ -94,23 +94,23 @@ export const BlogPage: React.FC = () => {
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Sartorial Masterclasses</span>
               </Badge>
-              <h1 className="text-4xl sm:text-5xl font-bold font-serif text-charcoal-950">
+              <h1 className="text-3xl sm:text-5xl 3xl:text-6xl font-bold font-serif text-charcoal-950">
                 The Atelier Journal
               </h1>
-              <p className="text-sm text-charcoal-600 max-w-2xl leading-relaxed font-light">
+              <p className="text-sm 3xl:text-base text-charcoal-600 max-w-2xl leading-relaxed font-light">
                 Curated insights on bespoke tailoring, Italian wool craftsmanship, formal eveningwear, and modern elegance.
               </p>
             </div>
 
             {/* Live Search */}
-            <div className="w-full md:w-80 relative">
+            <div className="w-full md:w-80 3xl:w-96 relative">
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-charcoal-400 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search articles, fabric guides, tags..."
-                className="w-full bg-white border border-charcoal-200/80 focus:border-bronze-500 rounded-full text-xs py-2.5 pl-10 pr-9 text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:ring-2 focus:ring-bronze-500/20 shadow-xs transition-all"
+                className="w-full bg-white border border-charcoal-200/80 focus:border-bronze-500 rounded-full text-xs 3xl:text-sm py-2.5 3xl:py-3 pl-10 pr-9 text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:ring-2 focus:ring-bronze-500/20 shadow-xs transition-all"
               />
               {searchQuery && (
                 <button
@@ -126,14 +126,14 @@ export const BlogPage: React.FC = () => {
         </div>
 
         {/* Category Filters Bar */}
-        <div className="bg-white border border-charcoal-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div className="bg-white border border-charcoal-200/80 rounded-2xl p-3 sm:p-5 shadow-xs">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-bold text-charcoal-700 mr-2">Category:</span>
             {BLOG_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-charcoal-950 text-white shadow-xs'
                     : 'bg-cream-50 text-charcoal-700 border border-charcoal-200/80 hover:bg-cream-100 hover:text-charcoal-950'
@@ -148,7 +148,7 @@ export const BlogPage: React.FC = () => {
         {/* Main Content Area */}
         <div className="space-y-12">
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 gap-6 sm:gap-8">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="space-y-4 bg-white p-6 rounded-3xl border border-charcoal-200/60">
                   <Skeleton className="h-48 w-full rounded-2xl" />
@@ -170,7 +170,7 @@ export const BlogPage: React.FC = () => {
               {/* Featured Article Card */}
               {featuredBlog && (
                 <div className="group relative rounded-3xl overflow-hidden bg-white border border-charcoal-200/80 shadow-lg hover:shadow-2xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-0">
-                  <div className="lg:col-span-7 relative h-72 lg:h-auto min-h-[340px] overflow-hidden bg-charcoal-900">
+                  <div className="lg:col-span-7 relative h-64 sm:h-72 lg:h-auto min-h-[300px] sm:min-h-[340px] overflow-hidden bg-charcoal-900">
                     <img
                       src={
                         featuredBlog.image ||
@@ -187,7 +187,7 @@ export const BlogPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+                  <div className="lg:col-span-5 p-5 sm:p-8 lg:p-10 3xl:p-12 flex flex-col justify-between space-y-6">
                     <div className="space-y-4">
                       <div className="flex items-center gap-3 text-xs text-bronze-700 font-semibold">
                         <span className="bg-bronze-50 px-2.5 py-1 rounded-full border border-bronze-200/80">
@@ -200,12 +200,12 @@ export const BlogPage: React.FC = () => {
                       </div>
 
                       <Link to={`/blog/${featuredBlog.slug}`}>
-                        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-charcoal-950 group-hover:text-bronze-700 transition-colors leading-snug">
+                        <h2 className="text-2xl sm:text-3xl 3xl:text-4xl font-serif font-bold text-charcoal-950 group-hover:text-bronze-700 transition-colors leading-snug">
                           {featuredBlog.title}
                         </h2>
                       </Link>
 
-                      <p className="text-sm text-charcoal-600 line-clamp-3 leading-relaxed font-light">
+                      <p className="text-sm 3xl:text-base text-charcoal-600 line-clamp-3 leading-relaxed font-light">
                         {featuredBlog.excerpt}
                       </p>
                     </div>
@@ -231,11 +231,11 @@ export const BlogPage: React.FC = () => {
               {/* Remaining Articles Grid */}
               {remainingBlogs.length > 0 && (
                 <div className="space-y-6">
-                  <h3 className="text-2xl font-serif font-bold text-charcoal-950 border-b border-charcoal-200/80 pb-3">
+                  <h3 className="text-2xl 3xl:text-3xl font-serif font-bold text-charcoal-950 border-b border-charcoal-200/80 pb-3">
                     Recent Articles
                   </h3>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 4k:grid-cols-5 gap-6 sm:gap-8">
                     {remainingBlogs.map((post) => (
                       <Link
                         key={post.id || post._id}

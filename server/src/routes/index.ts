@@ -15,6 +15,8 @@ import contentRoutes from './content.routes.js';
 import adminContentRoutes from './adminContent.routes.js';
 import blogRoutes from './blog.routes.js';
 
+import roleRoutes from './role.routes.js';
+
 const router = Router();
 
 router.use('/health', healthRoutes);
@@ -29,6 +31,8 @@ router.use('/checkout', checkoutRoutes);
 router.use('/payments', paymentRoutes);
 router.use('/orders', orderRoutes);
 router.use('/blogs', blogRoutes);
+router.use('/roles', roleRoutes);
+router.use('/admin/roles', roleRoutes);
 router.use('/admin/content', adminContentRoutes);
 router.use('/admin', adminRoutes);
 router.use('/', contentRoutes);
@@ -46,12 +50,13 @@ v1Router.use('/checkout', checkoutRoutes);
 v1Router.use('/payments', paymentRoutes);
 v1Router.use('/orders', orderRoutes);
 v1Router.use('/blogs', blogRoutes);
+v1Router.use('/roles', roleRoutes);
+v1Router.use('/admin/roles', roleRoutes);
 v1Router.use('/admin/content', adminContentRoutes);
 v1Router.use('/admin', adminRoutes);
 v1Router.use('/health', healthRoutes);
 v1Router.use('/', contentRoutes);
 
 router.use('/v1', v1Router);
-
 
 export default router;

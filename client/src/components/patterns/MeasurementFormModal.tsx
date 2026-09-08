@@ -142,6 +142,7 @@ export function MeasurementFormModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
+      maxWidth="3xl"
       title={patternToEdit ? 'Edit Measurement Profile' : 'Create Measurement Profile'}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -175,7 +176,7 @@ export function MeasurementFormModal({
             </h4>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
             {(
               [
                 ['height', 'Height (Total)'],
@@ -224,7 +225,7 @@ export function MeasurementFormModal({
             </h4>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
             {(
               [
                 ['trouserWaist', 'Trouser Waist'],
@@ -261,7 +262,7 @@ export function MeasurementFormModal({
         </div>
 
         {/* Submit Actions */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-navy-100">
+        <div className="flex flex-col-reverse xs:flex-row items-stretch xs:items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-navy-100">
           <Button type="button" variant="outline" onClick={onClose}>
             Cancel
           </Button>

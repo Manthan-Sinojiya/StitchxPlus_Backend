@@ -64,10 +64,76 @@ export const authorize = (...allowedRoles: UserRole[]) => {
       return next(new AppError('Authentication required.', 401));
     }
 
-    if (!allowedRoles.includes(req.user.role)) {
+    const userRole = (req.user.role || '').toUpperCase();
+    const upperAllowed = allowedRoles.map((r) => r.toUpperCase());
+
+    // Super Admin or Admin always satisfies admin-level authorization
+    if (upperAllowed.includes('ADMIN') && (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN')) {
+      return next();
+    }
+
+    if (!upperAllowed.includes(userRole)) {
       return next(new AppError(`Forbidden. Access requires one of: ${allowedRoles.join(', ')}`, 403));
     }
 
     next();
   };
 };
+
+/**
+ * Granular tab & resource permission middleware for dynamic RBAC
+ */
+export const requirePermission = (permission: string) => {
+  return async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
+    if (!req.user) {
+      return next(new AppError('Authentication required.', 401));
+    }
+
+    const userRole = (req.user.role || '').toUpperCase();
+    if (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN') {
+      return next();
+    }
+
+    try {
+      const { UserModel } = await import('../models/user.model.js');
+      const { RoleModel } = await import('../models/role.model.js');
+
+      const user = await UserModel.findById(req.user.userId).exec();
+      if (!user) {
+        return next(new AppError('User not found.', 401));
+      }
+
+      const normalizedPermission = permission.toLowerCase().replace(/-/g, '_');
+      const userPermissions = (user.customPermissions || []).map((p: string) => p.toLowerCase().replace(/-/g, '_'));
+
+      if (userPermissions.includes(normalizedPermission)) {
+        return next();
+      }
+
+      const roleSlug = (user.role || '').toLowerCase().trim().replace(/[^a-z0-9_]/g, '_');
+      const roleDoc = await RoleModel.findOne({ slug: roleSlug }).exec();
+
+      if (roleDoc) {
+        const rolePermissions = (roleDoc.permissions || []).map((p: string) => p.toLowerCase().replace(/-/g, '_'));
+        if (rolePermissions.includes(normalizedPermission)) {
+          return next();
+        }
+      }
+
+      // Default baseline permissions for standard STAFF role
+      if (userRole === 'STAFF' && ['orders', 'customers', 'emails'].includes(normalizedPermission)) {
+        return next();
+      }
+
+      return next(
+        new AppError(
+          `Forbidden: You do not have the required '${permission}' permission to perform this action.`,
+          403,
+        ),
+      );
+    } catch (err) {
+      next(err);
+    }
+  };
+};
+

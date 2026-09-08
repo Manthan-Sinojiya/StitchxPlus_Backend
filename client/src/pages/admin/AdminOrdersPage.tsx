@@ -1,25 +1,36 @@
 import { useState, useEffect } from 'react';
-import { Search, Eye, Filter, ShoppingBag } from 'lucide-react';
+import { Search, Eye, Filter, ShoppingBag, FileText } from 'lucide-react';
 import { Button, Input, Select, Modal, useToast, Loader, Pagination } from '../../components/ui';
 import { adminService } from '../../services/adminService';
+import { InvoiceModal } from '../../components/invoice/InvoiceModal';
 
 export function AdminOrdersPage() {
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
   const [selectedOrder, setSelectedOrder] = useState<any | null>(null);
+  const [invoiceOrderNumber, setInvoiceOrderNumber] = useState<string | null>(null);
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [newStatus, setNewStatus] = useState('PROCESSING');
   const [trackingNumber, setTrackingNumber] = useState('');
   const { toast } = useToast();
 
-  const fetchOrders = async () => {
+  // Debounce search query to prevent unnecessary API calling on every keystroke
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  const fetchOrders = async (searchTerm = debouncedSearch) => {
     try {
       setLoading(true);
-      const res = await adminService.getOrders({ status: statusFilter, search, limit: 50 });
+      const res = await adminService.getOrders({ status: statusFilter, search: searchTerm, limit: 50 });
       setOrders(res.orders || []);
     } catch (_err) {
       toast('error', 'Error', 'Failed to load order pipeline.');
@@ -29,13 +40,14 @@ export function AdminOrdersPage() {
   };
 
   useEffect(() => {
-    fetchOrders();
+    fetchOrders(debouncedSearch);
     setCurrentPage(1);
-  }, [statusFilter, search]);
+  }, [statusFilter, debouncedSearch]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    fetchOrders();
+    setDebouncedSearch(search);
+    fetchOrders(search);
   };
 
   const openOrderDetail = (order: any) => {
@@ -128,7 +140,7 @@ export function AdminOrdersPage() {
         </div>
       ) : (
         <>
-          <div className="bg-white rounded-2xl border border-slate-200/80 overflow-x-auto shadow-xs">
+          <div className="bg-white rounded-2xl border border-slate-200/80 overflow-x-auto shadow-xs table-responsive">
             <table className="w-full text-left text-xs min-w-[700px]">
               <thead className="bg-slate-50 text-slate-600 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200/80">
                 <tr>
@@ -161,14 +173,25 @@ export function AdminOrdersPage() {
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-right">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => openOrderDetail(o)}
-                            leftIcon={<Eye className="w-3.5 h-3.5" />}
-                          >
-                            View / Manage
-                          </Button>
+                          <div className="flex items-center justify-end gap-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => setInvoiceOrderNumber(o.orderNumber)}
+                              className="border-slate-200 text-slate-700 hover:bg-slate-100"
+                              leftIcon={<FileText className="w-3.5 h-3.5 text-amber-700" />}
+                            >
+                              Invoice
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => openOrderDetail(o)}
+                              leftIcon={<Eye className="w-3.5 h-3.5" />}
+                            >
+                              View / Manage
+                            </Button>
+                          </div>
                         </td>
                       </tr>
                     );
@@ -206,7 +229,7 @@ export function AdminOrdersPage() {
         isOpen={!!selectedOrder}
         onClose={() => setSelectedOrder(null)}
         title={`Manage Order #${selectedOrder?.orderNumber}`}
-        maxWidth="2xl"
+        maxWidth="3xl"
       >
         {selectedOrder && (
           <div className="space-y-6 text-xs text-slate-900 font-sans max-h-[80vh] overflow-y-auto pr-1">
@@ -239,7 +262,15 @@ export function AdminOrdersPage() {
                 />
               </div>
 
-              <div className="pt-2 flex justify-end">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setInvoiceOrderNumber(selectedOrder.orderNumber)}
+                  leftIcon={<FileText className="w-4 h-4 text-amber-700" />}
+                >
+                  Generate Tax Invoice
+                </Button>
                 <Button variant="gold" size="sm" isLoading={updatingStatus} onClick={handleUpdateStatus}>
                   Update Order Status & Dispatch Email
                 </Button>
@@ -404,6 +435,14 @@ export function AdminOrdersPage() {
           </div>
         )}
       </Modal>
+
+      {invoiceOrderNumber && (
+        <InvoiceModal
+          isOpen={!!invoiceOrderNumber}
+          onClose={() => setInvoiceOrderNumber(null)}
+          orderIdOrNumber={invoiceOrderNumber}
+        />
+      )}
     </div>
   );
 }

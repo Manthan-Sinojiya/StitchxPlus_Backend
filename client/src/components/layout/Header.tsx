@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ShoppingBag,
   Search,
@@ -15,6 +15,7 @@ import {
   Tag,
   Palette,
   ArrowRight,
+  Heart,
 } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useCartStore } from '../../store/useCartStore';
@@ -47,11 +48,11 @@ const KNOWN_COLORS = [
 
 export function Header() {
   const navigate = useNavigate();
-  const location = useLocation();
   const { cart, openCart, fetchCart } = useCartStore();
   const { user, isAuthenticated, clearAuth } = useAuthStore();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
@@ -68,11 +69,15 @@ export function Header() {
   const [announcement, setAnnouncement] = useState<CMSAnnouncement | null>(null);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
+  const mobileSearchContainerRef = useRef<HTMLDivElement>(null);
 
   // Click outside to close search suggestions
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      const insideDesktop = searchContainerRef.current && searchContainerRef.current.contains(target);
+      const insideMobile = mobileSearchContainerRef.current && mobileSearchContainerRef.current.contains(target);
+      if (!insideDesktop && !insideMobile) {
         setIsSearchFocused(false);
       }
     };
@@ -165,7 +170,7 @@ export function Header() {
 
   useEffect(() => {
     fetchNavData();
-  }, [fetchNavData, location.pathname]);
+  }, [fetchNavData]);
 
   useEffect(() => {
     const handleCmsUpdate = () => {
@@ -184,6 +189,7 @@ export function Header() {
     if (searchQuery.trim()) {
       navigate(`/collections?search=${encodeURIComponent(searchQuery.trim())}`);
       setIsSearchFocused(false);
+      setIsMobileSearchOpen(false);
       setIsMobileMenuOpen(false);
     }
   };
@@ -191,6 +197,7 @@ export function Header() {
   const handleCategoryClick = (catSlug: string) => {
     navigate(`/collections?category=${encodeURIComponent(catSlug)}`);
     setIsSearchFocused(false);
+    setIsMobileSearchOpen(false);
     setIsMobileMenuOpen(false);
     setSearchQuery('');
   };
@@ -198,6 +205,7 @@ export function Header() {
   const handleFabricClick = (fabricName: string) => {
     navigate(`/collections?search=${encodeURIComponent(fabricName)}`);
     setIsSearchFocused(false);
+    setIsMobileSearchOpen(false);
     setIsMobileMenuOpen(false);
     setSearchQuery('');
   };
@@ -205,6 +213,7 @@ export function Header() {
   const handleColorClick = (colorName: string) => {
     navigate(`/collections?search=${encodeURIComponent(colorName)}`);
     setIsSearchFocused(false);
+    setIsMobileSearchOpen(false);
     setIsMobileMenuOpen(false);
     setSearchQuery('');
   };
@@ -300,6 +309,290 @@ export function Header() {
     ];
   }
 
+  const renderSearchDropdown = (isMobile = false) => (
+    <div
+      className={
+        isMobile
+          ? 'mt-2 bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-3.5 z-50 animate-fade-in space-y-3 max-h-[65vh] overflow-y-auto w-full'
+          : 'absolute left-0 right-0 top-11 bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-3.5 z-50 animate-fade-in space-y-3 min-w-[280px] sm:min-w-[340px] max-w-[calc(100vw-2rem)]'
+      }
+    >
+      {/* Filter Tabs when query is active */}
+      {searchQuery.trim() && (
+        <div className="flex items-center gap-1 border-b border-slate-100 pb-2 overflow-x-auto text-[11px] font-bold">
+          <button
+            type="button"
+            onClick={() => setActiveTab('all')}
+            className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+              activeTab === 'all'
+                ? 'bg-slate-950 text-amber-400'
+                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            All ({totalResultsCount})
+          </button>
+          {productResults.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('products')}
+              className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
+                activeTab === 'products'
+                  ? 'bg-slate-950 text-amber-400'
+                  : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              Products ({productResults.length})
+            </button>
+          )}
+          {categoryResults.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('categories')}
+              className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
+                activeTab === 'categories'
+                  ? 'bg-slate-950 text-amber-400'
+                  : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              Categories ({categoryResults.length})
+            </button>
+          )}
+          {fabricResults.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('fabrics')}
+              className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
+                activeTab === 'fabrics'
+                  ? 'bg-slate-950 text-amber-400'
+                  : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              Fabrics ({fabricResults.length})
+            </button>
+          )}
+          {colorResults.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('colors')}
+              className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
+                activeTab === 'colors'
+                  ? 'bg-slate-950 text-amber-400'
+                  : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              Colors ({colorResults.length})
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Autocomplete Results Container */}
+      {searching ? (
+        <div className="py-5 text-center text-xs text-slate-500 font-medium flex items-center justify-center gap-2">
+          <div className="w-3.5 h-3.5 border-2 border-amber-600 border-t-transparent rounded-full animate-spin" />
+          Searching atelier catalog...
+        </div>
+      ) : totalResultsCount > 0 && searchQuery.trim() ? (
+        <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
+          {/* CATEGORIES */}
+          {(activeTab === 'all' || activeTab === 'categories') && categoryResults.length > 0 && (
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest px-2 flex items-center gap-1.5">
+                <Tag className="w-3 h-3 text-amber-600" />
+                Categories ({categoryResults.length})
+              </div>
+              <div className="grid grid-cols-1 gap-1">
+                {categoryResults.map((cat: any) => (
+                  <button
+                    key={cat.slug || cat.id || cat._id}
+                    type="button"
+                    onClick={() => handleCategoryClick(cat.slug)}
+                    className="w-full text-left flex items-center justify-between p-2 hover:bg-amber-50/70 rounded-xl transition-colors group cursor-pointer border border-transparent hover:border-amber-200/60"
+                  >
+                    <div className="min-w-0">
+                      <h5 className="text-xs font-bold text-slate-900 group-hover:text-amber-800 transition-colors">
+                        {cat.name}
+                      </h5>
+                      {cat.description && (
+                        <p className="text-[10px] text-slate-500 truncate">{cat.description}</p>
+                      )}
+                    </div>
+                    <span className="text-[10px] font-bold text-amber-700 bg-amber-100/60 px-2 py-0.5 rounded-full shrink-0">
+                      Category →
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* FABRICS */}
+          {(activeTab === 'all' || activeTab === 'fabrics') && fabricResults.length > 0 && (
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest px-2 flex items-center gap-1.5">
+                <Scissors className="w-3 h-3 text-amber-600" />
+                Fabrics & Composition ({fabricResults.length})
+              </div>
+              <div className="grid grid-cols-1 gap-1">
+                {fabricResults.map((fab) => (
+                  <button
+                    key={fab.name}
+                    type="button"
+                    onClick={() => handleFabricClick(fab.name)}
+                    className="w-full text-left flex items-center justify-between p-2 hover:bg-amber-50/70 rounded-xl transition-colors group cursor-pointer border border-transparent hover:border-amber-200/60"
+                  >
+                    <div>
+                      <h5 className="text-xs font-bold text-slate-900 group-hover:text-amber-800 transition-colors">
+                        {fab.name}
+                      </h5>
+                      <span className="text-[10px] text-slate-500 font-medium">{fab.composition} • {fab.origin}</span>
+                    </div>
+                    <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full shrink-0">
+                      Fabric →
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* COLORS */}
+          {(activeTab === 'all' || activeTab === 'colors') && colorResults.length > 0 && (
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest px-2 flex items-center gap-1.5">
+                <Palette className="w-3 h-3 text-amber-600" />
+                Color Shades ({colorResults.length})
+              </div>
+              <div className="flex flex-wrap gap-1.5 px-1 pt-1">
+                {colorResults.map((col) => (
+                  <button
+                    key={col.name}
+                    type="button"
+                    onClick={() => handleColorClick(col.name)}
+                    className="flex items-center gap-2 px-2.5 py-1.5 bg-slate-50 hover:bg-amber-100/70 border border-slate-200 rounded-xl transition-colors cursor-pointer text-xs font-bold text-slate-800"
+                  >
+                    <span
+                      className="w-3.5 h-3.5 rounded-full border border-black/20 shadow-xs"
+                      style={{ backgroundColor: col.hex }}
+                    />
+                    <span>{col.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* PRODUCTS */}
+          {(activeTab === 'all' || activeTab === 'products') && productResults.length > 0 && (
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest px-2 flex items-center gap-1.5">
+                <ShoppingBag className="w-3 h-3 text-amber-600" />
+                Products & Garments ({productResults.length})
+              </div>
+              <div className="space-y-1">
+                {productResults.map((prod) => {
+                  const prodId = prod._id || prod.id;
+                  const prodSlug = prod.slug || prodId;
+                  const imgUrl = (Array.isArray(prod.images) ? (typeof prod.images[0] === 'string' ? prod.images[0] : prod.images[0]?.url) : null) || '/images/hero/suit1.jpg';
+                  const catName = typeof prod.category === 'object' ? prod.category?.name : prod.category;
+
+                  return (
+                    <Link
+                      key={prodId}
+                      to={`/products/${prodSlug}`}
+                      onClick={() => {
+                        setIsSearchFocused(false);
+                        setIsMobileSearchOpen(false);
+                        setSearchQuery('');
+                      }}
+                      className="flex items-center gap-3 p-2 hover:bg-amber-50/70 rounded-xl transition-colors group cursor-pointer border border-transparent hover:border-amber-200/60"
+                    >
+                      <div className="w-10 h-12 bg-slate-100 rounded-lg overflow-hidden shrink-0 border border-slate-200/80">
+                        <img
+                          src={imgUrl}
+                          alt={prod.name}
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform"
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        {catName && (
+                          <span className="text-[9px] font-mono font-bold uppercase text-amber-700 block">
+                            {catName}
+                          </span>
+                        )}
+                        <h4 className="text-xs font-bold font-serif text-slate-900 truncate group-hover:text-amber-700 transition-colors">
+                          {prod.name}
+                        </h4>
+                        <span className="text-[11px] font-bold text-slate-950">
+                          ${prod.basePrice?.toFixed(2)}
+                        </span>
+                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={handleSearchSubmit}
+            className="w-full text-center text-xs font-bold text-amber-700 hover:text-amber-800 py-2.5 bg-amber-50/80 rounded-xl transition-colors cursor-pointer mt-2 border border-amber-200/60"
+          >
+            View All Search Results for &ldquo;{searchQuery}&rdquo; →
+          </button>
+        </div>
+      ) : searchQuery.trim() ? (
+        <div className="py-4 text-center text-xs text-slate-500 font-medium">
+          No matching products, categories, fabrics, or colors found for &ldquo;{searchQuery}&rdquo;
+        </div>
+      ) : (
+        <div className="py-2 text-[11px] text-slate-500 font-medium px-1 space-y-3">
+          <div className="space-y-1.5">
+            <span className="text-slate-400 font-semibold block text-[10px] uppercase tracking-wider font-mono">Popular Categories:</span>
+            <div className="flex flex-wrap gap-1.5">
+              {(categories.length > 0 ? categories : [
+                { name: 'Bespoke Suits', slug: 'bespoke-suits' },
+                { name: 'Tuxedos & Formal', slug: 'tuxedos-formal' },
+                { name: 'Blazers & Jackets', slug: 'blazers-jackets' },
+                { name: 'Dress Shirts', slug: 'dress-shirts' },
+              ]).slice(0, 4).map((cat: any) => (
+                <button
+                  key={cat.slug || cat.name}
+                  type="button"
+                  onClick={() => handleCategoryClick(cat.slug)}
+                  className="px-2.5 py-1 bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 font-semibold rounded-lg transition-colors cursor-pointer text-[11px]"
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <span className="text-slate-400 font-semibold block text-[10px] uppercase tracking-wider font-mono">Luxury Fabrics & Colors:</span>
+            <div className="flex flex-wrap gap-1.5">
+              {['Italian Wool', 'Silk Satin', 'Cashmere', 'Navy Blue', 'Emerald'].map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery(tag);
+                    setIsSearchFocused(true);
+                  }}
+                  className="px-2 py-0.5 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold rounded-md transition-colors cursor-pointer text-[11px]"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-charcoal-200/80 text-charcoal-950 transition-all shadow-subtle">
       {/* Top Announcement Bar */}
@@ -316,33 +609,46 @@ export function Header() {
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 relative">
-        {/* Mobile Hamburger Menu Toggle */}
-        <button
-          onClick={() => setIsMobileMenuOpen(true)}
-          className="lg:hidden text-charcoal-700 hover:text-charcoal-950 p-2 rounded-xl hover:bg-cream-100 transition-colors"
-          aria-label="Open mobile navigation"
-        >
-          <Menu className="w-6 h-6" />
-        </button>
+      <div className="max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-3 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 h-18 sm:h-20 3xl:h-24 flex items-center justify-between gap-2 sm:gap-4 relative">
+        {/* Mobile Hamburger & Quick Search Button */}
+        <div className="flex items-center gap-0.5 lg:hidden">
+          <button
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="text-charcoal-700 hover:text-charcoal-950 p-2 rounded-xl hover:bg-cream-100 transition-colors"
+            aria-label="Open mobile navigation"
+          >
+            <Menu className="w-6 h-6" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileSearchOpen((prev) => !prev);
+              setIsSearchFocused(true);
+            }}
+            className="text-charcoal-700 hover:text-charcoal-950 p-2 rounded-xl hover:bg-cream-100 transition-colors"
+            aria-label="Quick mobile search"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+        </div>
 
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="w-10 h-10 rounded-xl bg-charcoal-950 flex items-center justify-center text-bronze-400 shadow-card group-hover:scale-105 transition-transform">
-            <Scissors className="w-5 h-5 fill-current" />
+        <Link to="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-charcoal-950 flex items-center justify-center text-bronze-400 shadow-card group-hover:scale-105 transition-transform">
+            <Scissors className="w-4.5 h-4.5 sm:w-5 sm:h-5 fill-current" />
           </div>
           <div className="flex flex-col">
-            <span className="font-heading font-extrabold text-xl tracking-tight text-charcoal-950 flex items-center gap-1">
+            <span className="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-charcoal-950 flex items-center gap-1">
               Stitchx<span className="text-bronze-600 font-normal">Plus</span>
             </span>
-            <span className="text-[10px] uppercase tracking-widest text-charcoal-500 font-semibold -mt-1">
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-charcoal-500 font-semibold -mt-1">
               Bespoke Menswear
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal-700 h-20">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 3xl:gap-8 4k:gap-10 text-sm 3xl:text-base font-medium text-charcoal-700 h-20 3xl:h-24">
           {navItems.map((item) => {
             const hasColumns = item.columns && item.columns.length > 0;
             const hasChildren = (item.children && item.children.length > 0) || hasColumns;
@@ -473,7 +779,7 @@ export function Header() {
         </nav>
 
         {/* IN-BUILT INLINE SEARCH BAR IN NAVBAR WITH AUTOCOMPLETE POPOVER */}
-        <div ref={searchContainerRef} className="hidden sm:block flex-1 max-w-xs md:max-w-sm lg:max-w-md relative">
+        <div ref={searchContainerRef} className="hidden sm:block flex-1 max-w-xs md:max-w-sm lg:max-w-md 3xl:max-w-lg relative">
           <form onSubmit={handleSearchSubmit} className="relative flex items-center w-full">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-charcoal-400 pointer-events-none" />
             <input
@@ -499,287 +805,11 @@ export function Header() {
           </form>
 
           {/* Autocomplete Dropdown Popover */}
-          {isSearchFocused && (
-            <div className="absolute left-0 right-0 top-11 bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-3.5 z-50 animate-fade-in space-y-3 min-w-[340px]">
-              {/* Filter Tabs when query is active */}
-              {searchQuery.trim() && (
-                <div className="flex items-center gap-1 border-b border-slate-100 pb-2 overflow-x-auto text-[11px] font-bold">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('all')}
-                    className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                      activeTab === 'all'
-                        ? 'bg-slate-950 text-amber-400'
-                        : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-                    }`}
-                  >
-                    All ({totalResultsCount})
-                  </button>
-                  {productResults.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('products')}
-                      className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
-                        activeTab === 'products'
-                          ? 'bg-slate-950 text-amber-400'
-                          : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-                      }`}
-                    >
-                      Products ({productResults.length})
-                    </button>
-                  )}
-                  {categoryResults.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('categories')}
-                      className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
-                        activeTab === 'categories'
-                          ? 'bg-slate-950 text-amber-400'
-                          : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-                      }`}
-                    >
-                      Categories ({categoryResults.length})
-                    </button>
-                  )}
-                  {fabricResults.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('fabrics')}
-                      className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
-                        activeTab === 'fabrics'
-                          ? 'bg-slate-950 text-amber-400'
-                          : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-                      }`}
-                    >
-                      Fabrics ({fabricResults.length})
-                    </button>
-                  )}
-                  {colorResults.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('colors')}
-                      className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
-                        activeTab === 'colors'
-                          ? 'bg-slate-950 text-amber-400'
-                          : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-                      }`}
-                    >
-                      Colors ({colorResults.length})
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {/* Autocomplete Results Container */}
-              {searching ? (
-                <div className="py-5 text-center text-xs text-slate-500 font-medium flex items-center justify-center gap-2">
-                  <div className="w-3.5 h-3.5 border-2 border-amber-600 border-t-transparent rounded-full animate-spin" />
-                  Searching atelier catalog...
-                </div>
-              ) : totalResultsCount > 0 && searchQuery.trim() ? (
-                <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
-                  {/* CATEGORIES */}
-                  {(activeTab === 'all' || activeTab === 'categories') && categoryResults.length > 0 && (
-                    <div className="space-y-1">
-                      <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest px-2 flex items-center gap-1.5">
-                        <Tag className="w-3 h-3 text-amber-600" />
-                        Categories ({categoryResults.length})
-                      </div>
-                      <div className="grid grid-cols-1 gap-1">
-                        {categoryResults.map((cat: any) => (
-                          <button
-                            key={cat.slug || cat.id || cat._id}
-                            type="button"
-                            onClick={() => handleCategoryClick(cat.slug)}
-                            className="w-full text-left flex items-center justify-between p-2 hover:bg-amber-50/70 rounded-xl transition-colors group cursor-pointer border border-transparent hover:border-amber-200/60"
-                          >
-                            <div className="min-w-0">
-                              <h5 className="text-xs font-bold text-slate-900 group-hover:text-amber-800 transition-colors">
-                                {cat.name}
-                              </h5>
-                              {cat.description && (
-                                <p className="text-[10px] text-slate-500 truncate">{cat.description}</p>
-                              )}
-                            </div>
-                            <span className="text-[10px] font-bold text-amber-700 bg-amber-100/60 px-2 py-0.5 rounded-full shrink-0">
-                              Category →
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* FABRICS */}
-                  {(activeTab === 'all' || activeTab === 'fabrics') && fabricResults.length > 0 && (
-                    <div className="space-y-1">
-                      <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest px-2 flex items-center gap-1.5">
-                        <Scissors className="w-3 h-3 text-amber-600" />
-                        Fabrics & Composition ({fabricResults.length})
-                      </div>
-                      <div className="grid grid-cols-1 gap-1">
-                        {fabricResults.map((fab) => (
-                          <button
-                            key={fab.name}
-                            type="button"
-                            onClick={() => handleFabricClick(fab.name)}
-                            className="w-full text-left flex items-center justify-between p-2 hover:bg-amber-50/70 rounded-xl transition-colors group cursor-pointer border border-transparent hover:border-amber-200/60"
-                          >
-                            <div>
-                              <h5 className="text-xs font-bold text-slate-900 group-hover:text-amber-800 transition-colors">
-                                {fab.name}
-                              </h5>
-                              <span className="text-[10px] text-slate-500 font-medium">{fab.composition} • {fab.origin}</span>
-                            </div>
-                            <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full shrink-0">
-                              Fabric →
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* COLORS */}
-                  {(activeTab === 'all' || activeTab === 'colors') && colorResults.length > 0 && (
-                    <div className="space-y-1">
-                      <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest px-2 flex items-center gap-1.5">
-                        <Palette className="w-3 h-3 text-amber-600" />
-                        Color Shades ({colorResults.length})
-                      </div>
-                      <div className="flex flex-wrap gap-1.5 px-1 pt-1">
-                        {colorResults.map((col) => (
-                          <button
-                            key={col.name}
-                            type="button"
-                            onClick={() => handleColorClick(col.name)}
-                            className="flex items-center gap-2 px-2.5 py-1.5 bg-slate-50 hover:bg-amber-100/70 border border-slate-200 rounded-xl transition-colors cursor-pointer text-xs font-bold text-slate-800"
-                          >
-                            <span
-                              className="w-3.5 h-3.5 rounded-full border border-black/20 shadow-xs"
-                              style={{ backgroundColor: col.hex }}
-                            />
-                            <span>{col.name}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* PRODUCTS */}
-                  {(activeTab === 'all' || activeTab === 'products') && productResults.length > 0 && (
-                    <div className="space-y-1">
-                      <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest px-2 flex items-center gap-1.5">
-                        <ShoppingBag className="w-3 h-3 text-amber-600" />
-                        Products & Garments ({productResults.length})
-                      </div>
-                      <div className="space-y-1">
-                        {productResults.map((prod) => {
-                          const prodId = prod._id || prod.id;
-                          const prodSlug = prod.slug || prodId;
-                          const imgUrl = (Array.isArray(prod.images) ? (typeof prod.images[0] === 'string' ? prod.images[0] : prod.images[0]?.url) : null) || '/images/hero/suit1.jpg';
-                          const catName = typeof prod.category === 'object' ? prod.category?.name : prod.category;
-
-                          return (
-                            <Link
-                              key={prodId}
-                              to={`/products/${prodSlug}`}
-                              onClick={() => {
-                                setIsSearchFocused(false);
-                                setSearchQuery('');
-                              }}
-                              className="flex items-center gap-3 p-2 hover:bg-amber-50/70 rounded-xl transition-colors group cursor-pointer border border-transparent hover:border-amber-200/60"
-                            >
-                              <div className="w-10 h-12 bg-slate-100 rounded-lg overflow-hidden shrink-0 border border-slate-200/80">
-                                <img
-                                  src={imgUrl}
-                                  alt={prod.name}
-                                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform"
-                                />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                {catName && (
-                                  <span className="text-[9px] font-mono font-bold uppercase text-amber-700 block">
-                                    {catName}
-                                  </span>
-                                )}
-                                <h4 className="text-xs font-bold font-serif text-slate-900 truncate group-hover:text-amber-700 transition-colors">
-                                  {prod.name}
-                                </h4>
-                                <span className="text-[11px] font-bold text-slate-950">
-                                  ${prod.basePrice?.toFixed(2)}
-                                </span>
-                              </div>
-                              <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0 transition-transform group-hover:translate-x-0.5" />
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={handleSearchSubmit}
-                    className="w-full text-center text-xs font-bold text-amber-700 hover:text-amber-800 py-2.5 bg-amber-50/80 rounded-xl transition-colors cursor-pointer mt-2 border border-amber-200/60"
-                  >
-                    View All Search Results for &ldquo;{searchQuery}&rdquo; →
-                  </button>
-                </div>
-              ) : searchQuery.trim() ? (
-                <div className="py-4 text-center text-xs text-slate-500 font-medium">
-                  No matching products, categories, fabrics, or colors found for &ldquo;{searchQuery}&rdquo;
-                </div>
-              ) : (
-                <div className="py-2 text-[11px] text-slate-500 font-medium px-1 space-y-3">
-                  <div className="space-y-1.5">
-                    <span className="text-slate-400 font-semibold block text-[10px] uppercase tracking-wider font-mono">Popular Categories:</span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {(categories.length > 0 ? categories : [
-                        { name: 'Bespoke Suits', slug: 'bespoke-suits' },
-                        { name: 'Tuxedos & Formal', slug: 'tuxedos-formal' },
-                        { name: 'Blazers & Jackets', slug: 'blazers-jackets' },
-                        { name: 'Dress Shirts', slug: 'dress-shirts' },
-                      ]).slice(0, 4).map((cat: any) => (
-                        <button
-                          key={cat.slug || cat.name}
-                          type="button"
-                          onClick={() => handleCategoryClick(cat.slug)}
-                          className="px-2.5 py-1 bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 font-semibold rounded-lg transition-colors cursor-pointer text-[11px]"
-                        >
-                          {cat.name}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <span className="text-slate-400 font-semibold block text-[10px] uppercase tracking-wider font-mono">Luxury Fabrics & Colors:</span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {['Italian Wool', 'Silk Satin', 'Cashmere', 'Navy Blue', 'Emerald'].map((tag) => (
-                        <button
-                          key={tag}
-                          type="button"
-                          onClick={() => {
-                            setSearchQuery(tag);
-                            setIsSearchFocused(true);
-                          }}
-                          className="px-2 py-0.5 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold rounded-md transition-colors cursor-pointer text-[11px]"
-                        >
-                          {tag}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+          {isSearchFocused && renderSearchDropdown(false)}
         </div>
 
-
         {/* Header Action Icons */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {user?.role === 'ADMIN' && (
             <Link
               to="/admin"
@@ -787,6 +817,21 @@ export function Header() {
             >
               <ShieldAlert className="w-4 h-4 text-bronze-600" />
               <span>Admin Portal</span>
+            </Link>
+          )}
+
+          {/* Wishlist Trigger (Hidden for Admin users) */}
+          {user?.role !== 'ADMIN' && (
+            <Link
+              to={isAuthenticated ? "/account?tab=wishlist" : "/login?redirect=/account?tab=wishlist"}
+              className="p-2.5 bg-cream-50 hover:bg-cream-100 text-charcoal-700 hover:text-charcoal-950 rounded-xl border border-charcoal-200 transition-all flex items-center gap-1.5"
+              title="Saved Wishlist"
+              aria-label="Wishlist"
+            >
+              <Heart className="w-5 h-5 text-rose-500 fill-rose-50 hover:fill-rose-500 transition-colors" />
+              <span className="hidden lg:inline text-xs font-semibold text-charcoal-700">
+                Wishlist
+              </span>
             </Link>
           )}
 
@@ -849,6 +894,52 @@ export function Header() {
           )}
         </div>
       </div>
+
+      {/* Quick Mobile Search Bar Overlay */}
+      {isMobileSearchOpen && (
+        <div
+          ref={mobileSearchContainerRef}
+          className="lg:hidden bg-cream-50/98 border-b border-charcoal-200/80 px-3.5 sm:px-6 py-2.5 relative z-40 shadow-sm animate-fadeIn"
+        >
+          <form onSubmit={handleSearchSubmit} className="relative flex items-center w-full">
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-charcoal-400 pointer-events-none" />
+            <input
+              type="text"
+              autoFocus
+              value={searchQuery}
+              onFocus={() => setIsSearchFocused(true)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setIsSearchFocused(true);
+              }}
+              placeholder="Search garments, suits, fabrics..."
+              className="w-full bg-white border border-charcoal-300 focus:border-bronze-500 rounded-full text-xs py-2 pl-9 pr-8 text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:ring-2 focus:ring-bronze-500/20 shadow-xs transition-all"
+            />
+            {searchQuery ? (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-400 hover:text-charcoal-700 p-0.5 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileSearchOpen(false);
+                  setIsSearchFocused(false);
+                }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-400 hover:text-charcoal-700 p-0.5 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </form>
+
+          {isSearchFocused && renderSearchDropdown(true)}
+        </div>
+      )}
 
       {/* Mobile Navigation Drawer */}
       <Drawer
@@ -947,16 +1038,29 @@ export function Header() {
             })}
 
             {user?.role !== 'ADMIN' && (
-              <button
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  openCart();
-                }}
-                className="px-4 py-3 rounded-xl hover:bg-cream-100 font-semibold text-charcoal-900 text-base flex items-center justify-between w-full text-left"
-              >
-                <span>Shopping Cart</span>
-                <Badge variant="gold">{cartCount}</Badge>
-              </button>
+              <>
+                <Link
+                  to={isAuthenticated ? "/account?tab=wishlist" : "/login?redirect=/account?tab=wishlist"}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="px-4 py-3 rounded-xl hover:bg-cream-100 font-semibold text-charcoal-900 text-base flex items-center justify-between w-full text-left"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Heart className="w-5 h-5 text-rose-500 fill-rose-50" />
+                    Saved Wishlist
+                  </span>
+                </Link>
+
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    openCart();
+                  }}
+                  className="px-4 py-3 rounded-xl hover:bg-cream-100 font-semibold text-charcoal-900 text-base flex items-center justify-between w-full text-left"
+                >
+                  <span>Shopping Cart</span>
+                  <Badge variant="gold">{cartCount}</Badge>
+                </button>
+              </>
             )}
 
             {isAuthenticated ? (

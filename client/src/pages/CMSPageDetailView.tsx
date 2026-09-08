@@ -84,7 +84,7 @@ export function CMSPageDetailView() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
+    <div className="max-w-5xl 3xl:max-w-6xl 4k:max-w-7xl mx-auto space-y-8">
       <SEOHead
         title={page.seo?.title || `${page.title} | Stitchx Plus`}
         description={page.seo?.description || `Read ${page.title} at Stitchx Plus Bespoke Atelier.`}
@@ -106,7 +106,7 @@ export function CMSPageDetailView() {
           <Badge variant="gold" size="sm" className="px-3 py-1">
             Bespoke Publication
           </Badge>
-          <h1 className="text-4xl sm:text-5xl font-bold font-serif text-charcoal-950 tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-bold font-serif text-charcoal-950 tracking-tight">
             {page.title}
           </h1>
           {page.updatedAt && (
@@ -119,7 +119,7 @@ export function CMSPageDetailView() {
       </div>
 
       <div
-        className="article-body font-sans bg-white p-8 sm:p-12 rounded-3xl border border-charcoal-200/80 shadow-xs"
+        className="article-body font-sans bg-white p-5 sm:p-10 lg:p-12 3xl:p-14 rounded-3xl border border-charcoal-200/80 shadow-xs"
         dangerouslySetInnerHTML={{ __html: page.body }}
       />
 
@@ -143,7 +143,7 @@ export function CMSPageDetailView() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 3xl:grid-cols-4 gap-6">
             {displayedProducts.map((product) => {
               const rawImg = Array.isArray(product.images) && product.images.length > 0 ? product.images[0] : null;
               const primaryImage =

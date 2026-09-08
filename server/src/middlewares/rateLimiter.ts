@@ -54,7 +54,62 @@ export const sensitiveAuthRateLimiter = rateLimit({
       res,
       429,
       'TOO_MANY_LOGIN_ATTEMPTS',
-      'Too many login or password reset attempts. Please try again after 15 minutes for security reasons.',
+      'Too many authentication attempts. Please try again after 15 minutes for security reasons.',
     );
   },
 });
+
+/**
+ * Rate limiter for checkout and payment operations to prevent card testing & duplicate orders
+ */
+export const checkoutRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: isDevOrTest ? 500 : 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    sendError(
+      res,
+      429,
+      'TOO_MANY_CHECKOUT_ATTEMPTS',
+      'Too many checkout or payment attempts. Please try again after 15 minutes.',
+    );
+  },
+});
+
+/**
+ * Rate limiter for coupon code validation to prevent brute-force discount searches
+ */
+export const couponRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: isDevOrTest ? 500 : 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    sendError(
+      res,
+      429,
+      'TOO_MANY_COUPON_ATTEMPTS',
+      'Too many coupon attempts. Please try again after 15 minutes.',
+    );
+  },
+});
+
+/**
+ * Rate limiter for custom email dispatches from admin routes
+ */
+export const emailRateLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: isDevOrTest ? 500 : 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    sendError(
+      res,
+      429,
+      'TOO_MANY_EMAIL_REQUESTS',
+      'Too many email sending requests. Please try again later.',
+    );
+  },
+});
+

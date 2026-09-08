@@ -1,4 +1,7 @@
 import { logger } from '../utils/logger.js';
+import { EmailLogModel } from '../models/emailLog.model.js';
+import nodemailer, { Transporter } from 'nodemailer';
+import { env } from '../config/env.js';
 
 export interface EmailPayload {
   to: string;
@@ -8,7 +11,7 @@ export interface EmailPayload {
 }
 
 export interface IEmailService {
-  sendEmail(payload: EmailPayload): Promise<boolean>;
+  sendEmail(payload: EmailPayload, metadata?: { templateType?: string; sentBy?: string }): Promise<boolean>;
   sendRegistrationEmail(user: { email: string; name: string }): Promise<boolean>;
   sendOrderConfirmationEmail(order: any, email: string): Promise<boolean>;
   sendPaymentConfirmationEmail(order: any, email: string): Promise<boolean>;
@@ -18,18 +21,97 @@ export interface IEmailService {
 
 export class TransactionalEmailService implements IEmailService {
   private providerName: string;
+  private transporter: Transporter | null = null;
 
   constructor() {
-    this.providerName = process.env.EMAIL_PROVIDER || 'mock';
+    if (process.env.NODE_ENV === 'test') {
+      this.providerName = 'mock';
+      return;
+    }
+
+    const provider = (process.env.EMAIL_PROVIDER || env.EMAIL_PROVIDER || '').trim().toLowerCase();
+    const smtpHost = (process.env.SMTP_HOST || env.SMTP_HOST || '').trim();
+    const smtpUser = (process.env.SMTP_USER || env.SMTP_USER || '').trim();
+    const smtpPass = (process.env.SMTP_PASS || env.SMTP_PASS || '').trim();
+
+    const isSmtpReady = smtpHost.length > 0 && smtpUser.length > 0 && smtpPass.length > 0;
+
+    if (provider === 'smtp') {
+      if (isSmtpReady) {
+        this.providerName = 'smtp';
+        try {
+          const port = Number(process.env.SMTP_PORT) || env.SMTP_PORT || 587;
+          const secure = (process.env.SMTP_SECURE === 'true') || env.SMTP_SECURE || false;
+          this.transporter = nodemailer.createTransport({
+            host: smtpHost,
+            port,
+            secure,
+            auth: { user: smtpUser, pass: smtpPass },
+          });
+        } catch (err: any) {
+          logger.error(`[EmailService] Failed to initialize SMTP transporter: ${err.message}`);
+          this.providerName = 'mock';
+        }
+      } else {
+        logger.warn(
+          '[EmailService] EMAIL_PROVIDER=smtp is configured, but SMTP_USER / SMTP_PASS credentials are not filled in .env. Operating in safe mock mode.',
+        );
+        this.providerName = 'mock';
+      }
+    } else {
+      this.providerName = 'mock';
+    }
   }
 
-  async sendEmail(payload: EmailPayload): Promise<boolean> {
+  async sendEmail(
+    payload: EmailPayload,
+    metadata: { templateType?: string; sentBy?: string } = {},
+  ): Promise<boolean> {
+    const fromAddress =
+      process.env.SMTP_FROM ||
+      env.SMTP_FROM ||
+      process.env.EMAIL_FROM ||
+      env.EMAIL_FROM ||
+      'Stitchx Plus LLC <orders@stitchxplus.com>';
+    const templateType = metadata.templateType || 'transactional';
+    const sentBy = metadata.sentBy || 'system';
+
     logger.info(`[EmailService:${this.providerName}] Sending email to ${payload.to} | Subject: "${payload.subject}"`);
-    
-    // In production, integration with Resend / SendGrid / AWS SES:
-    // e.g. await resend.emails.send({ from: 'Stitchx Plus <orders@stitchx.com>', ...payload });
-    
-    return true;
+
+    let isSuccess = true;
+    let errorMessage: string | undefined;
+
+    if (this.transporter) {
+      try {
+        await this.transporter.sendMail({
+          from: fromAddress,
+          to: payload.to,
+          subject: payload.subject,
+          html: payload.html,
+          text: payload.text,
+        });
+      } catch (err: any) {
+        logger.error(`[EmailService:smtp] Failed to deliver email to ${payload.to}: ${err.message}`);
+        isSuccess = false;
+        errorMessage = err.message;
+      }
+    }
+
+    try {
+      await EmailLogModel.create({
+        recipient: payload.to,
+        subject: payload.subject,
+        templateType,
+        status: isSuccess ? 'SENT' : 'FAILED',
+        error: errorMessage,
+        sentBy,
+        contentSnippet: payload.subject,
+      });
+    } catch (_logErr) {
+      // Non-blocking log persistence
+    }
+
+    return isSuccess;
   }
 
   async sendRegistrationEmail(user: { email: string; name: string }): Promise<boolean> {
@@ -73,11 +155,11 @@ export class TransactionalEmailService implements IEmailService {
                 <strong style="color: #92400e; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">✨ Bespoke Customization Options:</strong>
                 <ul style="margin: 0; padding-left: 16px;">
                   ${opts
-                    .map(
-                      (o: any) =>
-                        `<li><strong>${o.group}:</strong> ${o.optionName} ${o.priceAdjustment > 0 ? `(+$${o.priceAdjustment})` : '(Included)'}</li>`,
-                    )
-                    .join('')}
+                .map(
+                  (o: any) =>
+                    `<li><strong>${o.group}:</strong> ${o.optionName} ${o.priceAdjustment > 0 ? `(+$${o.priceAdjustment})` : '(Included)'}</li>`,
+                )
+                .join('')}
                 </ul>
               </div>
             `;
@@ -87,8 +169,8 @@ export class TransactionalEmailService implements IEmailService {
                 <strong style="color: #92400e; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">✨ Bespoke Customization Choices:</strong>
                 <ul style="margin: 0; padding-left: 16px;">
                   ${Object.entries(selMap)
-                    .map(([grp, val]) => `<li><strong>${grp}:</strong> ${val}</li>`)
-                    .join('')}
+                .map(([grp, val]) => `<li><strong>${grp}:</strong> ${val}</li>`)
+                .join('')}
                 </ul>
               </div>
             `;
@@ -296,26 +378,80 @@ export class TransactionalEmailService implements IEmailService {
   }
 
   async sendOrderStatusUpdateEmail(email: string, name: string, orderNumber: string, status: string): Promise<boolean> {
-    return this.sendEmail({
-      to: email,
-      subject: `Order #${orderNumber} Status Updated to ${status.toUpperCase()} — Stitchx Plus LLC`,
-      html: `
-        <div style="font-family: sans-serif; padding: 24px; color: #0f172a; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px;">
-          <h2 style="color: #091527; font-family: Georgia, serif;">Order Status Update</h2>
-          <p>Dear ${name},</p>
-          <p>The status of your order <strong>#${orderNumber}</strong> has been updated to: <strong style="color: #d97706; text-transform: uppercase;">${status}</strong>.</p>
-          <p style="color: #64748b; font-size: 13px; margin-top: 20px;">You can view the full progress of your garment in your customer account dashboard at any time.</p>
+    return this.sendEmail(
+      {
+        to: email,
+        subject: `Order #${orderNumber} Status Updated to ${status.toUpperCase()} — Stitchx Plus LLC`,
+        html: `
+          <div style="font-family: sans-serif; padding: 24px; color: #0f172a; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px;">
+            <h2 style="color: #091527; font-family: Georgia, serif;">Order Status Update</h2>
+            <p>Dear ${name},</p>
+            <p>The status of your order <strong>#${orderNumber}</strong> has been updated to: <strong style="color: #d97706; text-transform: uppercase;">${status}</strong>.</p>
+            <p style="color: #64748b; font-size: 13px; margin-top: 20px;">You can view the full progress of your garment in your customer account dashboard at any time.</p>
+          </div>
+        `,
+      },
+      { templateType: 'status_update' },
+    );
+  }
+
+  async sendCustomAdminEmail(payload: {
+    recipients: string[];
+    subject: string;
+    message: string;
+    templateType?: string;
+    sentBy?: string;
+  }): Promise<{ sent: number; failed: number }> {
+    let sent = 0;
+    let failed = 0;
+
+    for (const to of payload.recipients) {
+      const formattedHtml = `
+        <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background-color: #ffffff;">
+          <div style="background-color: #091527; padding: 24px; text-align: center;">
+            <h1 style="color: #ffffff; margin: 0; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; font-family: Georgia, serif;">Stitchx Plus LLC</h1>
+            <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 12px; letter-spacing: 1px;">HAUTE HORLOGERIE & BESPOKE TAILORING</p>
+          </div>
+          <div style="padding: 32px 24px; color: #1e293b; font-size: 15px; line-height: 1.6;">
+            <h2 style="color: #0f172a; margin-top: 0; font-size: 18px;">${payload.subject}</h2>
+            <div style="white-space: pre-line; margin: 16px 0;">
+              ${payload.message}
+            </div>
+          </div>
+          <div style="background-color: #f8fafc; padding: 20px 24px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
+            <p style="margin: 0;">Stitchx Plus LLC • 104 Elegance Tower, Fashion Avenue • Surat, Gujarat, India</p>
+            <p style="margin: 4px 0 0 0;">Need assistance? Reach out to <a href="mailto:support@stitchxplus.com" style="color: #d97706; text-decoration: none;">support@stitchxplus.com</a></p>
+          </div>
         </div>
-      `,
-    });
+      `;
+
+      const ok = await this.sendEmail(
+        {
+          to,
+          subject: payload.subject,
+          html: formattedHtml,
+          text: payload.message,
+        },
+        { templateType: payload.templateType || 'admin_custom', sentBy: payload.sentBy || 'admin' },
+      );
+
+      if (ok) sent++;
+      else failed++;
+    }
+
+    return { sent, failed };
+  }
+
+  async getEmailLogs(limit: number = 50): Promise<any[]> {
+    return EmailLogModel.find().sort({ createdAt: -1 }).limit(limit).exec();
   }
 
   static async sendOrderStatusUpdateEmail(email: string, name: string, orderNumber: string, status: string): Promise<boolean> {
     return emailService.sendOrderStatusUpdateEmail(email, name, orderNumber, status);
   }
 
-  static async sendOrderShippedEmail(email: string, _name: string, orderNumber: string, trackingNumber?: string): Promise<boolean> {
-    return emailService.sendShipmentEmail({ orderNumber }, email, trackingNumber);
+  static async sendOrderShippedEmail(email: string, name: string, orderNumber: string, trackingNumber?: string): Promise<boolean> {
+    return emailService.sendShipmentEmail({ orderNumber, shippingAddress: { firstName: name, email } }, email, trackingNumber);
   }
 }
 

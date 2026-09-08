@@ -16,7 +16,16 @@ export class UserController {
 
   public getUserById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const user = await this.userService.getUserById(req.params.id);
+      const requesterId = req.user?.userId || (req as any).user?.id;
+      const userRole = ((req.user?.role || '') as string).toUpperCase();
+      const requestedId = req.params.id;
+
+      if (requesterId !== requestedId && userRole !== 'ADMIN' && userRole !== 'SUPER_ADMIN' && userRole !== 'STAFF') {
+        const { AppError } = await import('../utils/appError.js');
+        throw new AppError('Forbidden: Access denied to this user profile', 403);
+      }
+
+      const user = await this.userService.getUserById(requestedId);
       sendSuccess(res, user, 'User profile retrieved successfully');
     } catch (err) {
       next(err);

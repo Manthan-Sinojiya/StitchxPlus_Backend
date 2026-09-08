@@ -109,9 +109,9 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
-      <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-5xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl">
+      <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-5xl 3xl:max-w-6xl 4k:max-w-7xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl">
         {/* Modal Header */}
-        <div className="p-5 sm:p-6 bg-slate-950 text-white flex items-center justify-between border-b border-slate-800">
+        <div className="p-4 sm:p-6 bg-slate-950 text-white flex items-center justify-between border-b border-slate-800">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
               <Ruler className="w-5 h-5" />
@@ -120,7 +120,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
               <span className="text-[10px] uppercase font-bold tracking-widest text-amber-400 block">
                 Storefront Size & Measurement Advisory
               </span>
-              <h2 className="text-lg sm:text-xl font-bold font-serif text-amber-100">
+              <h2 className="text-base sm:text-xl font-bold font-serif text-amber-100">
                 {guideData.title || 'Bespoke Size & Measurement Advisory'}
               </h2>
             </div>
@@ -129,7 +129,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 flex items-center justify-center transition-all border border-slate-800"
+            className="w-9 h-9 rounded-full bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 flex items-center justify-center transition-all border border-slate-800 shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -138,7 +138,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
         {/* Toolbar: Category Selector & Unit Switcher */}
         <div className="p-3 sm:p-4 bg-slate-50 border-b border-slate-200/90 flex flex-wrap items-center justify-between gap-3">
           {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200 shadow-2xs">
+          <div className="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200 shadow-2xs overflow-x-auto max-w-full no-scrollbar">
             {guideData.categories.map((cat) => (
               <button
                 key={cat.id || cat.slug}
@@ -271,8 +271,8 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
 
           {/* Size Chart Data Table */}
           {currentCategory && currentCategory.columns && (
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
-              <table className="w-full text-left text-xs font-sans border-collapse">
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs table-responsive">
+              <table className="w-full min-w-[560px] text-left text-xs font-sans border-collapse">
                 <thead className="bg-slate-950 text-amber-300 font-serif text-[11px] uppercase tracking-wider">
                   <tr>
                     {currentCategory.columns.map((col) => (

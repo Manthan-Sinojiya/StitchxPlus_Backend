@@ -40,9 +40,9 @@ export function AdminDashboardPage() {
   return (
     <div className="space-y-8 font-sans">
       {/* Header Banner */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-serif font-bold text-slate-900">Dashboard Intelligence</h2>
+          <h2 className="text-xl 3xl:text-2xl font-serif font-bold text-slate-900">Dashboard Intelligence</h2>
           <p className="text-xs text-slate-500 mt-1">
             Real-time revenue monitoring, custom tailoring orders pipeline, and inventory status.
           </p>
@@ -50,7 +50,7 @@ export function AdminDashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin/products"
-            className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition-all flex items-center gap-2"
+            className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition-all flex items-center gap-2 w-full sm:w-auto justify-center"
           >
             <Package className="w-4 h-4 text-amber-400" /> Catalog Management
           </Link>
@@ -58,7 +58,7 @@ export function AdminDashboardPage() {
       </div>
 
       {/* Metric Bento Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {/* Total Revenue */}
         <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-3 relative overflow-hidden group hover:border-amber-500/40 transition-all">
           <div className="flex items-center justify-between">
@@ -178,22 +178,22 @@ export function AdminDashboardPage() {
       </div>
 
       {/* Recent Orders Section */}
-      <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="p-4 sm:p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-serif font-bold text-slate-900">Recent Customer Commissions</h3>
             <p className="text-xs text-slate-500">Latest tailor-made orders needing processing.</p>
           </div>
           <Link
             to="/admin/orders"
-            className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200/80 transition-colors"
+            className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200/80 transition-colors w-fit"
           >
             View All Orders <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200/80">
-          <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80 table-responsive">
+          <table className="w-full min-w-[550px] text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200/80">
               <tr>
                 <th className="py-3.5 px-4">Order #</th>

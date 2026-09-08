@@ -21,10 +21,13 @@ export class CartService {
    */
   private async formatAndCalculateCart(cartDoc: ICartDocument): Promise<any> {
     let subtotal = 0;
+    let totalTaxable = 0;
+    let totalGst = 0;
+    let anyExcludedGst = false;
     const formattedItems = [];
 
     for (const item of cartDoc.items) {
-      const product = item.productId as any;
+      const product = await ProductModel.findById(item.productId).exec();
       if (!product) continue;
 
       let unitPrice = product.basePrice || 0;
@@ -51,8 +54,28 @@ export class CartService {
         }
       }
 
-      const itemTotal = unitPrice * item.quantity;
-      subtotal += itemTotal;
+      const gstRate = typeof (product as any).gstRate === 'number' ? (product as any).gstRate : 18;
+      const isGstIncluded = (product as any).isGstIncluded !== false;
+      const hsnCode = (product as any).hsnCode || '6203';
+
+      let taxableItemTotal = 0;
+      let gstItemTotal = 0;
+      let itemTotal = 0;
+
+      if (isGstIncluded) {
+        itemTotal = unitPrice * item.quantity;
+        taxableItemTotal = Math.round((itemTotal / (1 + gstRate / 100)) * 100) / 100;
+        gstItemTotal = Math.round((itemTotal - taxableItemTotal) * 100) / 100;
+      } else {
+        anyExcludedGst = true;
+        taxableItemTotal = Math.round(unitPrice * item.quantity * 100) / 100;
+        gstItemTotal = Math.round((taxableItemTotal * (gstRate / 100)) * 100) / 100;
+        itemTotal = Math.round((taxableItemTotal + gstItemTotal) * 100) / 100;
+      }
+
+      totalTaxable += taxableItemTotal;
+      totalGst += gstItemTotal;
+      subtotal += isGstIncluded ? itemTotal : taxableItemTotal;
 
       formattedItems.push({
         id: item._id?.toString(),
@@ -64,11 +87,16 @@ export class CartService {
           basePrice: product.basePrice,
           images: product.images || [],
           sku: product.sku,
+          gstRate,
+          hsnCode,
+          isGstIncluded,
         },
         quantity: item.quantity,
         priceAtAddition: item.priceAtAddition,
         unitPrice,
         totalPrice: itemTotal,
+        taxableAmount: taxableItemTotal,
+        gstAmount: gstItemTotal,
         selectedColor: item.selectedColor,
         selectedSize: item.selectedSize,
         customization: calculatedCustomization,
@@ -103,7 +131,8 @@ export class CartService {
 
     // Estimate shipping ($25 flat, complimentary over $500)
     const shipping = subtotal > 500 || subtotal === 0 ? 0 : 25;
-    const total = Math.max(0, Math.round((subtotal - discount + shipping) * 100) / 100);
+    const basePayable = subtotal - discount + shipping + (anyExcludedGst ? totalGst : 0);
+    const total = Math.max(0, Math.round(basePayable * 100) / 100);
 
     return {
       id: cartDoc._id?.toString(),
@@ -115,6 +144,8 @@ export class CartService {
       subtotal: Math.round(subtotal * 100) / 100,
       discount: Math.round(discount * 100) / 100,
       shipping,
+      taxableAmount: Math.round(totalTaxable * 100) / 100,
+      totalGstAmount: Math.round(totalGst * 100) / 100,
       total,
       createdAt: cartDoc.createdAt,
       updatedAt: cartDoc.updatedAt,

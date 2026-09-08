@@ -32,7 +32,12 @@ const addressFormSchema = z.object({
   state: z.string().min(1, 'State is required'),
   zipCode: z.string().min(1, 'Postal code is required'),
   country: z.string().min(1, 'Country is required'),
-  phone: z.string().min(5, 'Phone number is required'),
+  phone: z
+    .string()
+    .min(5, 'Phone number is required')
+    .refine((val) => /^[+]?[0-9]{5,15}$/.test(val.replace(/[\s\-()]/g, '')), {
+      message: 'Phone number must contain only numbers (5 to 15 digits)',
+    }),
   email: z.string().email('Valid email address is required'),
 });
 
@@ -50,6 +55,7 @@ export const CheckoutPage: React.FC = () => {
   const [sameAsShipping, setSameAsShipping] = useState(true);
   const [shippingAddress, setShippingAddress] = useState<Address | null>(null);
   const [billingAddress, setBillingAddress] = useState<Address | null>(null);
+  const [customerGstin, setCustomerGstin] = useState('');
   const [shippingMethod, setShippingMethod] = useState('Standard Express (3-5 Days)');
   const [paymentResult, setPaymentResult] = useState<CreatePaymentResult | null>(null);
   const [isInitializingPayment, setIsInitializingPayment] = useState(false);
@@ -133,6 +139,7 @@ export const CheckoutPage: React.FC = () => {
         shippingAddress,
         billingAddress,
         shippingMethod,
+        customerGstin: customerGstin.trim() || undefined,
       });
       setPaymentResult(result);
       setActiveStep(4);
@@ -154,6 +161,7 @@ export const CheckoutPage: React.FC = () => {
         shippingMethod,
         paymentMethod: 'Stripe',
         paymentIntentId,
+        customerGstin: customerGstin.trim() || undefined,
       });
 
       // Clear local cart store
@@ -213,7 +221,7 @@ export const CheckoutPage: React.FC = () => {
         </div>
 
         {/* Stepper Navigation */}
-        <div className="grid grid-cols-4 gap-2 sm:gap-4 border-b border-navy-100 pb-4">
+        <div className="grid grid-cols-2 xs:grid-cols-4 sm:grid-cols-4 gap-2 sm:gap-4 border-b border-navy-100 pb-4">
           {[
             { step: 1, title: '1. Shipping' },
             { step: 2, title: '2. Billing' },
@@ -247,9 +255,9 @@ export const CheckoutPage: React.FC = () => {
       )}
 
       {/* Main Grid: Forms Left / Order Summary Right */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 3xl:gap-12 items-start">
         {/* Left Column: Multi-step Forms */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 3xl:col-span-8 space-y-6">
           {/* STEP 1: Shipping Address Form */}
           {activeStep === 1 && (
             <Card className="p-6 space-y-6">
@@ -287,6 +295,9 @@ export const CheckoutPage: React.FC = () => {
                 <Input
                   label="Phone Number"
                   type="tel"
+                  numericOnly
+                  placeholder="+1234567890"
+                  helperText="Numbers only (5 to 15 digits)"
                   {...shippingForm.register('phone')}
                   error={shippingForm.formState.errors.phone?.message}
                 />
@@ -412,6 +423,18 @@ export const CheckoutPage: React.FC = () => {
                   {...billingForm.register('country')}
                   error={billingForm.formState.errors.country?.message}
                 />
+
+                <div className="pt-2 p-3 bg-navy-50/50 rounded-xl border border-navy-100/80">
+                  <Input
+                    label="Business GSTIN (Optional — For Tax Invoicing)"
+                    placeholder="e.g. 24AAACS1234F1Z5"
+                    value={customerGstin}
+                    onChange={(e) => setCustomerGstin(e.target.value)}
+                  />
+                  <span className="text-[11px] text-navy-500 mt-1 block">
+                    Enter your company GST identification number if you require an official GST tax invoice with input credit.
+                  </span>
+                </div>
 
                 <div className="flex gap-3 pt-4">
                   <Button
@@ -556,7 +579,7 @@ export const CheckoutPage: React.FC = () => {
         </div>
 
         {/* Right Column: Order Items Summary Sidebar */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 3xl:col-span-4 space-y-6">
           <Card className="p-6 space-y-6 sticky top-24">
             <h3 className="text-lg font-bold text-navy-900 font-heading border-b border-navy-100 pb-4">
               Bespoke Order Summary ({items.length} Items)
@@ -605,6 +628,19 @@ export const CheckoutPage: React.FC = () => {
                 <span>Subtotal</span>
                 <span>${(cart?.subtotal || 0).toLocaleString()}</span>
               </div>
+
+              {cart?.taxableAmount !== undefined && cart?.totalGstAmount !== undefined && cart.totalGstAmount > 0 && (
+                <div className="bg-navy-50/70 p-2.5 rounded-xl border border-navy-100 text-xs space-y-1 my-1">
+                  <div className="flex justify-between text-navy-600">
+                    <span>Taxable Value</span>
+                    <span className="font-mono text-navy-900">₹{cart.taxableAmount.toFixed(2)}</span>
+                  </div>
+                  <div className="flex justify-between text-navy-600">
+                    <span>Estimated GST (CGST/SGST/IGST)</span>
+                    <span className="font-mono text-navy-900">₹{cart.totalGstAmount.toFixed(2)}</span>
+                  </div>
+                </div>
+              )}
               {(cart?.discount || 0) > 0 && (
                 <div className="flex justify-between text-emerald-600 font-semibold">
                   <span>Coupon Discount</span>

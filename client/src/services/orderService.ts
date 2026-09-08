@@ -19,4 +19,10 @@ export const orderService = {
     if (!res.success || !res.data) throw new Error(res.error?.message || 'Failed to cancel order');
     return res.data;
   },
+
+  async getOrderInvoice(id: string): Promise<any> {
+    const res = await apiClient.get<any>(`/orders/${id}/invoice`);
+    if (!res.success || !res.data) throw new Error(res.error?.message || 'Failed to fetch order invoice');
+    return res.data;
+  },
 };

@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Package, CheckCircle2, XCircle, ChevronRight, Scissors } from 'lucide-react';
+import { Package, CheckCircle2, XCircle, ChevronRight, Scissors, FileText } from 'lucide-react';
 import { Button, Badge, Modal, useToast, Loader } from '../ui';
 import { orderService } from '../../services/orderService';
+import { InvoiceModal } from '../invoice/InvoiceModal';
 import { Order, OrderStatus } from '@stitchx/shared';
 
 const STATUS_STEPS: { status: OrderStatus; label: string; description: string }[] = [
@@ -27,6 +28,7 @@ export function OrderHistorySection() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [invoiceOrderNumber, setInvoiceOrderNumber] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const { toast } = useToast();
 
@@ -92,7 +94,7 @@ export function OrderHistorySection() {
           return (
             <div
               key={order._id || order.id || order.orderNumber}
-              className="p-6 border border-navy-100 hover:border-gold-400/40 rounded-2xl bg-white transition-all shadow-sm space-y-4"
+              className="p-4 sm:p-6 border border-navy-100 hover:border-gold-400/40 rounded-2xl bg-white transition-all shadow-sm space-y-4"
             >
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-navy-50">
                 <div>
@@ -116,19 +118,30 @@ export function OrderHistorySection() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-4">
-                  <div className="text-right">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                  <div className="text-left sm:text-right">
                     <span className="text-xs text-navy-500 block">Total Amount</span>
-                    <span className="text-lg font-bold text-navy-900">${order.totalAmount.toFixed(2)} USD</span>
+                    <span className="text-base sm:text-lg font-bold text-navy-900">${order.totalAmount.toFixed(2)} USD</span>
                   </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSelectedOrder(order)}
-                    rightIcon={<ChevronRight className="w-4 h-4" />}
-                  >
-                    View Details
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setInvoiceOrderNumber(order.orderNumber)}
+                      className="border-navy-200 text-navy-800 hover:bg-navy-50"
+                      leftIcon={<FileText className="w-3.5 h-3.5 text-accent-gold" />}
+                    >
+                      Invoice
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setSelectedOrder(order)}
+                      rightIcon={<ChevronRight className="w-4 h-4" />}
+                    >
+                      View Details
+                    </Button>
+                  </div>
                 </div>
               </div>
 
@@ -169,8 +182,8 @@ export function OrderHistorySection() {
         >
           <div className="space-y-6">
             {/* Status Timeline */}
-            <div className="p-6 bg-navy-950 rounded-2xl text-white space-y-4">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-gold-400">
+            <div className="p-4 sm:p-6 bg-navy-950 rounded-2xl text-white space-y-4">
+              <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-gold-400">
                 Tailoring & Delivery Timeline
               </h3>
 
@@ -180,16 +193,16 @@ export function OrderHistorySection() {
                   <span className="text-sm">This order was cancelled. Payment has been refunded.</span>
                 </div>
               ) : (
-                <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pt-2">
+                <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6 pt-2">
                   {STATUS_STEPS.map((step, idx) => {
                     const currentIdx = getStatusStepIndex(selectedOrder.status);
                     const isCompleted = currentIdx > idx;
                     const isCurrent = currentIdx === idx + 1;
 
                     return (
-                      <div key={step.status} className="flex md:flex-col items-center gap-3 text-center z-10 flex-1">
+                      <div key={step.status} className="flex md:flex-col items-center gap-3 text-left md:text-center z-10 flex-1 w-full md:w-auto">
                         <div
-                          className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+                          className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 transition-all ${
                             isCompleted || isCurrent
                               ? 'bg-gold-500 text-navy-950 shadow-lg shadow-gold-500/20'
                               : 'bg-navy-800 text-navy-400 border border-navy-700'
@@ -205,7 +218,7 @@ export function OrderHistorySection() {
                           >
                             {step.label}
                           </span>
-                          <span className="text-[10px] text-navy-300 hidden md:block mt-0.5">
+                          <span className="text-[10px] text-navy-300 block md:block mt-0.5">
                             {step.description}
                           </span>
                         </div>
@@ -292,7 +305,7 @@ export function OrderHistorySection() {
             </div>
 
             {/* Actions */}
-            <div className="flex items-center justify-between pt-4 border-t border-navy-100">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-navy-100">
               {['PENDING_PAYMENT', 'PAID', 'PROCESSING', 'IN_PRODUCTION', 'PENDING', 'TAILORING'].includes(
                 selectedOrder.status.toUpperCase(),
               ) ? (
@@ -301,7 +314,7 @@ export function OrderHistorySection() {
                   size="sm"
                   isLoading={cancelling}
                   onClick={() => handleCancelOrder(selectedOrder._id || selectedOrder.id || '')}
-                  className="text-red-600 border-red-200 hover:bg-red-50"
+                  className="text-red-600 border-red-200 hover:bg-red-50 w-full sm:w-auto"
                 >
                   Cancel Order
                 </Button>
@@ -309,12 +322,30 @@ export function OrderHistorySection() {
                 <span className="text-xs text-navy-500 italic">Order is not eligible for cancellation.</span>
               )}
 
-              <Button variant="outline" size="sm" onClick={() => setSelectedOrder(null)}>
-                Close Window
-              </Button>
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setInvoiceOrderNumber(selectedOrder.orderNumber)}
+                  leftIcon={<FileText className="w-3.5 h-3.5 text-accent-gold" />}
+                >
+                  Tax Invoice
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => setSelectedOrder(null)} className="w-full sm:w-auto">
+                  Close Window
+                </Button>
+              </div>
             </div>
           </div>
         </Modal>
+      )}
+
+      {invoiceOrderNumber && (
+        <InvoiceModal
+          isOpen={!!invoiceOrderNumber}
+          onClose={() => setInvoiceOrderNumber(null)}
+          orderIdOrNumber={invoiceOrderNumber}
+        />
       )}
     </div>
   );

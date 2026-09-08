@@ -8,7 +8,7 @@ import {
   deleteProduct,
 } from '../controllers/product.controller.js';
 import { getProductCustomization } from '../controllers/customization.controller.js';
-import { authenticate, authorize } from '../middlewares/auth.middleware.js';
+import { authenticate, authorize, requirePermission } from '../middlewares/auth.middleware.js';
 
 import { cacheControl } from '../middlewares/cacheControl.middleware.js';
 
@@ -20,9 +20,9 @@ router.get('/:id/related', cacheControl(0), getRelatedProducts);
 router.get('/:id/customization', cacheControl(0), getProductCustomization);
 router.get('/:slug', cacheControl(0), getProductBySlug);
 
-// Admin-only routes
-router.post('/', authenticate, authorize('ADMIN'), createProduct);
-router.patch('/:id', authenticate, authorize('ADMIN'), updateProduct);
-router.delete('/:id', authenticate, authorize('ADMIN'), deleteProduct);
+// Admin / Staff with permission routes
+router.post('/', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('products'), createProduct);
+router.patch('/:id', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('products'), updateProduct);
+router.delete('/:id', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('products'), deleteProduct);
 
 export default router;

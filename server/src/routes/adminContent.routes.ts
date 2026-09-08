@@ -8,13 +8,14 @@ import {
   adminGetBlockContent,
   adminUpdateBlockContent,
 } from '../controllers/content.controller.js';
-import { authenticate, authorize } from '../middlewares/auth.middleware.js';
+import { authenticate, authorize, requirePermission } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
-// Protect all admin content endpoints with Authentication and ADMIN Role
+// Protect all admin content endpoints with Authentication and ADMIN/STAFF Role + content permission
 router.use(authenticate);
-router.use(authorize('ADMIN'));
+router.use(authorize('ADMIN', 'STAFF'));
+router.use(requirePermission('content'));
 
 // Page CRUD
 router.get('/pages', adminGetPages);

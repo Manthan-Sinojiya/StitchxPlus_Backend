@@ -1,4 +1,31 @@
-export type UserRole = 'CUSTOMER' | 'ADMIN' | 'STAFF';
+export type UserRole = 'CUSTOMER' | 'ADMIN' | 'STAFF' | string;
+
+export type AdminPermission =
+  | 'overview'
+  | 'products'
+  | 'categories'
+  | 'fabrics'
+  | 'customizations'
+  | 'orders'
+  | 'customers'
+  | 'coupons'
+  | 'blogs'
+  | 'content'
+  | 'audit_logs'
+  | 'emails'
+  | 'roles';
+
+export interface Role {
+  id: string;
+  _id?: string;
+  name: string;
+  slug: string;
+  description?: string;
+  permissions: string[];
+  isSystem?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
 
 export interface HealthResponse {
   status: 'ok';
@@ -22,6 +49,8 @@ export interface User {
   email: string;
   name: string;
   role: UserRole;
+  permissions?: string[];
+  customPermissions?: string[];
   phone?: string;
   isVerified?: boolean;
   createdAt: string;
@@ -130,6 +159,9 @@ export interface Product {
   basePrice: number;
   compareAtPrice?: number;
   currency?: string;
+  gstRate?: number;
+  isGstIncluded?: boolean;
+  hsnCode?: string;
   images: Array<string | ProductImage>;
   category: Category | string;
   categories?: Array<Category | string>;
@@ -394,6 +426,8 @@ export interface Cart {
   subtotal: number;
   discount: number;
   shipping: number;
+  taxableAmount?: number;
+  totalGstAmount?: number;
   total: number;
   createdAt?: string;
   updatedAt?: string;
@@ -439,10 +473,15 @@ export interface OrderItemSnapshot {
     sku: string;
     basePrice: number;
     image?: string;
+    gstRate?: number;
+    hsnCode?: string;
+    isGstIncluded?: boolean;
   };
   quantity: number;
   unitPrice: number;
   totalPrice: number;
+  taxableAmount?: number;
+  gstAmount?: number;
   selectedColor?: { name: string; hex?: string };
   selectedSize?: string;
   customization?: CustomizationSnapshot;
@@ -505,6 +544,15 @@ export interface Order {
   subtotal: number;
   discount: number;
   shipping: number;
+  taxableAmount?: number;
+  totalGstAmount?: number;
+  taxType?: 'INTRA_STATE' | 'INTER_STATE';
+  cgstAmount?: number;
+  sgstAmount?: number;
+  igstAmount?: number;
+  customerGstin?: string;
+  invoiceNumber?: string;
+  invoiceDate?: string;
   totalAmount: number;
   status: OrderStatus;
   paymentStatus: PaymentStatus;
@@ -519,6 +567,12 @@ export interface CheckoutValidateResult {
   subtotal: number;
   discount: number;
   shipping: number;
+  taxableAmount?: number;
+  totalGstAmount?: number;
+  taxType?: 'INTRA_STATE' | 'INTER_STATE';
+  cgstAmount?: number;
+  sgstAmount?: number;
+  igstAmount?: number;
   totalAmount: number;
   itemCount: number;
   items: OrderItemSnapshot[];
@@ -530,6 +584,7 @@ export interface CreatePaymentInput {
   shippingAddress: Address;
   billingAddress: Address;
   shippingMethod?: string;
+  customerGstin?: string;
 }
 
 export interface CreatePaymentResult {
@@ -548,5 +603,26 @@ export interface CreateOrderInput {
   shippingMethod?: string;
   paymentMethod?: string;
   paymentIntentId?: string;
+  customerGstin?: string;
+}
+
+export interface AdminEmailPayload {
+  to?: string;
+  broadcastTo?: 'ALL_CUSTOMERS' | 'RECENT_BUYERS';
+  subject: string;
+  message: string;
+  templateType?: 'custom' | 'announcement' | 'offer' | 'order_update';
+}
+
+export interface EmailLog {
+  id: string;
+  _id?: string;
+  recipient: string;
+  subject: string;
+  templateType?: string;
+  status: 'SENT' | 'FAILED';
+  error?: string;
+  sentBy?: string;
+  createdAt: string;
 }
 

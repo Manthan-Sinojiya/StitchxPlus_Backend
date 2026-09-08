@@ -13,8 +13,9 @@ export class CheckoutController {
     try {
       const userId = (req as any).user?.id;
       const sessionId = req.headers['x-session-id'] as string;
+      const shippingState = (req.query.state as string) || (req.body?.shippingAddress?.state as string);
 
-      const result = await this.checkoutService.validateCheckout(userId, sessionId);
+      const result = await this.checkoutService.validateCheckout(userId, sessionId, shippingState);
       sendSuccess(res, result, 'Checkout validation successful');
     } catch (err) {
       next(err);

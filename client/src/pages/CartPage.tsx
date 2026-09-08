@@ -95,9 +95,9 @@ export const CartPage: React.FC = () => {
             </Card>
           ) : (
             /* Main 2-Column Cart Grid */
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 3xl:gap-12 items-start">
               {/* Left Column: Items List */}
-              <div className="lg:col-span-8 space-y-4">
+              <div className="lg:col-span-8 3xl:col-span-8 space-y-4">
                 {items.map((item) => {
                   const selectedOpts = item.customization?.selectedOptions || {};
                   const optEntries = Object.entries(selectedOpts);
@@ -273,7 +273,7 @@ export const CartPage: React.FC = () => {
               </div>
 
               {/* Right Column: Order Summary & Coupon */}
-              <div className="lg:col-span-4 space-y-6">
+              <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
                 {/* Order Summary Card */}
                 <Card className="p-6 bg-white border border-slate-200 shadow-sm rounded-xl space-y-6">
                   <h2 className="text-lg font-serif font-bold text-navy-900 border-b border-slate-100 pb-3">
@@ -321,6 +321,19 @@ export const CartPage: React.FC = () => {
                       <span>Subtotal</span>
                       <span className="font-semibold text-slate-900">${cart?.subtotal || 0}</span>
                     </div>
+
+                    {cart?.taxableAmount !== undefined && cart?.totalGstAmount !== undefined && cart.totalGstAmount > 0 && (
+                      <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-xs space-y-1 my-1">
+                        <div className="flex justify-between text-slate-500">
+                          <span>Taxable Value</span>
+                          <span className="font-mono text-slate-700">₹{cart.taxableAmount.toFixed(2)}</span>
+                        </div>
+                        <div className="flex justify-between text-slate-500">
+                          <span>Estimated GST (Included)</span>
+                          <span className="font-mono text-slate-700">₹{cart.totalGstAmount.toFixed(2)}</span>
+                        </div>
+                      </div>
+                    )}
 
                     {cart && cart.discount > 0 && (
                       <div className="flex justify-between text-emerald-600 font-medium">

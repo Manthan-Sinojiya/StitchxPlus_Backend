@@ -9,6 +9,8 @@
     scroll-behavior: smooth;
     background-color: #FAF8F5;
     color: #15171D;
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
   body {
@@ -18,6 +20,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
   h1,
@@ -93,19 +97,30 @@
 /* Unified Layout Utility Classes */
 @layer components {
 
-  /* Standard Page Container */
+  /* Standard Page Container (Responsive for Mobile, MacBook & 4K) */
   .site-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16;
   }
 
-  /* Standard Major Section Padding */
+  /* Wide Screen Container for Catalogs & Dashboards */
+  .site-container-wide {
+    @apply max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2000px] 4k:max-w-[2560px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16;
+  }
+
+  /* Standard Major Section Padding (Mobile to 4K) */
   .section-padding {
-    @apply py-12 md:py-16 lg:py-24;
+    @apply py-10 sm:py-12 md:py-16 lg:py-20 3xl:py-24 4k:py-32;
   }
 
   /* Compact Section Padding */
   .section-padding-sm {
-    @apply py-8 md:py-12;
+    @apply py-6 sm:py-8 md:py-10 lg:py-14 3xl:py-18 4k:py-24;
+  }
+
+  /* Responsive Data Table Scrolling Container */
+  .table-responsive {
+    @apply w-full overflow-x-auto overscroll-x-contain rounded-2xl;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Luxury Editorial Article Typography System */

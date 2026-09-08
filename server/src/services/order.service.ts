@@ -46,7 +46,11 @@ export class OrderService {
     }
 
     // Otherwise, validate cart and snapshot current items
-    const validation = await this.checkoutService.validateCheckout(userId, sessionId);
+    const validation = await this.checkoutService.validateCheckout(
+      userId,
+      sessionId,
+      input.shippingAddress.state,
+    );
     if (!validation.isValid) {
       throw new AppError(
         `Order creation failed: items unavailable (${validation.unavailableItems?.join(', ')})`,
@@ -57,11 +61,14 @@ export class OrderService {
     const orderNumber =
       input.orderNumber ||
       `STX-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+    const invoiceNumber = `INV-${new Date().getFullYear()}-${Date.now().toString(36).toUpperCase()}`;
 
     const order = await OrderModel.create({
       userId: userId && Types.ObjectId.isValid(userId) ? new Types.ObjectId(userId) : undefined,
       sessionId: !userId ? sessionId : undefined,
       orderNumber,
+      invoiceNumber,
+      invoiceDate: new Date(),
       items: validation.items,
       shippingAddress: input.shippingAddress,
       billingAddress: input.billingAddress,
@@ -69,6 +76,13 @@ export class OrderService {
       subtotal: validation.subtotal,
       discount: validation.discount,
       shipping: validation.shipping,
+      taxableAmount: validation.taxableAmount || 0,
+      totalGstAmount: validation.totalGstAmount || 0,
+      taxType: validation.taxType || 'INTRA_STATE',
+      cgstAmount: validation.cgstAmount || 0,
+      sgstAmount: validation.sgstAmount || 0,
+      igstAmount: validation.igstAmount || 0,
+      customerGstin: input.customerGstin,
       totalAmount: validation.totalAmount,
       status: 'pending',
       paymentStatus: input.paymentIntentId ? 'paid' : 'pending',
@@ -141,7 +155,12 @@ export class OrderService {
   /**
    * Retrieves an order by ID or orderNumber, with strict ownership check
    */
-  async getOrderById(orderIdOrNumber: string, userId?: string): Promise<IOrderDocument> {
+  async getOrderById(
+    orderIdOrNumber: string,
+    userId?: string,
+    sessionId?: string,
+    isAdmin: boolean = false,
+  ): Promise<IOrderDocument> {
     const isObjectId = Types.ObjectId.isValid(orderIdOrNumber);
     const order = await OrderModel.findOne({
       $or: [
@@ -154,7 +173,23 @@ export class OrderService {
       throw new AppError('Order not found', 404);
     }
 
-    if (userId && order.userId && order.userId.toString() !== userId) {
+    if (isAdmin) {
+      return order;
+    }
+
+    // If order is bound to an authenticated user account
+    if (order.userId) {
+      if (!userId) {
+        throw new AppError('Authentication required to access this order', 401);
+      }
+      if (order.userId.toString() !== userId) {
+        throw new AppError('Forbidden: You do not have permission to access this order', 403);
+      }
+      return order;
+    }
+
+    // Guest order: verify guest session ID if provided
+    if (order.sessionId && sessionId && order.sessionId !== sessionId) {
       throw new AppError('Forbidden: You do not have permission to access this order', 403);
     }
 

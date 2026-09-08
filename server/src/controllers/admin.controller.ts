@@ -309,6 +309,56 @@ export class AdminController {
       next(error);
     }
   };
+
+  // Email Center
+  public sendCustomEmail = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const { to, broadcastTo, subject, message, templateType } = req.body;
+      const { emailService } = await import('../services/email.service.js');
+      const { UserModel } = await import('../models/user.model.js');
+      const { OrderModel } = await import('../models/order.model.js');
+
+      let recipients: string[] = [];
+
+      if (to && typeof to === 'string' && to.trim().length > 0) {
+        recipients = [to.trim()];
+      } else if (broadcastTo === 'ALL_CUSTOMERS') {
+        const users = await UserModel.find({ role: 'CUSTOMER' }).select('email').lean();
+        recipients = users.map((u) => u.email).filter(Boolean);
+      } else if (broadcastTo === 'RECENT_BUYERS') {
+        const emails = await OrderModel.distinct('shippingAddress.email');
+        recipients = emails.filter(Boolean);
+      }
+
+      if (recipients.length === 0) {
+        res.status(400).json({ success: false, message: 'No valid recipient email address found' });
+        return;
+      }
+
+      const result = await emailService.sendCustomAdminEmail({
+        recipients,
+        subject,
+        message,
+        templateType: templateType || 'admin_announcement',
+        sentBy: (req as any).user?.email || 'admin',
+      });
+
+      res.status(200).json({ success: true, data: result, message: `Dispatched to ${result.sent} recipient(s)` });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  public getEmailLogs = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const limit = req.query.limit ? parseInt(req.query.limit as string, 10) : 50;
+      const { emailService } = await import('../services/email.service.js');
+      const logs = await emailService.getEmailLogs(limit);
+      res.status(200).json({ success: true, data: logs });
+    } catch (error) {
+      next(error);
+    }
+  };
 }
 
 export const adminController = new AdminController();

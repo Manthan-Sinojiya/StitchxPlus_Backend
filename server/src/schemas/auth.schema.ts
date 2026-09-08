@@ -6,7 +6,12 @@ export const registerSchema = z.object({
     email: z.string().email('Valid email address required'),
     password: z.string().min(6, 'Password must be at least 6 characters'),
     role: z.enum(['CUSTOMER', 'ADMIN', 'STAFF']).optional(),
-    phone: z.string().optional(),
+    phone: z
+      .string()
+      .optional()
+      .refine((val) => !val || /^[+]?[0-9]{7,15}$/.test(val.replace(/[\s\-()]/g, '')), {
+        message: 'Phone number must contain only numbers (7 to 15 digits)',
+      }),
   }),
 });
 

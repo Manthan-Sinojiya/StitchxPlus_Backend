@@ -1,23 +1,40 @@
 import { useState, useEffect } from 'react';
-import { Search, Eye } from 'lucide-react';
+import { Search, Eye, Shield, Key } from 'lucide-react';
 import { Button, Modal, useToast, Loader, Pagination } from '../../components/ui';
 import { adminService } from '../../services/adminService';
 
 export function AdminCustomersPage() {
   const [customers, setCustomers] = useState<any[]>([]);
+  const [rolesList, setRolesList] = useState<any[]>([]);
+  const [availablePermissions, setAvailablePermissions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
   const [selectedCustomer, setSelectedCustomer] = useState<any | null>(null);
   const [customerDetail, setCustomerDetail] = useState<any | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
+
+  // Role Management Modal
+  const [roleModalUser, setRoleModalUser] = useState<any | null>(null);
+  const [selectedRole, setSelectedRole] = useState('CUSTOMER');
+  const [selectedCustomPermissions, setSelectedCustomPermissions] = useState<string[]>([]);
+  const [updatingRole, setUpdatingRole] = useState(false);
   const { toast } = useToast();
 
-  const fetchCustomers = async () => {
+  // Debounce search query to prevent unnecessary API calling on every keystroke
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  const fetchCustomers = async (searchTerm = debouncedSearch) => {
     try {
       setLoading(true);
-      const res = await adminService.getCustomers({ search, limit: 50 });
+      const res = await adminService.getCustomers({ search: searchTerm, limit: 50 });
       setCustomers(res.customers || []);
     } catch (_err) {
       toast('error', 'Error', 'Failed to load customer list.');
@@ -27,15 +44,28 @@ export function AdminCustomersPage() {
   };
 
   useEffect(() => {
-    fetchCustomers();
+    fetchCustomers(debouncedSearch);
     setCurrentPage(1);
-  }, [search]);
+  }, [debouncedSearch]);
 
   const totalPages = Math.ceil((customers || []).length / itemsPerPage) || 1;
   const paginatedCustomers = (customers || []).slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage,
   );
+
+  useEffect(() => {
+    const loadRoles = async () => {
+      try {
+        const res = await adminService.getRoles();
+        setRolesList(res.roles || []);
+        setAvailablePermissions(res.availablePermissions || []);
+      } catch (_err) {
+        // Non-blocking
+      }
+    };
+    loadRoles();
+  }, []);
 
   const openCustomerDetail = async (cust: any) => {
     setSelectedCustomer(cust);
@@ -47,6 +77,31 @@ export function AdminCustomersPage() {
       toast('error', 'Error', 'Failed to load customer profile details.');
     } finally {
       setLoadingDetail(false);
+    }
+  };
+
+  const openRoleModal = (user: any) => {
+    setRoleModalUser(user);
+    setSelectedRole(user.role || 'CUSTOMER');
+    setSelectedCustomPermissions(user.customPermissions || []);
+  };
+
+  const handleSaveUserRole = async () => {
+    if (!roleModalUser) return;
+    try {
+      setUpdatingRole(true);
+      await adminService.updateUserRoleAndPermissions(
+        roleModalUser.id || roleModalUser._id,
+        selectedRole,
+        selectedCustomPermissions,
+      );
+      toast('success', 'Role Updated', `Role for ${roleModalUser.name} updated to ${selectedRole}.`);
+      setRoleModalUser(null);
+      fetchCustomers();
+    } catch (err: any) {
+      toast('error', 'Update Failed', err.message || 'Failed to update user role.');
+    } finally {
+      setUpdatingRole(false);
     }
   };
 
@@ -86,13 +141,14 @@ export function AdminCustomersPage() {
         </div>
       ) : (
         <>
-          <div className="bg-white rounded-2xl border border-slate-200/80 overflow-x-auto shadow-xs">
-            <table className="w-full text-left text-xs min-w-[650px]">
+          <div className="bg-white rounded-2xl border border-slate-200/80 overflow-x-auto shadow-xs table-responsive">
+            <table className="w-full text-left text-xs min-w-[750px]">
               <thead className="bg-slate-50 text-slate-600 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200/80">
                 <tr>
                   <th className="py-3.5 px-4">Client Name</th>
                   <th className="py-3.5 px-4">Email</th>
-                  <th className="py-3.5 px-4">Commissions Placed</th>
+                  <th className="py-3.5 px-4">Access Role</th>
+                  <th className="py-3.5 px-4">Commissions</th>
                   <th className="py-3.5 px-4">Lifetime Value</th>
                   <th className="py-3.5 px-4 text-right">Action</th>
                 </tr>
@@ -108,25 +164,47 @@ export function AdminCustomersPage() {
                         {c.name}
                       </td>
                       <td className="py-3.5 px-4 text-slate-700 font-mono">{c.email}</td>
+                      <td className="py-3.5 px-4">
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                          (c.role || '').toUpperCase() === 'ADMIN'
+                            ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                            : (c.role || '').toUpperCase() === 'STAFF'
+                              ? 'bg-blue-50 text-blue-800 border border-blue-200'
+                              : 'bg-slate-100 text-slate-700'
+                        }`}>
+                          {c.role || 'CUSTOMER'}
+                        </span>
+                      </td>
                       <td className="py-3.5 px-4 font-bold text-slate-900">{c.orderCount || 0} Orders</td>
                       <td className="py-3.5 px-4 font-bold text-amber-800">
                         ${(c.totalSpent || 0).toFixed(2)} USD
                       </td>
                       <td className="py-3.5 px-4 text-right">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => openCustomerDetail(c)}
-                          leftIcon={<Eye className="w-3.5 h-3.5" />}
-                        >
-                          View Profile
-                        </Button>
+                        <div className="flex items-center justify-end gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => openRoleModal(c)}
+                            leftIcon={<Shield className="w-3.5 h-3.5 text-amber-700" />}
+                            className="border-slate-200 text-slate-700 hover:bg-slate-100"
+                          >
+                            Role & Access
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => openCustomerDetail(c)}
+                            leftIcon={<Eye className="w-3.5 h-3.5" />}
+                          >
+                            Profile
+                          </Button>
+                        </div>
                       </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-slate-400 font-medium">
+                    <td colSpan={6} className="py-8 text-center text-slate-400 font-medium">
                       No customers found matching query.
                     </td>
                   </tr>
@@ -212,6 +290,101 @@ export function AdminCustomersPage() {
             </div>
           </div>
         )}
+      </Modal>
+
+      {/* Role & Permissions Assignment Modal */}
+      <Modal
+        isOpen={!!roleModalUser}
+        onClose={() => setRoleModalUser(null)}
+        title={`Assign Role & Tab Access — ${roleModalUser?.name}`}
+        maxWidth="2xl"
+      >
+        <div className="space-y-6 text-xs text-slate-900">
+          <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-950 flex items-start gap-2">
+            <Key className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold">Modify User Role & Tab Authorization</p>
+              <p className="text-[11px] text-amber-800 mt-0.5">
+                Grant or restrict admin dashboard tab access for this user. Select a standard role or configure custom tab overrides.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <label className="block font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-1.5">
+              Select Primary Role *
+            </label>
+            <select
+              value={selectedRole}
+              onChange={(e) => setSelectedRole(e.target.value)}
+              className="w-full text-xs font-semibold p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-amber-500"
+            >
+              <option value="CUSTOMER">CUSTOMER — Standard Storefront Shopper</option>
+              <option value="ADMIN">ADMIN / SUPER ADMIN — Full Store Privileges</option>
+              <option value="STAFF">STAFF — Baseline Store Associate</option>
+              {rolesList
+                .filter((r) => !['admin', 'customer', 'staff'].includes(r.slug.toLowerCase()))
+                .map((r) => (
+                  <option key={r.slug} value={r.slug}>
+                    {r.name} ({r.permissions?.length || 0} Tabs)
+                  </option>
+                ))}
+            </select>
+          </div>
+
+          {selectedRole !== 'CUSTOMER' && (
+            <div className="space-y-3 pt-2 border-t border-slate-200">
+              <div className="flex justify-between items-center">
+                <h4 className="font-bold text-slate-900 uppercase text-[11px] tracking-wider">
+                  Custom Tab Permissions Override
+                </h4>
+                <span className="text-[10px] text-slate-400 font-mono">OPTIONAL OVERRIDES</span>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Check specific tabs to grant extra permissions beyond the user's primary role.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 max-h-48 overflow-y-auto">
+                {availablePermissions.map((perm) => {
+                  const isChecked = selectedCustomPermissions.includes(perm.key);
+                  return (
+                    <label
+                      key={perm.key}
+                      className={`p-2 rounded-lg border text-xs flex items-center gap-2 cursor-pointer transition-colors ${
+                        isChecked
+                          ? 'border-amber-500 bg-amber-50/60 text-slate-900 font-semibold'
+                          : 'border-slate-200 bg-white text-slate-700'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => {
+                          if (isChecked) {
+                            setSelectedCustomPermissions(selectedCustomPermissions.filter((k) => k !== perm.key));
+                          } else {
+                            setSelectedCustomPermissions([...selectedCustomPermissions, perm.key]);
+                          }
+                        }}
+                        className="w-3.5 h-3.5 text-amber-600 rounded border-slate-300 focus:ring-amber-500"
+                      />
+                      <span>{perm.label}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <div className="pt-4 border-t border-slate-200 flex justify-end gap-3">
+            <Button variant="outline" size="sm" onClick={() => setRoleModalUser(null)}>
+              Cancel
+            </Button>
+            <Button variant="gold" size="sm" isLoading={updatingRole} onClick={handleSaveUserRole}>
+              Save Role & Access
+            </Button>
+          </div>
+        </div>
       </Modal>
     </div>
   );

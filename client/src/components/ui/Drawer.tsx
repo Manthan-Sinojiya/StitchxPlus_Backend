@@ -59,10 +59,10 @@ export function Drawer({
   if (!isOpen) return null;
 
   const widths = {
-    sm: 'max-w-xs',
-    md: 'max-w-md',
-    lg: 'max-w-lg',
-    xl: 'max-w-xl',
+    sm: 'max-w-full sm:max-w-xs',
+    md: 'max-w-full sm:max-w-md',
+    lg: 'max-w-full sm:max-w-lg',
+    xl: 'max-w-full sm:max-w-xl 2xl:max-w-2xl',
   };
 
   const positionStyles = {
@@ -93,9 +93,9 @@ export function Drawer({
         )}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4.5 border-b border-slate-100 bg-slate-50/60">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4.5 border-b border-slate-100 bg-slate-50/60">
           {title ? (
-            <h3 ref={drawerRef} tabIndex={-1} id="drawer-title" className="text-lg font-bold text-slate-950 font-serif outline-none">{title}</h3>
+            <h3 ref={drawerRef} tabIndex={-1} id="drawer-title" className="text-base sm:text-lg font-bold text-slate-950 font-serif outline-none">{title}</h3>
           ) : (
             <div />
           )}
@@ -110,7 +110,7 @@ export function Drawer({
 
         {/* Optional Free Shipping Threshold Progress Bar */}
         {showShippingBar && (
-          <div className="px-6 py-3 bg-amber-500/10 border-b border-amber-500/20 text-xs font-semibold text-slate-800 space-y-1.5">
+          <div className="px-4 sm:px-6 py-2.5 sm:py-3 bg-amber-500/10 border-b border-amber-500/20 text-xs font-semibold text-slate-800 space-y-1.5">
             <div className="flex justify-between items-center">
               <span>
                 {amountRemaining > 0 ? (
@@ -133,10 +133,10 @@ export function Drawer({
         )}
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-6">{children}</div>
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</div>
 
         {/* Footer */}
-        {footer && <div className="p-6 border-t border-slate-100 bg-slate-50/40">{footer}</div>}
+        {footer && <div className="p-4 sm:p-6 border-t border-slate-100 bg-slate-50/40">{footer}</div>}
       </aside>
     </div>
   );

@@ -58,7 +58,7 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="max-w-lg mx-auto py-10 px-4">
+    <div className="max-w-lg 3xl:max-w-xl mx-auto py-8 sm:py-10 px-4">
       <SEOHead
         title="Create Bespoke Profile | Stitchx Plus LLC"
         description="Join Stitchx Plus for tailor-made custom menswear, saved measurement patterns, and 3D suit customization."
@@ -102,10 +102,13 @@ export function RegisterPage() {
 
             <Input
               label="Phone Number (Optional)"
-              placeholder="+1 (555) 000-0000"
+              type="tel"
+              numericOnly
+              placeholder="+1234567890"
               startIcon={<Phone className="w-4 h-4" />}
               {...register('phone')}
               error={errors.phone?.message}
+              helperText="Numbers only (7 to 15 digits)"
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

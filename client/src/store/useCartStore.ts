@@ -32,6 +32,7 @@ export const useCartStore = create<CartState>((set, get) => ({
   toggleCart: () => set((state) => ({ isOpen: !state.isOpen })),
 
   fetchCart: async () => {
+    if (get().isLoading) return;
     set({ isLoading: true, error: null });
     try {
       const cart = await cartService.getCart();

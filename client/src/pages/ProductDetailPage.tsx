@@ -81,7 +81,7 @@ export function ProductDetailPage() {
     } finally {
       setIsLoadingCustomData(false);
     }
-  }, [product]);
+  }, [product?.id, product?.slug]);
 
   // Initialize selectedOptions defaults when groups are loaded (kept empty initially so customer explicitly chooses)
   useEffect(() => {
@@ -97,7 +97,7 @@ export function ProductDetailPage() {
     if (isCustomizing && product) {
       loadCustomizationOptions();
     }
-  }, [isCustomizing, product, loadCustomizationOptions]);
+  }, [isCustomizing, product?.id, product?.isCustomizable, loadCustomizationOptions]);
 
   // Debounced calculate live price when options change
   useEffect(() => {
@@ -455,9 +455,9 @@ export function ProductDetailPage() {
       </nav>
 
       {/* Main Interactive Grid Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 3xl:gap-16 items-start">
         {/* Left Column: Image Stage / Customized Preview / Compare Slider */}
-        <div className="space-y-4 lg:sticky lg:top-24">
+        <div className="lg:col-span-6 xl:col-span-7 3xl:col-span-7 space-y-4 lg:sticky lg:top-24">
           {/* Mode Switcher Tabs (Shown when customizing) - Commented Out
           {isCustomizing && (
             <div className="flex items-center justify-between bg-navy-950 p-1.5 rounded-2xl border border-navy-800 shadow-md">
@@ -567,7 +567,7 @@ export function ProductDetailPage() {
         </div>
 
         {/* Right Column: Garment Specs OR In-Page Step-by-Step Customization Panel */}
-        <div className="space-y-8">
+        <div className="lg:col-span-6 xl:col-span-5 3xl:col-span-5 space-y-8">
           {/* Header & Badges */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">

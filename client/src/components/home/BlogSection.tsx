@@ -45,7 +45,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ title, subtitle }) => 
   const displayBlogs = blogs.slice(0, 3);
 
   return (
-    <section className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4">
+    <section className="space-y-6 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4">
       {/* Header Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-4">
         <div className="space-y-2">
@@ -72,13 +72,13 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ title, subtitle }) => 
 
       {/* Content Area */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 gap-6 sm:gap-8">
           {[1, 2, 3].map((i) => (
             <div key={i} className="animate-pulse bg-slate-100 rounded-3xl h-80 w-full" />
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 gap-6 sm:gap-8">
           {displayBlogs.map((post) => (
             <Link
               key={post.id || post._id}

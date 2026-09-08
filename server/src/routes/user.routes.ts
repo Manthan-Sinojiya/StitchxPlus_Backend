@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { UserController } from '../controllers/user.controller.js';
-import { authenticate } from '../middlewares/auth.middleware.js';
+import { authenticate, authorize, requirePermission } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 const userController = new UserController();
@@ -21,9 +21,9 @@ router.get('/me/wishlist', authenticate, userController.getWishlist);
 router.post('/me/wishlist/:productId', authenticate, userController.addToWishlist);
 router.delete('/me/wishlist/:productId', authenticate, userController.removeFromWishlist);
 
-// Admin / General User Management
-router.get('/', userController.getUsers);
-router.get('/:id', userController.getUserById);
-router.post('/', userController.createUser);
+// Admin / User Management (Strictly Protected)
+router.get('/', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('customers'), userController.getUsers);
+router.get('/:id', authenticate, userController.getUserById);
+router.post('/', authenticate, authorize('ADMIN'), userController.createUser);
 
 export default router;

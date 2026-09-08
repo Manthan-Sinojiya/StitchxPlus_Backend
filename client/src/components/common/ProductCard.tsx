@@ -3,6 +3,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { Eye, Star, Heart, Plus, Minus, Sparkles, ShoppingBag, ShieldCheck } from 'lucide-react';
 import { useCartStore } from '../../store/useCartStore';
 import { useAuthStore } from '../../store/useAuthStore';
+import { userService } from '../../services/userService';
 import { useToast, Modal } from '../ui';
 
 
@@ -156,14 +157,47 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const showSale = hasDiscount;
 
   // Handlers
-  const handleWishlistClick = (e: React.MouseEvent) => {
+  const handleWishlistClick = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setLocalWishlisted(!localWishlisted);
+
+    if (!productId) return;
+
     if (onWishlistToggle) {
+      setLocalWishlisted(!localWishlisted);
       onWishlistToggle(productId);
-    } else {
-      toast('info', localWishlisted ? 'Removed from Wishlist' : 'Saved to Wishlist', product.name);
+      return;
+    }
+
+    if (!user) {
+      toast('info', 'Sign in to Save', 'Please sign in to save this garment to your bespoke wishlist.', {
+        label: 'Sign In',
+        onClick: () => {
+          window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+        },
+      });
+      return;
+    }
+
+    const nextState = !localWishlisted;
+    setLocalWishlisted(nextState);
+
+    try {
+      if (nextState) {
+        await userService.addToWishlist(productId);
+        toast('success', 'Saved to Wishlist', `${product.name} saved to your bespoke wishlist.`, {
+          label: 'View Wishlist',
+          onClick: () => {
+            window.location.href = '/account?tab=wishlist';
+          },
+        });
+      } else {
+        await userService.removeFromWishlist(productId);
+        toast('info', 'Removed from Wishlist', `${product.name} removed from your wishlist.`);
+      }
+    } catch (_err) {
+      setLocalWishlisted(!nextState);
+      toast('error', 'Wishlist Error', 'Could not update your wishlist. Please try again.');
     }
   };
 

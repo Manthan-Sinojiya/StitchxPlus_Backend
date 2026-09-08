@@ -18,10 +18,19 @@ export function CollectionsPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState<string>(initialSearch);
   const [sortBy, setSortBy] = useState<string>('featured');
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+
+  // Debounce search query to prevent unnecessary API calling on every keystroke
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchQuery(searchQuery);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   // Synchronize URL parameters with component state
   useEffect(() => {
@@ -29,6 +38,7 @@ export function CollectionsPage() {
     const q = searchParams.get('search') || '';
     setSelectedCategory(cat);
     setSearchQuery(q);
+    setDebouncedSearchQuery(q);
   }, [searchParams, slug]);
 
   // Load categories
@@ -40,7 +50,7 @@ export function CollectionsPage() {
     }).catch(() => {});
   }, []);
 
-  // Fetch products based on filters
+  // Fetch products based on filters (triggered on debounced search)
   useEffect(() => {
     setLoading(true);
     const params: any = {
@@ -51,8 +61,8 @@ export function CollectionsPage() {
     if (selectedCategory && selectedCategory !== 'all') {
       params.category = selectedCategory;
     }
-    if (searchQuery.trim()) {
-      params.search = searchQuery.trim();
+    if (debouncedSearchQuery.trim()) {
+      params.search = debouncedSearchQuery.trim();
     }
     if (sortBy === 'price-low') {
       params.sort = 'price';
@@ -77,7 +87,7 @@ export function CollectionsPage() {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [selectedCategory, searchQuery, sortBy, currentPage]);
+  }, [selectedCategory, debouncedSearchQuery, sortBy, currentPage]);
 
   const handleCategoryChange = (val: string) => {
     setSelectedCategory(val);
@@ -94,23 +104,17 @@ export function CollectionsPage() {
   const handleSearchChange = (val: string) => {
     setSearchQuery(val);
     setCurrentPage(1);
-    const newParams = new URLSearchParams(searchParams);
-    if (val.trim()) {
-      newParams.set('search', val.trim());
-    } else {
-      newParams.delete('search');
-    }
-    setSearchParams(newParams, { replace: true });
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    handleSearchChange(searchQuery);
+    setDebouncedSearchQuery(searchQuery);
   };
 
   const clearFilters = () => {
     setSelectedCategory('all');
     setSearchQuery('');
+    setDebouncedSearchQuery('');
     setSortBy('featured');
     setCurrentPage(1);
     setSearchParams({});
@@ -245,7 +249,7 @@ export function CollectionsPage() {
 
       {/* Product Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 4k:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 3xl:gap-10">
           {Array.from({ length: 8 }).map((_, idx) => (
             <div key={idx} className="space-y-4 rounded-3xl bg-cream-50/70 p-4 border border-charcoal-200/60 animate-pulse">
               <div className="aspect-[3/4] w-full rounded-2xl bg-charcoal-200/40" />
@@ -271,7 +275,7 @@ export function CollectionsPage() {
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 4k:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 3xl:gap-10">
           {products.map((product) => (
             <ProductCard key={product.id || (product as any)._id} product={product} />
           ))}

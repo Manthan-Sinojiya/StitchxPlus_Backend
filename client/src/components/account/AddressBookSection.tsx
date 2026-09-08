@@ -80,6 +80,12 @@ export function AddressBookSection() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanPhone = (formData.phone || '').replace(/[\s\-()]/g, '');
+    if (cleanPhone && !/^[+]?[0-9]{7,15}$/.test(cleanPhone)) {
+      toast('error', 'Invalid Phone Number', 'Phone number must contain only numbers (7 to 15 digits).');
+      return;
+    }
+
     try {
       setSubmitting(true);
       if (editingAddress) {
@@ -160,13 +166,13 @@ export function AddressBookSection() {
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 3xl:grid-cols-3 gap-4">
           {addresses.map((addr) => {
             const id = addr._id || addr.id || '';
             return (
               <div
                 key={id}
-                className={`p-5 rounded-2xl border transition-all space-y-3 relative ${
+                className={`p-4 sm:p-5 rounded-2xl border transition-all space-y-3 relative ${
                   addr.isDefault
                     ? 'border-gold-500 bg-gold-500/5 shadow-sm'
                     : 'border-navy-100 bg-white hover:border-navy-300'
@@ -199,7 +205,7 @@ export function AddressBookSection() {
                   </div>
                 </div>
 
-                <div className="text-xs text-navy-700 space-y-0.5">
+                <div className="text-xs text-navy-600 space-y-0.5">
                   <p className="font-semibold text-navy-900">
                     {addr.firstName} {addr.lastName}
                   </p>
@@ -209,13 +215,13 @@ export function AddressBookSection() {
                     {addr.city}, {addr.state} {addr.zipCode}
                   </p>
                   <p>{addr.country}</p>
-                  <p className="text-navy-500 pt-1">Phone: {addr.phone}</p>
+                  {addr.phone && <p className="text-navy-500 mt-1 font-mono">{addr.phone}</p>}
                 </div>
 
                 {!addr.isDefault && (
                   <button
                     onClick={() => handleSetDefault(id)}
-                    className="text-xs text-gold-600 font-semibold hover:text-gold-700 flex items-center gap-1 pt-1"
+                    className="text-xs font-semibold text-gold-600 hover:text-gold-700 flex items-center gap-1 pt-1"
                   >
                     <Star className="w-3.5 h-3.5" /> Set as Default
                   </button>
@@ -230,6 +236,7 @@ export function AddressBookSection() {
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
+        maxWidth="lg"
         title={editingAddress ? 'Edit Address' : 'Add New Address'}
       >
         <form onSubmit={handleSave} className="space-y-4">
@@ -240,7 +247,7 @@ export function AddressBookSection() {
             required
           />
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
             <Input
               label="First Name"
               value={formData.firstName}
@@ -268,7 +275,7 @@ export function AddressBookSection() {
             onChange={(e) => setFormData({ ...formData, apartment: e.target.value })}
           />
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Input
               label="City"
               value={formData.city}
@@ -289,7 +296,7 @@ export function AddressBookSection() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
             <Input
               label="Country"
               value={formData.country}
@@ -298,8 +305,12 @@ export function AddressBookSection() {
             />
             <Input
               label="Phone Number"
+              type="tel"
+              numericOnly
               value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/[^0-9+]/g, '') })}
+              placeholder="+1234567890"
+              helperText="Numbers only (7 to 15 digits)"
               required
             />
           </div>
@@ -314,7 +325,7 @@ export function AddressBookSection() {
             Set as default shipping address
           </label>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-navy-100">
+          <div className="flex flex-col-reverse xs:flex-row items-stretch xs:items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-navy-100">
             <Button type="button" variant="ghost" size="sm" onClick={() => setIsModalOpen(false)}>
               Cancel
             </Button>

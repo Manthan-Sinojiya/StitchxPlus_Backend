@@ -2422,8 +2422,8 @@ export function AdminContentPage() {
                           </div>
 
                           {/* Render Editable Table */}
-                          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
-                            <table className="w-full text-left text-xs font-sans">
+                          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs table-responsive">
+                            <table className="w-full min-w-[550px] text-left text-xs font-sans">
                               <thead className="bg-slate-900 text-amber-300 font-serif text-[11px] uppercase tracking-wider">
                                 <tr>
                                   {currentCat.columns.map((col, colIdx) => (

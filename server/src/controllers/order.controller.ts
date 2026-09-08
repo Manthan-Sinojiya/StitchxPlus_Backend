@@ -47,9 +47,27 @@ export class OrderController {
   getOrderById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const userId = req.user?.userId || (req as any).user?.id;
+      const sessionId = (req.headers['x-session-id'] as string) || req.cookies?.sessionId;
+      const role = ((req.user?.role || '') as string).toUpperCase();
+      const isAdmin = role === 'ADMIN' || role === 'SUPER_ADMIN' || role === 'STAFF';
       const { id } = req.params;
-      const order = await this.orderService.getOrderById(id, userId);
+      const order = await this.orderService.getOrderById(id, userId, sessionId, isAdmin);
       sendSuccess(res, order, 'Order retrieved successfully');
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  getInvoice = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const userId = req.user?.userId || (req as any).user?.id;
+      const sessionId = (req.headers['x-session-id'] as string) || req.cookies?.sessionId;
+      const role = ((req.user?.role || '') as string).toUpperCase();
+      const isAdmin = role === 'ADMIN' || role === 'SUPER_ADMIN' || role === 'STAFF';
+      const { id } = req.params;
+      const { invoiceService } = await import('../services/invoice.service.js');
+      const invoice = await invoiceService.getInvoiceByOrderId(id, userId, isAdmin, sessionId);
+      sendSuccess(res, invoice, 'Invoice generated successfully');
     } catch (err) {
       next(err);
     }

@@ -9,12 +9,14 @@ import {
   ArrowRight,
   Printer,
   ShieldCheck,
+  FileText,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { SEOHead } from '../components/seo/SEOHead';
 import { orderService } from '../services/checkoutService';
+import { InvoiceModal } from '../components/invoice/InvoiceModal';
 import { Order } from '@stitchx/shared';
 
 export const OrderConfirmationPage: React.FC = () => {
@@ -22,6 +24,7 @@ export const OrderConfirmationPage: React.FC = () => {
   const [order, setOrder] = useState<Order | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isInvoiceOpen, setIsInvoiceOpen] = useState(false);
 
   useEffect(() => {
     const fetchOrder = async () => {
@@ -74,14 +77,14 @@ export const OrderConfirmationPage: React.FC = () => {
   });
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 space-y-8">
+    <div className="max-w-4xl 3xl:max-w-5xl 4k:max-w-6xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
       <SEOHead
         title={`Order #${order.orderNumber} Confirmed | Stitchx Plus LLC`}
         description="Your bespoke garment has entered master tailoring production."
       />
 
       {/* Confirmation Header Banner */}
-      <div className="bg-navy-950 text-white rounded-3xl p-8 text-center space-y-4 relative overflow-hidden shadow-2xl border border-navy-800">
+      <div className="bg-navy-950 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-center space-y-4 relative overflow-hidden shadow-2xl border border-navy-800">
         <div className="absolute top-0 right-0 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl" />
         <div className="w-16 h-16 bg-gold-500/20 text-gold-400 rounded-2xl flex items-center justify-center mx-auto border border-gold-500/40 animate-bounce">
           <CheckCircle2 className="w-10 h-10" />
@@ -100,6 +103,15 @@ export const OrderConfirmationPage: React.FC = () => {
         </div>
 
         <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setIsInvoiceOpen(true)}
+            leftIcon={<FileText className="w-4 h-4 text-gold-400" />}
+            className="text-white border-navy-700 hover:bg-navy-800"
+          >
+            Download Tax Invoice
+          </Button>
           <Button
             variant="outline"
             size="sm"
@@ -156,7 +168,7 @@ export const OrderConfirmationPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
         {/* Line Items Column */}
         <div className="md:col-span-7 space-y-4">
-          <Card className="p-6 space-y-4">
+          <Card className="p-4 sm:p-6 space-y-4">
             <h3 className="text-lg font-bold text-navy-900 font-heading border-b border-navy-100 pb-3">
               Bespoke Items Snapshot
             </h3>
@@ -248,6 +260,14 @@ export const OrderConfirmationPage: React.FC = () => {
           </Card>
         </div>
       </div>
+
+      {order && (
+        <InvoiceModal
+          isOpen={isInvoiceOpen}
+          onClose={() => setIsInvoiceOpen(false)}
+          orderIdOrNumber={order.orderNumber}
+        />
+      )}
     </div>
   );
 };

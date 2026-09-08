@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { cn } from '../../utils/cn';
 
 export interface TabItem {
@@ -20,6 +20,12 @@ export function Tabs({ items, defaultTabId, onChange, className }: TabsProps) {
   const [activeTabId, setActiveTabId] = useState<string>(
     defaultTabId || (items[0] ? items[0].id : ''),
   );
+
+  useEffect(() => {
+    if (defaultTabId) {
+      setActiveTabId(defaultTabId);
+    }
+  }, [defaultTabId]);
 
   const handleTabClick = (tabId: string) => {
     setActiveTabId(tabId);

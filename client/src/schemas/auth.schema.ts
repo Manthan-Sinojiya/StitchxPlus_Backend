@@ -15,7 +15,12 @@ export const registerSchema = z
       .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
       .regex(/[0-9]/, 'Password must contain at least one number'),
     confirmPassword: z.string().min(1, 'Please confirm your password'),
-    phone: z.string().optional(),
+    phone: z
+      .string()
+      .optional()
+      .refine((val) => !val || /^[+]?[0-9]{7,15}$/.test(val.replace(/[\s\-()]/g, '')), {
+        message: 'Phone number must contain only numbers (7 to 15 digits)',
+      }),
     role: z.enum(['CUSTOMER', 'ADMIN', 'STAFF']).default('CUSTOMER'),
   })
   .refine((data) => data.password === data.confirmPassword, {

@@ -54,7 +54,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto py-12 px-4">
+    <div className="max-w-md 3xl:max-w-lg mx-auto py-8 sm:py-12 px-4">
       <SEOHead
         title="Sign In | Stitchx Plus LLC"
         description="Sign in to your Stitchx Plus account to access saved measurement profiles and custom order history."

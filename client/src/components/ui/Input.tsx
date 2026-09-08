@@ -7,12 +7,64 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   error?: string;
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
+  numericOnly?: boolean;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, helperText, error, startIcon, endIcon, id, ...props }, ref) => {
+  ({ className, label, helperText, error, startIcon, endIcon, id, numericOnly, onKeyDown, onInput, ...props }, ref) => {
     const generatedId = React.useId();
     const inputId = id || generatedId;
+
+    const isNumeric = numericOnly || props.type === 'tel';
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (isNumeric) {
+        if (
+          e.ctrlKey ||
+          e.metaKey ||
+          ['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', 'Home', 'End'].includes(e.key)
+        ) {
+          onKeyDown?.(e);
+          return;
+        }
+        if (!/^[0-9+]$/.test(e.key)) {
+          e.preventDefault();
+          return;
+        }
+      }
+      onKeyDown?.(e);
+    };
+
+    const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+      if (isNumeric) {
+        const text = e.clipboardData.getData('text');
+        if (text && !/^[0-9+]+$/.test(text)) {
+          e.preventDefault();
+          const clean = text.replace(/[^0-9+]/g, '');
+          const target = e.currentTarget;
+          const start = target.selectionStart || 0;
+          const end = target.selectionEnd || 0;
+          const val = target.value;
+          const newVal = val.slice(0, start) + clean + val.slice(end);
+          target.value = newVal;
+          props.onChange?.({ target, currentTarget: target } as any);
+          return;
+        }
+      }
+      props.onPaste?.(e);
+    };
+
+    const handleInput = (e: React.FormEvent<HTMLInputElement>) => {
+      if (isNumeric) {
+        const target = e.currentTarget;
+        const sanitized = target.value.replace(/[^0-9+]/g, '');
+        if (target.value !== sanitized) {
+          target.value = sanitized;
+          props.onChange?.(e as any);
+        }
+      }
+      onInput?.(e);
+    };
 
     return (
       <div className="w-full space-y-1.5">
@@ -41,6 +93,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               className,
             )}
             aria-invalid={!!error}
+            onKeyDown={handleKeyDown}
+            onPaste={handlePaste}
+            onInput={handleInput}
             {...props}
           />
           {endIcon && (

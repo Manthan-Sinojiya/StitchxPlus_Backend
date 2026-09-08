@@ -1,6 +1,6 @@
 import { Schema, model, Document } from 'mongoose';
 
-export type UserRole = 'CUSTOMER' | 'ADMIN' | 'STAFF';
+export type UserRole = 'CUSTOMER' | 'ADMIN' | 'STAFF' | string;
 
 export interface IUserAddress {
   _id?: string;
@@ -28,6 +28,8 @@ export interface IUserDocument extends Document {
   password?: string;
   name: string;
   role: UserRole;
+  permissions?: string[];
+  customPermissions?: string[];
   phone?: string;
   isVerified: boolean;
   addresses: IUserAddress[];
@@ -71,7 +73,9 @@ const userSchema = new Schema<IUserDocument>(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
     password: { type: String, select: false },
     name: { type: String, required: true, trim: true },
-    role: { type: String, enum: ['CUSTOMER', 'ADMIN', 'STAFF'], default: 'CUSTOMER' },
+    role: { type: String, default: 'CUSTOMER', index: true },
+    permissions: [{ type: String }],
+    customPermissions: [{ type: String }],
     phone: { type: String, trim: true },
     isVerified: { type: Boolean, default: false },
     addresses: [addressSchema],

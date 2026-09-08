@@ -116,6 +116,7 @@ export function ProductImageGallery({ images = [], productName }: ProductImageGa
           <div
             ref={containerRef}
             data-testid="main-image-container"
+            onClick={() => openLightbox(selectedIndex)}
             onMouseMove={handleMouseMove}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
@@ -135,6 +136,15 @@ export function ProductImageGallery({ images = [], productName }: ProductImageGa
               }}
               onError={() => setImgError((prev) => ({ ...prev, [selectedIndex]: true }))}
             />
+
+            {/* Interactive Zoom Overlay Lens when hovered */}
+            {isZoomed && (
+              <div
+                data-testid="zoom-overlay"
+                className="absolute inset-0 pointer-events-none ring-1 ring-gold-500/20"
+                aria-hidden="true"
+              />
+            )}
 
             {/* Hint overlay badge: Hover to Zoom */}
             <div

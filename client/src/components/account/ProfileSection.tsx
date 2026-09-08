@@ -9,7 +9,12 @@ import { userService } from '../../services/userService';
 
 const profileSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
-  phone: z.string().optional(),
+  phone: z
+    .string()
+    .optional()
+    .refine((val) => !val || /^[+]?[0-9]{7,15}$/.test(val.replace(/[\s\-()]/g, '')), {
+      message: 'Phone number must contain only numbers (7 to 15 digits)',
+    }),
 });
 
 const passwordSchema = z
@@ -60,7 +65,7 @@ export function ProfileSection() {
       setSaving(true);
       const updated = await userService.updateProfile(data);
       if (user) {
-        setAuth({ ...user, name: updated.name, phone: updated.phone }, localStorage.getItem('token') || '');
+        setAuth({ ...user, name: updated.name, phone: updated.phone }, useAuthStore.getState().accessToken || '');
       }
       toast('success', 'Profile Updated', 'Your personal details have been updated successfully.');
       setIsEditing(false);
@@ -117,9 +122,12 @@ export function ProfileSection() {
 
             <Input
               label="Phone Number"
+              type="tel"
+              numericOnly
               {...register('phone')}
               error={errors.phone?.message}
-              placeholder="+1 212 555 0100"
+              placeholder="+1234567890"
+              helperText="Numbers only (7 to 15 digits)"
             />
 
             <div className="flex items-center gap-3 pt-2">

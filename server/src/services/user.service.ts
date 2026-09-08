@@ -145,7 +145,6 @@ export class UserService {
       throw new AppError('User profile not found', 404);
     }
 
-    // Fix: ensure password exists before passing it to comparePassword
     if (!user.password) {
       throw new AppError('User password is not available', 400);
     }

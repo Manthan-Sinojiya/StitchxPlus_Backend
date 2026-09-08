@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "seed": "tsx src/scripts/seed.ts",
     "db:clear": "tsx src/scripts/clearCatalog.ts",
-    "test": "vitest run"
+    "test": "vitest run src/tests"
   },
   "dependencies": {
     "@stitchx/shared": "*",
@@ -22,6 +22,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/morgan": "^1.9.9",
     "@types/node": "^20.11.25",
+    "@types/nodemailer": "^8.0.1",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.1",
     "cookie-parser": "^1.4.7",
@@ -33,6 +34,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.2.1",
     "morgan": "^1.10.0",
+    "nodemailer": "^10.0.1",
     "pino": "^8.19.0",
     "pino-http": "^9.0.0",
     "pino-pretty": "^10.3.1",

@@ -23,10 +23,15 @@ export interface IOrderItemSnapshot {
     sku: string;
     basePrice: number;
     image?: string;
+    gstRate?: number;
+    hsnCode?: string;
+    isGstIncluded?: boolean;
   };
   quantity: number;
   unitPrice: number;
   totalPrice: number;
+  taxableAmount?: number;
+  gstAmount?: number;
   selectedColor?: { name: string; hex?: string };
   selectedSize?: string;
   customization?: Record<string, any>;
@@ -44,6 +49,15 @@ export interface IOrderDocument extends Document {
   subtotal: number;
   discount: number;
   shipping: number;
+  taxableAmount?: number;
+  totalGstAmount?: number;
+  taxType?: 'INTRA_STATE' | 'INTER_STATE';
+  cgstAmount?: number;
+  sgstAmount?: number;
+  igstAmount?: number;
+  customerGstin?: string;
+  invoiceNumber?: string;
+  invoiceDate?: Date;
   totalAmount: number;
   status: OrderStatus;
   paymentStatus: 'pending' | 'paid' | 'failed';
@@ -81,10 +95,15 @@ const orderItemSnapshotSchema = new Schema<IOrderItemSnapshot>(
       sku: { type: String, required: true },
       basePrice: { type: Number, required: true },
       image: { type: String },
+      gstRate: { type: Number, default: 18 },
+      hsnCode: { type: String, default: '6203' },
+      isGstIncluded: { type: Boolean, default: true },
     },
     quantity: { type: Number, required: true, min: 1 },
     unitPrice: { type: Number, required: true },
     totalPrice: { type: Number, required: true },
+    taxableAmount: { type: Number, default: 0 },
+    gstAmount: { type: Number, default: 0 },
     selectedColor: { name: { type: String }, hex: { type: String } },
     selectedSize: { type: String },
     customization: { type: Schema.Types.Mixed },
@@ -112,6 +131,15 @@ const orderSchema = new Schema<IOrderDocument>(
     subtotal: { type: Number, required: true, min: 0 },
     discount: { type: Number, default: 0 },
     shipping: { type: Number, default: 0 },
+    taxableAmount: { type: Number, default: 0 },
+    totalGstAmount: { type: Number, default: 0 },
+    taxType: { type: String, enum: ['INTRA_STATE', 'INTER_STATE'], default: 'INTRA_STATE' },
+    cgstAmount: { type: Number, default: 0 },
+    sgstAmount: { type: Number, default: 0 },
+    igstAmount: { type: Number, default: 0 },
+    customerGstin: { type: String, trim: true },
+    invoiceNumber: { type: String, trim: true, index: true, sparse: true },
+    invoiceDate: { type: Date },
     totalAmount: { type: Number, required: true, min: 0 },
     status: {
       type: String,

@@ -20,20 +20,23 @@ const processQueue = (error: unknown, token: string | null = null) => {
 };
 
 export function getHumanReadableError(rawError: any, status?: number): string {
+  const msg = typeof rawError === 'string' ? rawError : rawError?.message || '';
+
   if (status === 401) {
-    return 'Invalid email or password. Please verify your credentials and try again.';
+    if (msg && !msg.toLowerCase().includes('unauthorized') && !msg.toLowerCase().includes('jwt')) {
+      return msg;
+    }
+    return 'Authentication required. Please sign in to continue.';
   }
   if (status === 403) {
-    return 'You do not have permission to perform this action.';
+    return msg || 'You do not have permission to perform this action.';
   }
   if (status === 404) {
-    return 'The requested server endpoint was not found (404). Please verify your backend API URL.';
+    return msg || 'The requested resource was not found (404).';
   }
   if (status && status >= 500) {
     return 'The backend server encountered an issue (500 Error). Please try again in a few moments.';
   }
-
-  const msg = typeof rawError === 'string' ? rawError : rawError?.message || '';
 
   if (
     msg.includes('JSON.parse') ||
@@ -41,7 +44,7 @@ export function getHumanReadableError(rawError: any, status?: number): string {
     msg.includes('Unexpected token') ||
     msg.includes('is not valid JSON')
   ) {
-    return 'Unable to process server response. Please verify that your backend API is online and returning JSON.';
+    return 'Unable to process server response. Please verify that your backend API is online.';
   }
 
   if (
@@ -49,7 +52,7 @@ export function getHumanReadableError(rawError: any, status?: number): string {
     msg.includes('NetworkError') ||
     msg.includes('Network request failed')
   ) {
-    return 'Unable to reach the backend server. Please check your internet connection or server deployment status.';
+    return 'Unable to reach the server. Please check your internet connection or server status.';
   }
 
   if (msg === 'Invalid credentials' || msg === 'Unauthorized') {
@@ -67,11 +70,19 @@ export async function apiClient<T>(
   const url = endpoint.startsWith('http') ? endpoint : `${APP_CONFIG.apiBaseUrl}${endpoint}`;
   const accessToken = useAuthStore.getState().accessToken;
 
-  // Guest session ID management
-  let sessionId = localStorage.getItem('stitchx_session_id');
-  if (!sessionId) {
-    sessionId = `guest_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-    localStorage.setItem('stitchx_session_id', sessionId);
+  // Guest session ID management (kept in ephemeral sessionStorage only, zero confidential data in localStorage)
+  let sessionId: string = `guest_${Date.now()}`;
+  try {
+    const existing = sessionStorage.getItem('stitchx_session_id');
+    if (existing) {
+      sessionId = existing;
+    } else {
+      sessionId = `guest_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+      sessionStorage.setItem('stitchx_session_id', sessionId);
+    }
+    localStorage.removeItem('stitchx_session_id');
+  } catch (_e) {
+    // Fallback in restricted environments
   }
 
   const headers = new Headers(options.headers || {});

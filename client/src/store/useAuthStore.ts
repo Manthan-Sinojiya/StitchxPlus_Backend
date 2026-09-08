@@ -11,34 +11,28 @@ interface AuthState {
   setLoading: (isLoading: boolean) => void;
 }
 
-const getStoredUser = (): User | null => {
+const purgeConfidentialData = () => {
   try {
-    const raw = localStorage.getItem('stitchx_user');
-    return raw ? JSON.parse(raw) : null;
+    localStorage.removeItem('stitchx_user');
+    localStorage.removeItem('stitchx_access_token');
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
   } catch (_e) {
-    return null;
+    // Ignore in non-browser/SSR environments
   }
 };
 
-const getStoredToken = (): string | null => {
-  return localStorage.getItem('stitchx_access_token');
-};
-
-const initialUser = getStoredUser();
-const initialToken = getStoredToken();
+// Actively purge any legacy confidential data from localStorage
+purgeConfidentialData();
 
 export const useAuthStore = create<AuthState>((set) => ({
-  user: initialUser,
-  accessToken: initialToken,
-  isAuthenticated: !!(initialUser && initialToken),
+  user: null,
+  accessToken: null,
+  isAuthenticated: false,
   isLoading: true,
   setAuth: (user: User, accessToken: string) => {
-    try {
-      localStorage.setItem('stitchx_user', JSON.stringify(user));
-      localStorage.setItem('stitchx_access_token', accessToken);
-    } catch (_e) {
-      // Ignore quota errors
-    }
+    // Privacy & Security: Confidential user profile & JWT kept in memory only
+    purgeConfidentialData();
     set({
       user,
       accessToken,
@@ -51,8 +45,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     });
   },
   clearAuth: () => {
-    localStorage.removeItem('stitchx_user');
-    localStorage.removeItem('stitchx_access_token');
+    purgeConfidentialData();
     set({
       user: null,
       accessToken: null,

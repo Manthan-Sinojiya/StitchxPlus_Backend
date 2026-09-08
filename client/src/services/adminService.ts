@@ -283,4 +283,46 @@ export const adminService = {
     if (!res.success) throw new Error(res.error?.message || 'Failed to delete Cloudinary asset');
     return res.data;
   },
+
+  // Email Center
+  sendAdminEmail: async (payload: { to?: string; broadcastTo?: string; subject: string; message: string; templateType?: string }) => {
+    const res = await apiClient.post<any>('/admin/emails/send', payload);
+    if (!res.success) throw new Error(res.error?.message || 'Failed to dispatch email');
+    return res.data;
+  },
+
+  getEmailLogs: async (limit: number = 50) => {
+    const res = await apiClient.get<any[]>(`/admin/emails/logs?limit=${limit}`);
+    return res.data || [];
+  },
+
+  // RBAC Roles & Permissions Management
+  getRoles: async () => {
+    const res = await apiClient.get<{ roles: any[]; availablePermissions: any[] }>('/admin/roles');
+    return res.data || { roles: [], availablePermissions: [] };
+  },
+
+  createRole: async (roleData: { name: string; slug: string; description?: string; permissions: string[] }) => {
+    const res = await apiClient.post<any>('/admin/roles', roleData);
+    if (!res.success) throw new Error(res.error?.message || 'Failed to create role');
+    return res.data;
+  },
+
+  updateRole: async (id: string, roleData: { name?: string; description?: string; permissions?: string[] }) => {
+    const res = await apiClient.put<any>(`/admin/roles/${id}`, roleData);
+    if (!res.success) throw new Error(res.error?.message || 'Failed to update role');
+    return res.data;
+  },
+
+  deleteRole: async (id: string) => {
+    const res = await apiClient.delete<any>(`/admin/roles/${id}`);
+    if (!res.success) throw new Error(res.error?.message || 'Failed to delete role');
+    return res.data;
+  },
+
+  updateUserRoleAndPermissions: async (userId: string, role: string, customPermissions?: string[]) => {
+    const res = await apiClient.put<any>(`/admin/users/${userId}/role`, { role, customPermissions });
+    if (!res.success) throw new Error(res.error?.message || 'Failed to update user role');
+    return res.data;
+  },
 };

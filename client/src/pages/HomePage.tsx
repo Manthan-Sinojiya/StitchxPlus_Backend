@@ -87,7 +87,7 @@ export function HomePage() {
       contentService.getFaqContent().catch(() => []),
       contentService.getTestimonialsContent().catch(() => []),
       categoryService.getCategories().catch(() => ({ success: false, data: [] })),
-      productService.getProducts({ limit: 1000 }).catch(() => ({ success: false, data: null })),
+      productService.getProducts({ limit: 40 }).catch(() => ({ success: false, data: null })),
       contentService.getCustomSections().catch(() => []),
       contentService.getHomeLayout().catch(() => []),
     ]).then(([homeRes, faqRes, testRes, catRes, prodRes, secRes, layoutRes]) => {
@@ -329,7 +329,7 @@ export function HomePage() {
     switch (sectionItem.type) {
       case 'hero':
         return (
-          <section key={sectionItem.id} className="relative w-full overflow-hidden bg-slate-950 text-white min-h-[510px] sm:min-h-[570px] lg:min-h-[610px] max-h-[680px] flex flex-col justify-between">
+          <section key={sectionItem.id} className="relative w-full overflow-hidden bg-slate-950 text-white min-h-[480px] sm:min-h-[560px] md:min-h-[620px] lg:min-h-[680px] 3xl:min-h-[780px] 4k:min-h-[880px] max-h-[1000px] flex flex-col justify-between">
             <div className="absolute inset-0 z-0">
               <img
                 src={currentSlide.image}
@@ -340,15 +340,15 @@ export function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 pointer-events-none" />
             </div>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-12 sm:py-16 lg:py-18 relative z-10">
-              <div className="max-w-2xl space-y-6">
+            <div className="max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 w-full my-auto py-12 sm:py-16 lg:py-20 3xl:py-28 relative z-10">
+              <div className="max-w-2xl 3xl:max-w-3xl space-y-6">
                 {currentSlide.subtitle && (
                   <span className="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold tracking-[0.2em] uppercase border border-amber-500/30 backdrop-blur-md shadow-xs">
                     {currentSlide.subtitle}
                   </span>
                 )}
 
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-serif text-white tracking-tight leading-[1.1] drop-shadow-md">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl 3xl:text-7xl 4k:text-8xl font-bold font-serif text-white tracking-tight leading-[1.1] drop-shadow-md">
                   {currentSlide.title}
                 </h1>
 
@@ -393,14 +393,14 @@ export function HomePage() {
 
       case 'showcase_tabs':
         return (
-          <section key={sectionItem.id} className="space-y-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4">
+          <section key={sectionItem.id} className="space-y-8 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4">
             {/* Showcase Tabs Bar with Admin Sequence */}
-            <div className="flex items-center justify-center border-b border-neutral-200 gap-6 sm:gap-10 pb-1 overflow-x-auto">
+            <div className="flex items-center justify-start sm:justify-center border-b border-neutral-200 gap-4 sm:gap-8 lg:gap-10 pb-1 overflow-x-auto no-scrollbar scrollbar-none">
               {activeShowcaseTabs.map((sec) => (
                 <button
                   key={sec.id || sec.code}
                   onClick={() => handleTabChange(sec.code)}
-                  className={`text-base sm:text-lg pb-3 transition-colors shrink-0 ${activeTab === sec.code
+                  className={`text-sm sm:text-base lg:text-lg pb-3 transition-colors shrink-0 ${activeTab === sec.code
                     ? 'font-bold text-neutral-950 border-b-2 border-black -mb-[2px]'
                     : 'font-normal text-neutral-500 hover:text-neutral-900'
                     }`}
@@ -412,7 +412,7 @@ export function HomePage() {
 
             {/* Product Cards Grid / Loading Skeleton */}
             {loadingData ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 4k:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 3xl:gap-10">
                 {Array.from({ length: 4 }).map((_, idx) => (
                   <div key={idx} className="space-y-4 rounded-3xl bg-slate-50 p-4 border border-slate-200/60 animate-pulse">
                     <div className="aspect-[3/4] w-full rounded-2xl bg-slate-200/80" />
@@ -425,7 +425,7 @@ export function HomePage() {
                 ))}
               </div>
             ) : displayProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 4k:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 3xl:gap-10">
                 {displayProducts.map((prod: any, idx: number) => (
                   <ProductCard
                     key={prod.id || prod._id || idx}
@@ -462,7 +462,7 @@ export function HomePage() {
       case 'categories':
         const isScrollableCategories = categories.length > 4;
         return (
-          <section key={sectionItem.id} className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4">
+          <section key={sectionItem.id} className="space-y-6 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-4">
               <div>
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-amber-500/10 text-amber-600 border border-amber-500/20 mb-2">
@@ -623,7 +623,7 @@ export function HomePage() {
 
       case 'faq':
         return (
-          <section key={sectionItem.id} className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4">
+          <section key={sectionItem.id} className="space-y-6 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-4">
               <div>
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-amber-500/10 text-amber-600 border border-amber-500/20 mb-2">
@@ -677,7 +677,7 @@ export function HomePage() {
         const displayList = testimonialsItems.length > 0 ? testimonialsItems : homeData?.testimonials || [];
         if (!displayList || displayList.length === 0) return null;
         return (
-          <section key={sectionItem.id} className="py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
+          <section key={sectionItem.id} className="py-12 lg:py-16 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 overflow-hidden">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
               <div className="space-y-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase bg-amber-50 text-amber-800 border border-amber-200/80">

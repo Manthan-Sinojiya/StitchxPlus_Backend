@@ -138,11 +138,11 @@ export function PatternManager() {
 
       {/* Patterns Grid */}
       {!isLoading && patterns.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 3xl:grid-cols-3 4k:grid-cols-4 gap-6">
           {patterns.map((p) => (
             <Card
               key={p.id}
-              className={`p-6 space-y-4 relative transition-all ${
+              className={`p-4 sm:p-6 space-y-4 relative transition-all ${
                 p.isDefault ? 'border-2 border-gold-500 shadow-md' : 'border border-navy-100'
               }`}
             >

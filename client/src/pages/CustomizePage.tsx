@@ -206,8 +206,8 @@ export function CustomizePage() {
             </span>
           </div>
 
-          {/* Stepper Buttons */}
-          <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2 pt-2">
+          {/* Stepper Buttons - Responsive Flex Scroll */}
+          <div className="flex items-center gap-1.5 sm:gap-2 pt-2 overflow-x-auto pb-2 no-scrollbar scrollbar-none snap-x">
             {groups.map((grp, idx) => {
               const isSelected = Boolean(selectedOptions[grp.groupCode]);
               const isActive = currentStepIndex === idx;
@@ -218,7 +218,7 @@ export function CustomizePage() {
                   key={grp.groupCode}
                   type="button"
                   onClick={() => goToStep(idx)}
-                  className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-all ${
+                  className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-all min-w-[64px] sm:min-w-[76px] shrink-0 snap-start ${
                     isActive
                       ? 'bg-gold-500/10 border-2 border-gold-500 text-gold-700 shadow-sm'
                       : isCompleted
@@ -248,7 +248,7 @@ export function CustomizePage() {
             <button
               type="button"
               onClick={() => goToStep(groups.length)}
-              className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-all ${
+              className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-all min-w-[64px] sm:min-w-[76px] shrink-0 snap-start ${
                 isMeasurementStep
                   ? 'bg-gold-500/10 border-2 border-gold-500 text-gold-700 shadow-sm'
                   : selectedPatternSnapshot
@@ -276,7 +276,7 @@ export function CustomizePage() {
             <button
               type="button"
               onClick={() => goToStep(groups.length + 1)}
-              className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-all ${
+              className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-all min-w-[64px] sm:min-w-[76px] shrink-0 snap-start ${
                 isReviewStep
                   ? 'bg-gold-500/10 border-2 border-gold-500 text-gold-700 shadow-sm'
                   : 'bg-navy-50/50 text-navy-400 border border-transparent hover:border-navy-200'
@@ -312,9 +312,9 @@ export function CustomizePage() {
         )}
 
         {/* Main Content Area */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          {/* Left 2 Columns */}
-          <div className="lg:col-span-2 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 3xl:gap-12 items-start">
+          {/* Left Columns */}
+          <div className="lg:col-span-8 3xl:col-span-9 space-y-6">
             {/* 1. Customization Options Step */}
             {!isMeasurementStep && !isReviewStep && currentGroup && (
               <div className="space-y-6">
@@ -632,7 +632,7 @@ export function CustomizePage() {
           </div>
 
           {/* Right Column: Live Price Summary & Order Actions */}
-          <div className="space-y-6 lg:sticky lg:top-36">
+          <div className="lg:col-span-4 3xl:col-span-3 space-y-6 lg:sticky lg:top-36">
             <div className="bg-white border border-navy-100 rounded-3xl p-6 shadow-card space-y-6">
               <h3 className="text-lg font-bold font-heading text-navy-900 pb-3 border-b border-navy-100 flex items-center gap-2">
                 <Scissors className="w-5 h-5 text-gold-600" />

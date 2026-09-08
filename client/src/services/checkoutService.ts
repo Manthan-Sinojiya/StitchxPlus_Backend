@@ -8,8 +8,8 @@ import {
 } from '@stitchx/shared';
 
 export const checkoutService = {
-  validateCheckout: async (): Promise<CheckoutValidateResult> => {
-    const response = await apiClient.post<CheckoutValidateResult>('/v1/checkout/validate');
+  validateCheckout: async (payload?: { shippingState?: string; customerGstin?: string }): Promise<CheckoutValidateResult> => {
+    const response = await apiClient.post<CheckoutValidateResult>('/v1/checkout/validate', payload);
     if (!response.success || !response.data) {
       throw new Error(response.error?.message || 'Failed to validate checkout');
     }
@@ -33,6 +33,7 @@ export const orderService = {
     shippingMethod?: string;
     paymentMethod?: string;
     paymentIntentId?: string;
+    customerGstin?: string;
   }): Promise<Order> => {
     const response = await apiClient.post<Order>('/v1/orders', orderInput);
     if (!response.success || !response.data) {

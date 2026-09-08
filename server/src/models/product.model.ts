@@ -9,6 +9,9 @@ export interface IProductDocument extends Document {
   basePrice: number;
   compareAtPrice?: number;
   currency?: string;
+  gstRate?: number;
+  isGstIncluded?: boolean;
+  hsnCode?: string;
   images: any[];
   category: Types.ObjectId;
   categories?: Types.ObjectId[];
@@ -63,6 +66,9 @@ const productSchema = new Schema(
     basePrice: { type: Number, required: true, min: 0 },
     compareAtPrice: { type: Number, min: 0 },
     currency: { type: String, default: 'USD' },
+    gstRate: { type: Number, default: 18 },
+    isGstIncluded: { type: Boolean, default: true },
+    hsnCode: { type: String, default: '6203', trim: true },
     images: [{ type: Schema.Types.Mixed }],
     category: { type: Schema.Types.ObjectId, ref: 'Category', required: true, index: true },
     categories: [{ type: Schema.Types.ObjectId, ref: 'Category' }],
