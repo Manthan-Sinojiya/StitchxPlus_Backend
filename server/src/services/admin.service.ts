@@ -1,4 +1,14 @@
-import { OrderModel, ProductModel, UserModel, CustomizationOptionModel, CouponModel, AuditLogModel, ReviewModel, FabricModel, CategoryModel } from '../models/index.js';
+import {
+  OrderModel,
+  ProductModel,
+  UserModel,
+  CustomizationOptionModel,
+  CouponModel,
+  AuditLogModel,
+  ReviewModel,
+  FabricModel,
+  CategoryModel,
+} from '../models/index.js';
 import { AppError } from '../utils/appError.js';
 import { TransactionalEmailService } from './email.service.js';
 
@@ -58,7 +68,17 @@ export class AdminService {
   public async getDashboardStats(): Promise<DashboardStats> {
     const totalOrders = await OrderModel.countDocuments();
     const pendingOrdersCount = await OrderModel.countDocuments({
-      status: { $in: ['PENDING_PAYMENT', 'PAID', 'PROCESSING', 'IN_PRODUCTION', 'pending', 'processing', 'tailoring'] },
+      status: {
+        $in: [
+          'PENDING_PAYMENT',
+          'PAID',
+          'PROCESSING',
+          'IN_PRODUCTION',
+          'pending',
+          'processing',
+          'tailoring',
+        ],
+      },
     });
     const totalCustomers = await UserModel.countDocuments({ role: 'CUSTOMER' });
     const lowStockProductsCount = await ProductModel.countDocuments({ inStock: false });
@@ -95,7 +115,12 @@ export class AdminService {
   /**
    * List all orders with status/search filtering & pagination
    */
-  public async getOrders(params: { status?: string; search?: string; page?: number; limit?: number }) {
+  public async getOrders(params: {
+    status?: string;
+    search?: string;
+    page?: number;
+    limit?: number;
+  }) {
     const page = params.page && params.page > 0 ? params.page : 1;
     const limit = params.limit && params.limit > 0 ? params.limit : 10;
     const skip = (page - 1) * limit;
@@ -117,7 +142,11 @@ export class AdminService {
     }
 
     const total = await OrderModel.countDocuments(filter);
-    const orders = await OrderModel.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean();
+    const orders = await OrderModel.find(filter)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .lean();
 
     return {
       orders,
@@ -159,9 +188,19 @@ export class AdminService {
     const customerName = `${order.shippingAddress.firstName} ${order.shippingAddress.lastName}`;
 
     if (status.toUpperCase() === 'SHIPPED') {
-      await TransactionalEmailService.sendOrderShippedEmail(customerEmail, customerName, order.orderNumber, trackingNumber);
+      await TransactionalEmailService.sendOrderShippedEmail(
+        customerEmail,
+        customerName,
+        order.orderNumber,
+        trackingNumber,
+      );
     } else {
-      await TransactionalEmailService.sendOrderStatusUpdateEmail(customerEmail, customerName, order.orderNumber, status);
+      await TransactionalEmailService.sendOrderStatusUpdateEmail(
+        customerEmail,
+        customerName,
+        order.orderNumber,
+        status,
+      );
     }
 
     // Write audit log
@@ -271,13 +310,23 @@ export class AdminService {
   public async createCategory(data: any, adminUser?: any, ipAddress?: string) {
     if (!data.name) throw new AppError('Category name is required', 400);
     if (!data.slug) {
-      data.slug = data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+      data.slug = data.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '');
     }
     const existing = await CategoryModel.findOne({ slug: data.slug });
     if (existing) throw new AppError(`Category with slug '${data.slug}' already exists`, 400);
     const created = await CategoryModel.create(data);
     if (adminUser) {
-      await this.logAuditAction(adminUser, 'CATEGORY_CREATE', 'Category', created._id.toString(), data, ipAddress);
+      await this.logAuditAction(
+        adminUser,
+        'CATEGORY_CREATE',
+        'Category',
+        created._id.toString(),
+        data,
+        ipAddress,
+      );
     }
     return created;
   }
@@ -287,7 +336,10 @@ export class AdminService {
       const existing = await CategoryModel.findOne({ slug: data.slug, _id: { $ne: id } });
       if (existing) throw new AppError(`Category with slug '${data.slug}' already exists`, 400);
     }
-    const updated = await CategoryModel.findByIdAndUpdate(id, data, { new: true, runValidators: true });
+    const updated = await CategoryModel.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true,
+    });
     if (!updated) throw new AppError('Category not found', 404);
     if (adminUser) {
       await this.logAuditAction(adminUser, 'CATEGORY_UPDATE', 'Category', id, data, ipAddress);
@@ -300,7 +352,10 @@ export class AdminService {
       $or: [{ category: id }, { categories: id }],
     });
     if (productsCount > 0) {
-      throw new AppError(`Cannot delete category: ${productsCount} product(s) are assigned to it.`, 400);
+      throw new AppError(
+        `Cannot delete category: ${productsCount} product(s) are assigned to it.`,
+        400,
+      );
     }
     const deleted = await CategoryModel.findByIdAndDelete(id);
     if (!deleted) throw new AppError('Category not found', 404);
@@ -320,17 +375,39 @@ export class AdminService {
   public async createCustomizationGroup(data: any, adminUser?: any, ipAddress?: string) {
     const created = await CustomizationOptionModel.create(data);
     if (adminUser) {
-      await this.logAuditAction(adminUser, 'CUSTOMIZATION_GROUP_CREATE', 'CustomizationOption', created._id.toString(), data, ipAddress);
+      await this.logAuditAction(
+        adminUser,
+        'CUSTOMIZATION_GROUP_CREATE',
+        'CustomizationOption',
+        created._id.toString(),
+        data,
+        ipAddress,
+      );
     }
     return created;
   }
 
-  public async updateCustomizationGroup(id: string, data: any, adminUser?: any, ipAddress?: string) {
-    const updated = await CustomizationOptionModel.findByIdAndUpdate(id, data, { new: true, runValidators: true });
+  public async updateCustomizationGroup(
+    id: string,
+    data: any,
+    adminUser?: any,
+    ipAddress?: string,
+  ) {
+    const updated = await CustomizationOptionModel.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true,
+    });
     if (!updated) throw new AppError('Customization group not found', 404);
 
     if (adminUser) {
-      await this.logAuditAction(adminUser, 'CUSTOMIZATION_GROUP_UPDATE', 'CustomizationOption', id, data, ipAddress);
+      await this.logAuditAction(
+        adminUser,
+        'CUSTOMIZATION_GROUP_UPDATE',
+        'CustomizationOption',
+        id,
+        data,
+        ipAddress,
+      );
     }
     return updated;
   }
@@ -340,7 +417,14 @@ export class AdminService {
     if (!deleted) throw new AppError('Customization group not found', 404);
 
     if (adminUser) {
-      await this.logAuditAction(adminUser, 'CUSTOMIZATION_GROUP_DELETE', 'CustomizationOption', id, {}, ipAddress);
+      await this.logAuditAction(
+        adminUser,
+        'CUSTOMIZATION_GROUP_DELETE',
+        'CustomizationOption',
+        id,
+        {},
+        ipAddress,
+      );
     }
     return { success: true };
   }
@@ -355,13 +439,23 @@ export class AdminService {
   public async createCoupon(data: any, adminUser?: any, ipAddress?: string) {
     const created = await CouponModel.create(data);
     if (adminUser) {
-      await this.logAuditAction(adminUser, 'COUPON_CREATE', 'Coupon', created._id.toString(), data, ipAddress);
+      await this.logAuditAction(
+        adminUser,
+        'COUPON_CREATE',
+        'Coupon',
+        created._id.toString(),
+        data,
+        ipAddress,
+      );
     }
     return created;
   }
 
   public async updateCoupon(id: string, data: any, adminUser?: any, ipAddress?: string) {
-    const updated = await CouponModel.findByIdAndUpdate(id, data, { new: true, runValidators: true });
+    const updated = await CouponModel.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true,
+    });
     if (!updated) throw new AppError('Coupon not found', 404);
 
     if (adminUser) {
@@ -383,7 +477,12 @@ export class AdminService {
   /**
    * Product Admin CRUD overrides with Audit Logs & Validation
    */
-  public async getProducts(params: { search?: string; category?: string; page?: number; limit?: number }) {
+  public async getProducts(params: {
+    search?: string;
+    category?: string;
+    page?: number;
+    limit?: number;
+  }) {
     const page = params.page && params.page > 0 ? params.page : 1;
     const limit = params.limit && params.limit > 0 ? params.limit : 100;
     const skip = (page - 1) * limit;
@@ -413,7 +512,10 @@ export class AdminService {
         searchConditions.push({ category: { $in: catIds } });
       }
       if (fabricIds.length > 0) {
-        searchConditions.push({ fabricRef: { $in: fabricIds } }, { availableFabrics: { $in: fabricIds } });
+        searchConditions.push(
+          { fabricRef: { $in: fabricIds } },
+          { availableFabrics: { $in: fabricIds } },
+        );
       }
 
       filter.$or = searchConditions;
@@ -447,7 +549,10 @@ export class AdminService {
       throw new AppError('Base price must be a positive number', 400);
     }
     if (!data.slug) {
-      data.slug = data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+      data.slug = data.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '');
     }
     const existingSlug = await ProductModel.findOne({ slug: data.slug });
     if (existingSlug) {
@@ -464,13 +569,23 @@ export class AdminService {
 
     const created = await ProductModel.create(data);
     if (adminUser) {
-      await this.logAuditAction(adminUser, 'PRODUCT_CREATE', 'Product', created._id.toString(), data, ipAddress);
+      await this.logAuditAction(
+        adminUser,
+        'PRODUCT_CREATE',
+        'Product',
+        created._id.toString(),
+        data,
+        ipAddress,
+      );
     }
     return created;
   }
 
   public async updateProduct(id: string, data: any, adminUser?: any, ipAddress?: string) {
-    if (data.basePrice !== undefined && (typeof data.basePrice !== 'number' || data.basePrice <= 0)) {
+    if (
+      data.basePrice !== undefined &&
+      (typeof data.basePrice !== 'number' || data.basePrice <= 0)
+    ) {
       throw new AppError('Base price must be a positive number', 400);
     }
     if (data.slug) {
@@ -480,13 +595,19 @@ export class AdminService {
       }
     }
     if (data.sku) {
-      const existingSku = await ProductModel.findOne({ sku: data.sku.toUpperCase(), _id: { $ne: id } });
+      const existingSku = await ProductModel.findOne({
+        sku: data.sku.toUpperCase(),
+        _id: { $ne: id },
+      });
       if (existingSku) {
         throw new AppError(`Product with SKU '${data.sku}' already exists`, 400);
       }
     }
 
-    const updated = await ProductModel.findByIdAndUpdate(id, data, { new: true, runValidators: true });
+    const updated = await ProductModel.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true,
+    });
     if (!updated) throw new AppError('Product not found', 404);
 
     if (adminUser) {
@@ -532,7 +653,11 @@ export class AdminService {
    */
   // Reviews
   public async getReviews() {
-    return ReviewModel.find().populate('userId', 'name email').populate('productId', 'name slug').sort({ createdAt: -1 }).lean();
+    return ReviewModel.find()
+      .populate('userId', 'name email')
+      .populate('productId', 'name slug')
+      .sort({ createdAt: -1 })
+      .lean();
   }
 
   // Fabrics
@@ -550,19 +675,32 @@ export class AdminService {
     }
     const created = await FabricModel.create(data);
     if (adminUser) {
-      await this.logAuditAction(adminUser, 'FABRIC_CREATE', 'Fabric', created._id.toString(), data, ipAddress);
+      await this.logAuditAction(
+        adminUser,
+        'FABRIC_CREATE',
+        'Fabric',
+        created._id.toString(),
+        data,
+        ipAddress,
+      );
     }
     return created;
   }
 
   public async updateFabric(id: string, data: any, adminUser?: any, ipAddress?: string) {
     if (data.code) {
-      const existing = await FabricModel.findOne({ code: data.code.toUpperCase(), _id: { $ne: id } });
+      const existing = await FabricModel.findOne({
+        code: data.code.toUpperCase(),
+        _id: { $ne: id },
+      });
       if (existing) {
         throw new AppError(`Fabric with code '${data.code}' already exists`, 400);
       }
     }
-    const updated = await FabricModel.findByIdAndUpdate(id, data, { new: true, runValidators: true });
+    const updated = await FabricModel.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true,
+    });
     if (!updated) throw new AppError('Fabric not found', 404);
     if (adminUser) {
       await this.logAuditAction(adminUser, 'FABRIC_UPDATE', 'Fabric', id, data, ipAddress);
@@ -575,7 +713,10 @@ export class AdminService {
       $or: [{ fabricRef: id }, { availableFabrics: id }],
     });
     if (productsUsingFabric > 0) {
-      throw new AppError(`Cannot delete fabric: ${productsUsingFabric} product(s) are currently assigned to it.`, 400);
+      throw new AppError(
+        `Cannot delete fabric: ${productsUsingFabric} product(s) are currently assigned to it.`,
+        400,
+      );
     }
     const deleted = await FabricModel.findByIdAndDelete(id);
     if (!deleted) throw new AppError('Fabric not found', 404);

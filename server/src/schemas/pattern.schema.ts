@@ -2,7 +2,10 @@ import { z } from 'zod';
 
 export const createPatternSchema = z.object({
   body: z.object({
-    name: z.string().min(1, 'Profile name is required').max(50, 'Name must be 50 characters or less'),
+    name: z
+      .string()
+      .min(1, 'Profile name is required')
+      .max(50, 'Name must be 50 characters or less'),
     height: z
       .number({ invalid_type_error: 'Height must be a number' })
       .min(30, 'Height must be at least 30 inches/cm')

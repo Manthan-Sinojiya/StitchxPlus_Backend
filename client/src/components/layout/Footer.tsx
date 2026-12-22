@@ -10,11 +10,14 @@ export function Footer() {
   const [footerData, setFooterData] = useState<CMSFooterData | null>(null);
 
   useEffect(() => {
-    contentService.getFooterContent().then((data) => {
-      if (data && Array.isArray(data.columns) && data.columns.length > 0) {
-        setFooterData(data);
-      }
-    }).catch(() => { });
+    contentService
+      .getFooterContent()
+      .then((data) => {
+        if (data && Array.isArray(data.columns) && data.columns.length > 0) {
+          setFooterData(data);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
@@ -50,7 +53,9 @@ export function Footer() {
               <Award className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="font-serif font-bold text-charcoal-950 text-base">Perfect Fit Guarantee</h4>
+              <h4 className="font-serif font-bold text-charcoal-950 text-base">
+                Perfect Fit Guarantee
+              </h4>
               <p className="text-xs text-charcoal-600 mt-0.5">
                 Complimentary alterations or 100% remaking warranty.
               </p>
@@ -102,7 +107,10 @@ export function Footer() {
                   <span>Welcome! You are now subscribed to exclusive bespoke updates.</span>
                 </div>
               ) : (
-                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2 max-w-md">
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex flex-col sm:flex-row gap-2 max-w-md"
+                >
                   <Input
                     type="email"
                     value={email}
@@ -120,7 +128,9 @@ export function Footer() {
           </div>
 
           {/* Dynamic Footer Link Columns */}
-          {footerData?.columns && Array.isArray(footerData.columns) && footerData.columns.length > 0 ? (
+          {footerData?.columns &&
+          Array.isArray(footerData.columns) &&
+          footerData.columns.length > 0 ? (
             footerData.columns.map((col, idx) => (
               <div key={col.title || idx} className="space-y-4">
                 <h5 className="text-xs font-bold uppercase tracking-wider text-charcoal-950 font-serif">
@@ -130,7 +140,12 @@ export function Footer() {
                   {(col.links || []).map((link, lIdx) => (
                     <li key={lIdx}>
                       {link.url.startsWith('http') ? (
-                        <a href={link.url} target="_blank" rel="noopener noreferrer" className="hover:text-bronze-600 transition-colors">
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-bronze-600 transition-colors"
+                        >
                           {link.text}
                         </a>
                       ) : (
@@ -152,22 +167,34 @@ export function Footer() {
                 </h5>
                 <ul className="space-y-2.5 text-sm text-charcoal-600">
                   <li>
-                    <Link to="/collections?category=suits" className="hover:text-bronze-600 transition-colors">
+                    <Link
+                      to="/collections?category=suits"
+                      className="hover:text-bronze-600 transition-colors"
+                    >
                       Custom Suits
                     </Link>
                   </li>
                   <li>
-                    <Link to="/collections?category=tuxedos" className="hover:text-bronze-600 transition-colors">
+                    <Link
+                      to="/collections?category=tuxedos"
+                      className="hover:text-bronze-600 transition-colors"
+                    >
                       Black Tie Tuxedos
                     </Link>
                   </li>
                   <li>
-                    <Link to="/collections?category=blazers" className="hover:text-bronze-600 transition-colors">
+                    <Link
+                      to="/collections?category=blazers"
+                      className="hover:text-bronze-600 transition-colors"
+                    >
                       Luxury Blazers
                     </Link>
                   </li>
                   <li>
-                    <Link to="/collections?category=dress-shirts" className="hover:text-bronze-600 transition-colors">
+                    <Link
+                      to="/collections?category=dress-shirts"
+                      className="hover:text-bronze-600 transition-colors"
+                    >
                       Bespoke Dress Shirts
                     </Link>
                   </li>
@@ -220,7 +247,10 @@ export function Footer() {
                     </Link>
                   </li>
                   <li>
-                    <Link to="/admin" className="hover:text-bronze-600 transition-colors font-bold text-bronze-700">
+                    <Link
+                      to="/admin"
+                      className="hover:text-bronze-600 transition-colors font-bold text-bronze-700"
+                    >
                       Admin Portal
                     </Link>
                   </li>

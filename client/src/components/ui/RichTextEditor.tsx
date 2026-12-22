@@ -116,8 +116,8 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
           error
             ? 'border-rose-400 focus-within:ring-2 focus-within:ring-rose-500/20'
             : isFocused
-            ? 'border-bronze-500 ring-2 ring-bronze-500/20 shadow-md'
-            : 'border-charcoal-200/90 hover:border-charcoal-300'
+              ? 'border-bronze-500 ring-2 ring-bronze-500/20 shadow-md'
+              : 'border-charcoal-200/90 hover:border-charcoal-300'
         }`}
       >
         {/* Toolbar Header */}

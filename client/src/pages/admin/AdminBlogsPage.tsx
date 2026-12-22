@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { Plus, Search, Edit2, Trash2, Eye, BookOpen, CheckCircle2, XCircle } from 'lucide-react';
 import {
-  Plus,
-  Search,
-  Edit2,
-  Trash2,
-  Eye,
-  BookOpen,
-  CheckCircle2,
-  XCircle,
-} from 'lucide-react';
-import { Button, Input, Modal, Badge, Pagination, ImageUploader, RichTextEditor, useToast } from '../../components/ui';
+  Button,
+  Input,
+  Modal,
+  Badge,
+  Pagination,
+  ImageUploader,
+  RichTextEditor,
+  useToast,
+} from '../../components/ui';
 import { blogService } from '../../services/blogService';
 import { BlogPost } from '@stitchx/shared';
 
@@ -172,9 +172,15 @@ export const AdminBlogsPage: React.FC = () => {
   });
 
   const totalPages = Math.ceil(filteredBlogs.length / itemsPerPage);
-  const paginatedBlogs = filteredBlogs.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  const paginatedBlogs = filteredBlogs.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage,
+  );
 
-  const categoriesList = ['All', ...Array.from(new Set(blogs.map((b) => b.category).filter(Boolean)))];
+  const categoriesList = [
+    'All',
+    ...Array.from(new Set(blogs.map((b) => b.category).filter(Boolean))),
+  ];
 
   return (
     <div className="space-y-6">
@@ -183,14 +189,20 @@ export const AdminBlogsPage: React.FC = () => {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-bronze-600" />
-            <h1 className="text-2xl font-bold font-serif text-charcoal-950">Journal & Blog Management</h1>
+            <h1 className="text-2xl font-bold font-serif text-charcoal-950">
+              Journal & Blog Management
+            </h1>
           </div>
           <p className="text-xs text-charcoal-500">
             Publish and manage luxury editorial articles, fabric guides, and styling journal posts.
           </p>
         </div>
 
-        <Button onClick={handleOpenCreateModal} variant="gold" leftIcon={<Plus className="w-4 h-4" />}>
+        <Button
+          onClick={handleOpenCreateModal}
+          variant="gold"
+          leftIcon={<Plus className="w-4 h-4" />}
+        >
           Create New Article
         </Button>
       </div>
@@ -235,12 +247,16 @@ export const AdminBlogsPage: React.FC = () => {
       {/* Blogs Data Table */}
       <div className="bg-white rounded-3xl border border-charcoal-200/80 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="p-8 text-center text-xs text-charcoal-500">Loading journal articles...</div>
+          <div className="p-8 text-center text-xs text-charcoal-500">
+            Loading journal articles...
+          </div>
         ) : paginatedBlogs.length === 0 ? (
           <div className="p-12 text-center space-y-3">
             <BookOpen className="w-10 h-10 text-bronze-500 mx-auto opacity-60" />
             <p className="text-sm font-bold text-charcoal-800">No blog posts found</p>
-            <p className="text-xs text-charcoal-500">Create your first blog post using the button above.</p>
+            <p className="text-xs text-charcoal-500">
+              Create your first blog post using the button above.
+            </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -273,7 +289,9 @@ export const AdminBlogsPage: React.FC = () => {
                         )}
                         <div>
                           <p className="font-bold text-charcoal-950 line-clamp-1">{blog.title}</p>
-                          <p className="text-[11px] text-charcoal-500 font-mono mt-0.5">/blog/{blog.slug}</p>
+                          <p className="text-[11px] text-charcoal-500 font-mono mt-0.5">
+                            /blog/{blog.slug}
+                          </p>
                         </div>
                       </div>
                     </td>
@@ -468,7 +486,11 @@ export const AdminBlogsPage: React.FC = () => {
               Cancel
             </Button>
             <Button variant="gold" type="submit" disabled={submitting}>
-              {submitting ? 'Saving Article...' : editingBlog ? 'Update Article' : 'Publish Article'}
+              {submitting
+                ? 'Saving Article...'
+                : editingBlog
+                  ? 'Update Article'
+                  : 'Publish Article'}
             </Button>
           </div>
         </form>
@@ -483,7 +505,8 @@ export const AdminBlogsPage: React.FC = () => {
       >
         <div className="space-y-4">
           <p className="text-xs text-charcoal-700">
-            Are you sure you want to permanently delete this journal article? This action cannot be undone.
+            Are you sure you want to permanently delete this journal article? This action cannot be
+            undone.
           </p>
           <div className="flex justify-end gap-3 pt-2">
             <Button variant="outline" onClick={() => setDeleteBlogId(null)}>

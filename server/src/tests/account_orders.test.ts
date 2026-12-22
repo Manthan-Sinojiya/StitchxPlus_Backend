@@ -193,7 +193,7 @@ describe('Order Scoping & Cancellation Eligibility Tests', () => {
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
     expect(Array.isArray(res.body.data)).toBe(true);
-    
+
     // User A should see 2 orders (orderUserA and shippedOrderA), but NOT orderUserB
     const orderNumbers = res.body.data.map((o: any) => o.orderNumber);
     expect(orderNumbers).toContain('STX-TEST-A100');

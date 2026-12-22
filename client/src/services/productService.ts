@@ -1,8 +1,15 @@
 import { apiClient } from './apiClient';
-import { Product, ProductQueryParams, PaginatedProductsResponse, ApiResponse } from '@stitchx/shared';
+import {
+  Product,
+  ProductQueryParams,
+  PaginatedProductsResponse,
+  ApiResponse,
+} from '@stitchx/shared';
 
 export const productService = {
-  async getProducts(params: ProductQueryParams = {}): Promise<ApiResponse<PaginatedProductsResponse>> {
+  async getProducts(
+    params: ProductQueryParams = {},
+  ): Promise<ApiResponse<PaginatedProductsResponse>> {
     const query = new URLSearchParams();
     if (params.category) query.append('category', params.category);
     if (params.fabric) query.append('fabric', params.fabric);

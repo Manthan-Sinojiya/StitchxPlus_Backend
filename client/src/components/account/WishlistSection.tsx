@@ -56,7 +56,11 @@ export function WishlistSection() {
       // Remove from wishlist
       const updated = await userService.removeFromWishlist(productId);
       setWishlist(updated);
-      toast('success', 'Moved to Cart', `${product.name || 'Garment'} added to your shopping cart.`);
+      toast(
+        'success',
+        'Moved to Cart',
+        `${product.name || 'Garment'} added to your shopping cart.`,
+      );
     } catch (_err) {
       toast('error', 'Error', 'Failed to move item to cart.');
     } finally {
@@ -68,7 +72,9 @@ export function WishlistSection() {
     return (
       <div className="py-12 flex flex-col justify-center items-center gap-3">
         <Loader size="lg" />
-        <span className="text-xs text-navy-600 font-semibold">Loading your bespoke wishlist...</span>
+        <span className="text-xs text-navy-600 font-semibold">
+          Loading your bespoke wishlist...
+        </span>
       </div>
     );
   }
@@ -81,7 +87,8 @@ export function WishlistSection() {
         </div>
         <h4 className="text-base font-bold text-navy-900">Your Wishlist is Empty</h4>
         <p className="text-xs text-navy-600 max-w-sm mx-auto">
-          Save your favorite bespoke suits, blazers, and luxury fabrics to keep track of upcoming custom commissions.
+          Save your favorite bespoke suits, blazers, and luxury fabrics to keep track of upcoming
+          custom commissions.
         </p>
       </div>
     );
@@ -92,7 +99,9 @@ export function WishlistSection() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-serif font-bold text-navy-900">Saved Wishlist</h3>
-          <p className="text-xs text-navy-600">Curated garments and bespoke creations saved for later.</p>
+          <p className="text-xs text-navy-600">
+            Curated garments and bespoke creations saved for later.
+          </p>
         </div>
       </div>
 

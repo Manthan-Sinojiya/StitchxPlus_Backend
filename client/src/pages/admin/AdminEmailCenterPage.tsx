@@ -1,5 +1,16 @@
 import { useState, useEffect } from 'react';
-import { Mail, Send, History, CheckCircle2, AlertCircle, Sparkles, RefreshCw, Users, User, FileText } from 'lucide-react';
+import {
+  Mail,
+  Send,
+  History,
+  CheckCircle2,
+  AlertCircle,
+  Sparkles,
+  RefreshCw,
+  Users,
+  User,
+  FileText,
+} from 'lucide-react';
 import { Button, Input, Card, useToast, Loader } from '../../components/ui';
 import { adminService } from '../../services/adminService';
 
@@ -8,31 +19,37 @@ const EMAIL_TEMPLATES = [
     id: 'custom',
     name: 'Custom Blank Message',
     subject: 'Important Update from Stitchx Plus LLC',
-    message: 'Dear Client,\n\nWe are pleased to share an update regarding our bespoke tailoring services.\n\nWarm regards,\nThe Master Tailors at Stitchx Plus LLC',
+    message:
+      'Dear Client,\n\nWe are pleased to share an update regarding our bespoke tailoring services.\n\nWarm regards,\nThe Master Tailors at Stitchx Plus LLC',
   },
   {
     id: 'announcement',
     name: 'Exclusive Seasonal Collection Announcement',
     subject: 'Introducing Our Exclusive Autumn / Winter Bespoke Fabric Mill Selection',
-    message: 'Dear Valued Client,\n\nOur master tailors have just received an exclusive allotment of Dormeuil and Loro Piana worsted wools and cashmere flannels.\n\nAs a priority client, you are cordially invited to schedule an appointment with your private concierge tailor or browse our latest digital collection.\n\nWarm regards,\nStitchx Plus LLC',
+    message:
+      'Dear Valued Client,\n\nOur master tailors have just received an exclusive allotment of Dormeuil and Loro Piana worsted wools and cashmere flannels.\n\nAs a priority client, you are cordially invited to schedule an appointment with your private concierge tailor or browse our latest digital collection.\n\nWarm regards,\nStitchx Plus LLC',
   },
   {
     id: 'tailoring_update',
     name: 'Bespoke Fitting & Tailoring Progress Update',
     subject: 'An Update on Your Custom Hand-Tailored Garment',
-    message: 'Dear Client,\n\nYour bespoke pattern has completed drafting and master cutting in our atelier. Our artisans have begun hand-stitching your selected horn buttons, canvas interlinings, and pick-stitched lapels.\n\nYou can track the exact milestone progress of your order in your customer dashboard.\n\nSincerely,\nMaster Tailoring Team • Stitchx Plus LLC',
+    message:
+      'Dear Client,\n\nYour bespoke pattern has completed drafting and master cutting in our atelier. Our artisans have begun hand-stitching your selected horn buttons, canvas interlinings, and pick-stitched lapels.\n\nYou can track the exact milestone progress of your order in your customer dashboard.\n\nSincerely,\nMaster Tailoring Team • Stitchx Plus LLC',
   },
   {
     id: 'measurement_reminder',
     name: 'Bespoke Measurement Profile Verification',
     subject: 'Finalizing Your Sartorial Measurement Specifications',
-    message: 'Dear Client,\n\nTo ensure your next custom suit or bespoke shirt fits with zero compromise, our master tailors recommend reviewing your digital measurement profile.\n\nIf you have recently had professional alterations or prefer an updated fit (Slim, Regular, or Relaxed drape), please update your profile in your account.\n\nRespectfully,\nStitchx Plus Sartorial Concierge',
+    message:
+      'Dear Client,\n\nTo ensure your next custom suit or bespoke shirt fits with zero compromise, our master tailors recommend reviewing your digital measurement profile.\n\nIf you have recently had professional alterations or prefer an updated fit (Slim, Regular, or Relaxed drape), please update your profile in your account.\n\nRespectfully,\nStitchx Plus Sartorial Concierge',
   },
 ];
 
 export function AdminEmailCenterPage() {
   const [activeTab, setActiveTab] = useState<'compose' | 'logs'>('compose');
-  const [recipientType, setRecipientType] = useState<'single' | 'ALL_CUSTOMERS' | 'RECENT_BUYERS'>('single');
+  const [recipientType, setRecipientType] = useState<'single' | 'ALL_CUSTOMERS' | 'RECENT_BUYERS'>(
+    'single',
+  );
   const [targetEmail, setTargetEmail] = useState('');
   const [subject, setSubject] = useState(EMAIL_TEMPLATES[0].subject);
   const [message, setMessage] = useState(EMAIL_TEMPLATES[0].message);
@@ -100,7 +117,11 @@ export function AdminEmailCenterPage() {
       };
 
       const result = await adminService.sendAdminEmail(payload);
-      toast('success', 'Email Dispatched', `Successfully sent to ${result?.sent || 1} recipient(s).`);
+      toast(
+        'success',
+        'Email Dispatched',
+        `Successfully sent to ${result?.sent || 1} recipient(s).`,
+      );
 
       if (recipientType === 'single') {
         setTargetEmail('');
@@ -122,7 +143,8 @@ export function AdminEmailCenterPage() {
             Email Notification Center
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Dispatch bespoke notifications, customer updates, and promotional announcements through the integrated SMTP gateway.
+            Dispatch bespoke notifications, customer updates, and promotional announcements through
+            the integrated SMTP gateway.
           </p>
         </div>
 
@@ -177,7 +199,9 @@ export function AdminEmailCenterPage() {
                   >
                     <User className="w-4 h-4 text-amber-700 mb-1" />
                     <div>Direct Customer</div>
-                    <div className="text-[10px] text-slate-500 font-normal">Single email address</div>
+                    <div className="text-[10px] text-slate-500 font-normal">
+                      Single email address
+                    </div>
                   </button>
 
                   <button
@@ -191,7 +215,9 @@ export function AdminEmailCenterPage() {
                   >
                     <Users className="w-4 h-4 text-amber-700 mb-1" />
                     <div>All Customers</div>
-                    <div className="text-[10px] text-slate-500 font-normal">Broadcast to all clients</div>
+                    <div className="text-[10px] text-slate-500 font-normal">
+                      Broadcast to all clients
+                    </div>
                   </button>
 
                   <button
@@ -205,7 +231,9 @@ export function AdminEmailCenterPage() {
                   >
                     <Sparkles className="w-4 h-4 text-amber-700 mb-1" />
                     <div>Recent Buyers</div>
-                    <div className="text-[10px] text-slate-500 font-normal">Active order customers</div>
+                    <div className="text-[10px] text-slate-500 font-normal">
+                      Active order customers
+                    </div>
                   </button>
                 </div>
 
@@ -288,7 +316,9 @@ export function AdminEmailCenterPage() {
           {/* Right Live Preview Box (5 cols) */}
           <div className="lg:col-span-5 space-y-3 lg:sticky lg:top-24">
             <div className="flex items-center justify-between text-xs text-slate-500 px-1">
-              <span className="font-semibold uppercase tracking-wider">Live Customer Inbox Preview</span>
+              <span className="font-semibold uppercase tracking-wider">
+                Live Customer Inbox Preview
+              </span>
               <span className="text-[11px] font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-600">
                 HTML TEMPLATE
               </span>
@@ -313,7 +343,9 @@ export function AdminEmailCenterPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-slate-800">Subject:</span>
-                  <span className="font-semibold text-slate-900">{subject || 'Untitled Message'}</span>
+                  <span className="font-semibold text-slate-900">
+                    {subject || 'Untitled Message'}
+                  </span>
                 </div>
               </div>
 
@@ -336,7 +368,9 @@ export function AdminEmailCenterPage() {
                 </div>
 
                 <div className="bg-slate-50 p-4 border-t border-slate-100 text-center text-[10px] text-slate-500 space-y-1">
-                  <p>Stitchx Plus LLC • 104 Elegance Tower, Fashion Avenue • Surat, Gujarat, India</p>
+                  <p>
+                    Stitchx Plus LLC • 104 Elegance Tower, Fashion Avenue • Surat, Gujarat, India
+                  </p>
                   <p>Need assistance? Contact support@stitchxplus.com</p>
                 </div>
               </div>
@@ -350,7 +384,9 @@ export function AdminEmailCenterPage() {
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <h3 className="text-sm font-bold text-slate-900">Email Dispatch Audit Trail</h3>
-              <p className="text-xs text-slate-500">Record of all outgoing customer and order emails</p>
+              <p className="text-xs text-slate-500">
+                Record of all outgoing customer and order emails
+              </p>
             </div>
             <Button
               variant="outline"
@@ -388,8 +424,12 @@ export function AdminEmailCenterPage() {
                 <tbody className="divide-y divide-slate-100">
                   {logs.map((log: any) => (
                     <tr key={log._id || log.id} className="hover:bg-slate-50/60 transition-colors">
-                      <td className="py-3 px-3 font-mono font-medium text-slate-900">{log.recipient}</td>
-                      <td className="py-3 px-3 text-slate-800 font-medium max-w-xs truncate">{log.subject}</td>
+                      <td className="py-3 px-3 font-mono font-medium text-slate-900">
+                        {log.recipient}
+                      </td>
+                      <td className="py-3 px-3 text-slate-800 font-medium max-w-xs truncate">
+                        {log.subject}
+                      </td>
                       <td className="py-3 px-3">
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-100 text-slate-700">
                           {log.templateType || 'transactional'}
@@ -402,7 +442,10 @@ export function AdminEmailCenterPage() {
                             Sent
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full" title={log.error}>
+                          <span
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full"
+                            title={log.error}
+                          >
                             <AlertCircle className="w-3 h-3" />
                             Failed
                           </span>

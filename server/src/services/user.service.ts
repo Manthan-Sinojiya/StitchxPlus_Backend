@@ -28,7 +28,10 @@ export class UserService {
     return this.userRepository.create(data);
   }
 
-  async updateProfile(userId: string, data: { name?: string; phone?: string }): Promise<IUserDocument> {
+  async updateProfile(
+    userId: string,
+    data: { name?: string; phone?: string },
+  ): Promise<IUserDocument> {
     const user = await this.getUserById(userId);
     if (data.name) user.name = data.name;
     if (data.phone !== undefined) user.phone = data.phone;
@@ -109,9 +112,7 @@ export class UserService {
 
     if (!user.wishlist) user.wishlist = [];
 
-    const exists = user.wishlist.some(
-      (item: any) => item.productId.toString() === productId,
-    );
+    const exists = user.wishlist.some((item: any) => item.productId.toString() === productId);
 
     if (!exists) {
       user.wishlist.push({ productId, addedAt: new Date() });
@@ -125,9 +126,7 @@ export class UserService {
     const user = await this.getUserById(userId);
 
     if (user.wishlist) {
-      user.wishlist = user.wishlist.filter(
-        (item: any) => item.productId.toString() !== productId,
-      );
+      user.wishlist = user.wishlist.filter((item: any) => item.productId.toString() !== productId);
       await user.save();
     }
 

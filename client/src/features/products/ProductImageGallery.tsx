@@ -214,7 +214,9 @@ export function ProductImageGallery({ images = [], productName }: ProductImageGa
           >
             {/* Apple iPhone Style Ambient Dynamic Glow Background */}
             <img
-              src={imgError[lightboxIndex] ? FALLBACK : (displayImages[lightboxIndex]?.url ?? FALLBACK)}
+              src={
+                imgError[lightboxIndex] ? FALLBACK : (displayImages[lightboxIndex]?.url ?? FALLBACK)
+              }
               alt=""
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover filter blur-[90px] brightness-[0.55] scale-125 opacity-70 pointer-events-none transition-all duration-700"
@@ -252,7 +254,11 @@ export function ProductImageGallery({ images = [], productName }: ProductImageGa
               onClick={(e) => e.stopPropagation()}
             >
               <img
-                src={imgError[lightboxIndex] ? FALLBACK : (displayImages[lightboxIndex]?.url ?? FALLBACK)}
+                src={
+                  imgError[lightboxIndex]
+                    ? FALLBACK
+                    : (displayImages[lightboxIndex]?.url ?? FALLBACK)
+                }
                 alt={displayImages[lightboxIndex]?.alt ?? productName}
                 className="max-h-[88vh] max-w-[90vw] object-contain rounded-3xl shadow-[0_30px_90px_rgba(0,0,0,0.85)] border border-white/15 transition-all duration-300"
                 onError={() => setImgError((prev) => ({ ...prev, [lightboxIndex]: true }))}

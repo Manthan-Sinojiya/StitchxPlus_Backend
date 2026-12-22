@@ -73,7 +73,12 @@ export function AdminRolesPage() {
   const handleNameChange = (val: string) => {
     setRoleName(val);
     if (!editingRole) {
-      setRoleSlug(val.toLowerCase().trim().replace(/[^a-z0-9]+/g, '_'));
+      setRoleSlug(
+        val
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, '_'),
+      );
     }
   };
 
@@ -144,7 +149,11 @@ export function AdminRolesPage() {
       return;
     }
 
-    if (!window.confirm(`Are you sure you want to delete the '${role.name}' role? Any users with this role will be reverted to Customer.`)) {
+    if (
+      !window.confirm(
+        `Are you sure you want to delete the '${role.name}' role? Any users with this role will be reverted to Customer.`,
+      )
+    ) {
       return;
     }
 
@@ -167,11 +176,17 @@ export function AdminRolesPage() {
             Roles & Permission Matrix
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Create custom staff roles, control granular tab accessibility, and enforce fine-grained access policies across the admin dashboard.
+            Create custom staff roles, control granular tab accessibility, and enforce fine-grained
+            access policies across the admin dashboard.
           </p>
         </div>
 
-        <Button variant="gold" size="sm" onClick={openCreateModal} leftIcon={<Plus className="w-4 h-4" />}>
+        <Button
+          variant="gold"
+          size="sm"
+          onClick={openCreateModal}
+          leftIcon={<Plus className="w-4 h-4" />}
+        >
           Create Custom Role
         </Button>
       </div>
@@ -179,7 +194,9 @@ export function AdminRolesPage() {
       {loading ? (
         <div className="py-20 flex flex-col items-center justify-center gap-3">
           <Loader size="lg" />
-          <span className="text-xs text-slate-500 font-semibold">Loading roles & permission matrix...</span>
+          <span className="text-xs text-slate-500 font-semibold">
+            Loading roles & permission matrix...
+          </span>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -196,7 +213,9 @@ export function AdminRolesPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-base font-serif font-bold text-slate-900">{role.name}</h3>
+                        <h3 className="text-base font-serif font-bold text-slate-900">
+                          {role.name}
+                        </h3>
                         {role.isSystem && (
                           <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
                             <Lock className="w-2.5 h-2.5" />
@@ -204,7 +223,9 @@ export function AdminRolesPage() {
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] font-mono text-slate-400 mt-0.5">slug: {role.slug}</p>
+                      <p className="text-[11px] font-mono text-slate-400 mt-0.5">
+                        slug: {role.slug}
+                      </p>
                     </div>
 
                     <div className="flex items-center gap-1">
@@ -233,7 +254,9 @@ export function AdminRolesPage() {
 
                   <div className="pt-2 border-t border-slate-100">
                     <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
-                      <span className="font-semibold uppercase text-[10px] tracking-wider">Access Scope</span>
+                      <span className="font-semibold uppercase text-[10px] tracking-wider">
+                        Access Scope
+                      </span>
                       <span className="font-mono text-amber-700 font-bold">
                         {isSuperAdmin ? 'Full Access (All Tabs)' : `${permCount} Tabs Authorized`}
                       </span>
@@ -276,7 +299,10 @@ export function AdminRolesPage() {
         title={editingRole ? `Configure Role: ${editingRole.name}` : 'Create New Staff Role'}
         maxWidth="3xl"
       >
-        <form onSubmit={handleSaveRole} className="space-y-6 text-xs text-slate-900 max-h-[80vh] overflow-y-auto pr-1">
+        <form
+          onSubmit={handleSaveRole}
+          className="space-y-6 text-xs text-slate-900 max-h-[80vh] overflow-y-auto pr-1"
+        >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Role Name *"
@@ -369,7 +395,9 @@ export function AdminRolesPage() {
                         {perm.label}
                         <span className="text-[10px] font-mono text-slate-400">({perm.key})</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">{perm.description}</p>
+                      <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                        {perm.description}
+                      </p>
                     </div>
                   </label>
                 );

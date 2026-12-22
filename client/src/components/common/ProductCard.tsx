@@ -6,7 +6,6 @@ import { useAuthStore } from '../../store/useAuthStore';
 import { userService } from '../../services/userService';
 import { useToast, Modal } from '../ui';
 
-
 export interface ProductCardProps {
   product: {
     _id?: string;
@@ -16,7 +15,9 @@ export interface ProductCardProps {
     basePrice: number;
     compareAtPrice?: number;
     currency?: string;
-    images?: Array<string | { url: string; altText?: string; isPrimary?: boolean; isHover?: boolean }>;
+    images?: Array<
+      string | { url: string; altText?: string; isPrimary?: boolean; isHover?: boolean }
+    >;
     isCustomizable?: boolean;
     isFeatured?: boolean;
     isNew?: boolean;
@@ -54,19 +55,23 @@ const COLOR_HEX_MAP: Record<string, string> = {
   green: '#166534',
 };
 
-function parseColors(colors?: any[]): Array<{ name: string; hex: string; image?: string; images?: string[] }> {
+function parseColors(
+  colors?: any[],
+): Array<{ name: string; hex: string; image?: string; images?: string[] }> {
   if (!colors || !Array.isArray(colors) || colors.length === 0) {
     return [];
   }
 
   return colors.map((c, i) => {
     if (typeof c === 'object' && c !== null) {
-      const rawImgs = Array.isArray(c.images) ? c.images.filter((u: any) => typeof u === 'string' && u.trim()) : [];
+      const rawImgs = Array.isArray(c.images)
+        ? c.images.filter((u: any) => typeof u === 'string' && u.trim())
+        : [];
       return {
         name: c.name || `Color ${i + 1}`,
         hex: c.hex || COLOR_HEX_MAP[c.name?.toLowerCase()] || '#2b2d31',
         image: c.image || rawImgs[0] || '',
-        images: rawImgs.length > 0 ? rawImgs : (c.image ? [c.image] : []),
+        images: rawImgs.length > 0 ? rawImgs : c.image ? [c.image] : [],
       };
     }
     if (typeof c === 'string') {
@@ -109,9 +114,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const cartItem = cart?.items?.find((item: any) => {
     if (!item) return false;
     const itemProd = item.product;
-    const itemProdId = typeof itemProd === 'object' && itemProd !== null
-      ? (itemProd._id || itemProd.id)
-      : itemProd;
+    const itemProdId =
+      typeof itemProd === 'object' && itemProd !== null ? itemProd._id || itemProd.id : itemProd;
     return String(itemProdId || '') === productId;
   });
 
@@ -120,10 +124,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   // Extract primary image and secondary hover image
   const rawImages = product.images || [];
-  const primaryImgObj = rawImages.find((img) => typeof img === 'object' && img.isPrimary) || rawImages[0];
-  const primaryUrl = typeof primaryImgObj === 'string'
-    ? primaryImgObj
-    : primaryImgObj?.url || '';
+  const primaryImgObj =
+    rawImages.find((img) => typeof img === 'object' && img.isPrimary) || rawImages[0];
+  const primaryUrl = typeof primaryImgObj === 'string' ? primaryImgObj : primaryImgObj?.url || '';
 
   const secondaryImgObj =
     rawImages.find((img) => typeof img === 'object' && img.isHover) ||
@@ -138,20 +141,26 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const colorList = parseColors(product.colors);
   const activeSwatch = colorList[activeColorIndex];
 
-  const colorSpecificImage = activeSwatch?.image || activeSwatch?.images?.[0] || (
-    rawImages[activeColorIndex]
-      ? (typeof rawImages[activeColorIndex] === 'string'
-          ? (rawImages[activeColorIndex] as string)
-          : (rawImages[activeColorIndex] as any)?.url)
-      : null
-  );
+  const colorSpecificImage =
+    activeSwatch?.image ||
+    activeSwatch?.images?.[0] ||
+    (rawImages[activeColorIndex]
+      ? typeof rawImages[activeColorIndex] === 'string'
+        ? (rawImages[activeColorIndex] as string)
+        : (rawImages[activeColorIndex] as any)?.url
+      : null);
 
   // Price calculations
-  const comparePrice = product.compareAtPrice || (product.basePrice * 1.25);
-  const hasDiscount = Boolean(product.isOnSale || product.isSale || (product.compareAtPrice && product.compareAtPrice > product.basePrice));
-  const discountPercent = hasDiscount && comparePrice > product.basePrice
-    ? Math.round(((comparePrice - product.basePrice) / comparePrice) * 100)
-    : 25;
+  const comparePrice = product.compareAtPrice || product.basePrice * 1.25;
+  const hasDiscount = Boolean(
+    product.isOnSale ||
+    product.isSale ||
+    (product.compareAtPrice && product.compareAtPrice > product.basePrice),
+  );
+  const discountPercent =
+    hasDiscount && comparePrice > product.basePrice
+      ? Math.round(((comparePrice - product.basePrice) / comparePrice) * 100)
+      : 25;
 
   const currencySymbol = product.currency === 'EUR' ? '€' : product.currency === 'GBP' ? '£' : '$';
   const showSale = hasDiscount;
@@ -170,12 +179,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     }
 
     if (!user) {
-      toast('info', 'Sign in to Save', 'Please sign in to save this garment to your bespoke wishlist.', {
-        label: 'Sign In',
-        onClick: () => {
-          window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+      toast(
+        'info',
+        'Sign in to Save',
+        'Please sign in to save this garment to your bespoke wishlist.',
+        {
+          label: 'Sign In',
+          onClick: () => {
+            window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+          },
         },
-      });
+      );
       return;
     }
 
@@ -264,20 +278,30 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     '/images/hero/suit2.jpg',
     '/images/hero/suit3.jpg',
   ];
-  const defaultFallbackIndex = Math.abs(
-    (product.name || '').split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
-  ) % fallbackImages.length;
+  const defaultFallbackIndex =
+    Math.abs((product.name || '').split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)) %
+    fallbackImages.length;
   const fallbackImgUrl = fallbackImages[defaultFallbackIndex];
 
-  const displayedPrimaryUrl = (!imgError && colorSpecificImage) || (!imgError && primaryUrl) ? (colorSpecificImage || primaryUrl) : fallbackImgUrl;
+  const displayedPrimaryUrl =
+    (!imgError && colorSpecificImage) || (!imgError && primaryUrl)
+      ? colorSpecificImage || primaryUrl
+      : fallbackImgUrl;
 
-  const allProductImgUrls = rawImages.map((img) => typeof img === 'string' ? img : img.url).filter(Boolean);
-  const galleryList = allProductImgUrls.length > 0 ? allProductImgUrls : [displayedPrimaryUrl, fallbackImages[0], fallbackImages[1]];
+  const allProductImgUrls = rawImages
+    .map((img) => (typeof img === 'string' ? img : img.url))
+    .filter(Boolean);
+  const galleryList =
+    allProductImgUrls.length > 0
+      ? allProductImgUrls
+      : [displayedPrimaryUrl, fallbackImages[0], fallbackImages[1]];
 
   const isCustomizable = product.isCustomizable === true;
 
   return (
-    <div className={`group relative flex flex-col font-sans transition-all duration-500 ${className}`}>
+    <div
+      className={`group relative flex flex-col font-sans transition-all duration-500 ${className}`}
+    >
       {/* 3D Depth Card Container */}
       <div className="relative aspect-[3/4] w-full rounded-[28px] bg-gradient-to-b from-[#f6f7fa] to-[#e9ecf2] overflow-hidden p-3.5 sm:p-4 flex flex-col justify-between border border-slate-200/90 shadow-[0_10px_25px_-8px_rgba(0,0,0,0.06),0_4px_10px_-4px_rgba(0,0,0,0.04)] group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2),0_10px_20px_-5px_rgba(0,0,0,0.12)] group-hover:-translate-y-2 transform-gpu transition-all duration-500 ease-out">
         {/* Subtle 3D Glass Light Sheen Sweep Overlay */}
@@ -288,8 +312,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Top Left Discount Badge */}
           {showSale ? (
             <span className="bg-gradient-to-r from-red-600 via-rose-600 to-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md shadow-rose-500/20 backdrop-blur-md border border-white/20 tracking-tight pointer-events-auto flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-amber-300 animate-pulse" />
-              -{discountPercent}%
+              <Sparkles className="w-3 h-3 text-amber-300 animate-pulse" />-{discountPercent}%
             </span>
           ) : product.isNew ? (
             <span className="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 text-[11px] font-bold px-3 py-1 rounded-full shadow-md shadow-amber-500/20 backdrop-blur-md border border-white/20 tracking-tight pointer-events-auto">
@@ -308,7 +331,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 backdrop-blur-xl border border-white shadow-md hover:shadow-lg hover:scale-110 active:scale-95 flex items-center justify-center text-slate-700 hover:text-rose-500 transition-all cursor-pointer"
               title="Save to Wishlist"
             >
-              <Heart className={`w-4 h-4 sm:w-4.5 sm:h-4.5 ${localWishlisted ? 'fill-rose-500 text-rose-500' : 'stroke-[2.2]'}`} />
+              <Heart
+                className={`w-4 h-4 sm:w-4.5 sm:h-4.5 ${localWishlisted ? 'fill-rose-500 text-rose-500' : 'stroke-[2.2]'}`}
+              />
             </button>
 
             {/* Customize Studio (ONLY SHOWN IF CUSTOMIZATION IS ENABLED BY ADMIN) */}
@@ -340,7 +365,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         {/* Center Product Image Link */}
-        <RouterLink to={targetUrl} className="absolute inset-0 block w-full h-full z-10 overflow-hidden">
+        <RouterLink
+          to={targetUrl}
+          className="absolute inset-0 block w-full h-full z-10 overflow-hidden"
+        >
           <div className="relative w-full h-full overflow-hidden">
             <img
               src={displayedPrimaryUrl}
@@ -418,7 +446,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Category Tag */}
         {product.category && (
           <span className="text-[10px] font-bold uppercase tracking-widest text-amber-700 font-mono">
-            {typeof product.category === 'object' ? product.category.name : String(product.category)}
+            {typeof product.category === 'object'
+              ? product.category.name
+              : String(product.category)}
           </span>
         )}
 
@@ -444,11 +474,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Price Row (Sale Price in Red, Original Price Strikethrough) */}
         <div className="flex items-center gap-2.5 mt-0.5">
           <span className="text-base sm:text-lg font-bold text-[#e53935] tracking-tight">
-            {currencySymbol}{product.basePrice.toFixed(2).replace('.', ',')}
+            {currencySymbol}
+            {product.basePrice.toFixed(2).replace('.', ',')}
           </span>
           {hasDiscount && (
             <span className="text-xs sm:text-sm text-slate-400 line-through font-normal">
-              {currencySymbol}{comparePrice.toFixed(2).replace('.', ',')}
+              {currencySymbol}
+              {comparePrice.toFixed(2).replace('.', ',')}
             </span>
           )}
         </div>
@@ -493,11 +525,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
 
       {/* Inline Quick View Modal */}
-      <Modal
-        isOpen={isQuickViewOpen}
-        onClose={() => setIsQuickViewOpen(false)}
-        maxWidth="xl"
-      >
+      <Modal isOpen={isQuickViewOpen} onClose={() => setIsQuickViewOpen(false)} maxWidth="xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
           {/* Left Column: Gallery Slider */}
           <div className="space-y-3">
@@ -520,7 +548,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     type="button"
                     onClick={() => setQuickViewImageIdx(idx)}
                     className={`w-14 h-18 rounded-lg overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
-                      quickViewImageIdx === idx ? 'border-amber-600 ring-2 ring-amber-600/30 scale-105' : 'border-slate-200 opacity-70 hover:opacity-100'
+                      quickViewImageIdx === idx
+                        ? 'border-amber-600 ring-2 ring-amber-600/30 scale-105'
+                        : 'border-slate-200 opacity-70 hover:opacity-100'
                     }`}
                   >
                     <img src={url} alt="thumbnail" className="w-full h-full object-cover" />
@@ -534,7 +564,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="space-y-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-amber-700 font-mono">
-                {typeof product.category === 'object' ? product.category.name : product.category || 'Atelier Collection'}
+                {typeof product.category === 'object'
+                  ? product.category.name
+                  : product.category || 'Atelier Collection'}
               </span>
               <h2 className="text-2xl font-serif font-bold text-slate-950 mt-1">{product.name}</h2>
               <div className="flex items-center gap-2 mt-2">
@@ -543,18 +575,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <span className="text-xs font-semibold text-slate-600">{product.rating || '4.9'} (128 Reviews)</span>
+                <span className="text-xs font-semibold text-slate-600">
+                  {product.rating || '4.9'} (128 Reviews)
+                </span>
               </div>
             </div>
 
             {/* Price */}
             <div className="flex items-center gap-3">
               <span className="text-2xl font-bold text-slate-950">
-                {currencySymbol}{product.basePrice.toFixed(2)}
+                {currencySymbol}
+                {product.basePrice.toFixed(2)}
               </span>
               {hasDiscount && (
                 <span className="text-base text-slate-400 line-through">
-                  {currencySymbol}{comparePrice.toFixed(2)}
+                  {currencySymbol}
+                  {comparePrice.toFixed(2)}
                 </span>
               )}
             </div>
@@ -566,13 +602,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 Fabric & Tailoring Specifications
               </div>
               <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                {product.fabricComposition || 'Crafted from 100% Super 150s Italian Merino Wool sourced from heritage Biella mills. Tailored silhouette with anatomical shoulder canvas.'}
+                {product.fabricComposition ||
+                  'Crafted from 100% Super 150s Italian Merino Wool sourced from heritage Biella mills. Tailored silhouette with anatomical shoulder canvas.'}
               </p>
             </div>
 
             {/* Sizes */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-800 uppercase tracking-wide">Select Jacket Size:</label>
+              <label className="text-xs font-bold text-slate-800 uppercase tracking-wide">
+                Select Jacket Size:
+              </label>
               <div className="flex items-center gap-2">
                 {['38R', '40R', '42R', '44R', '46R'].map((size) => (
                   <button
@@ -611,7 +650,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 onClick={() => setIsQuickViewOpen(false)}
                 className="w-full py-3 px-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs text-center block transition-colors cursor-pointer"
               >
-                {isCustomizable ? 'View Complete Product Details & 3D Customizer →' : 'View Complete Details →'}
+                {isCustomizable
+                  ? 'View Complete Product Details & 3D Customizer →'
+                  : 'View Complete Details →'}
               </RouterLink>
             </div>
           </div>
@@ -620,5 +661,3 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     </div>
   );
 };
-
-

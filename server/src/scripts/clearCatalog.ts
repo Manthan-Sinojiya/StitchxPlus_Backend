@@ -12,7 +12,7 @@ import {
   CategoryModel,
   FabricModel,
   CustomizationOptionModel,
-  CouponModel
+  CouponModel,
 } from '../models/index.js';
 
 async function clearCatalogData() {
@@ -46,7 +46,9 @@ async function clearCatalogData() {
     console.log(`✅ Deleted ${coupRes.deletedCount} coupons.`);
 
     console.log('\n=============================================================');
-    console.log('🎉 ALL CATALOG DATA (Products, Categories, Fabrics, Customizations) HAS BEEN REMOVED SUCCESSFULLY!');
+    console.log(
+      '🎉 ALL CATALOG DATA (Products, Categories, Fabrics, Customizations) HAS BEEN REMOVED SUCCESSFULLY!',
+    );
     console.log('=============================================================\n');
   } catch (error) {
     console.error('❌ Error clearing catalog data:', error);

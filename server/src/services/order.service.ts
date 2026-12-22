@@ -163,10 +163,7 @@ export class OrderService {
   ): Promise<IOrderDocument> {
     const isObjectId = Types.ObjectId.isValid(orderIdOrNumber);
     const order = await OrderModel.findOne({
-      $or: [
-        ...(isObjectId ? [{ _id: orderIdOrNumber }] : []),
-        { orderNumber: orderIdOrNumber },
-      ],
+      $or: [...(isObjectId ? [{ _id: orderIdOrNumber }] : []), { orderNumber: orderIdOrNumber }],
     }).exec();
 
     if (!order) {
@@ -202,7 +199,15 @@ export class OrderService {
   async cancelOrder(orderIdOrNumber: string, userId?: string): Promise<IOrderDocument> {
     const order = await this.getOrderById(orderIdOrNumber, userId);
 
-    const nonEligibleStatuses = ['SHIPPED', 'DELIVERED', 'CANCELLED', 'REFUNDED', 'shipped', 'delivered', 'cancelled'];
+    const nonEligibleStatuses = [
+      'SHIPPED',
+      'DELIVERED',
+      'CANCELLED',
+      'REFUNDED',
+      'shipped',
+      'delivered',
+      'cancelled',
+    ];
     if (nonEligibleStatuses.includes(order.status)) {
       throw new AppError(`Order cannot be cancelled in status: ${order.status}`, 400);
     }
@@ -238,10 +243,13 @@ export class OrderService {
       throw new AppError('Payment intent ID or order number missing in webhook payload', 400);
     }
 
-    let order = await OrderModel.findOne({ $or: query }).exec();
+    const order = await OrderModel.findOne({ $or: query }).exec();
 
     if (!order) {
-      throw new AppError(`Order not found for webhook event (Intent: ${event.paymentIntentId})`, 404);
+      throw new AppError(
+        `Order not found for webhook event (Intent: ${event.paymentIntentId})`,
+        404,
+      );
     }
 
     // 3. Idempotency Check: if eventId has already been processed, return without duplicate execution

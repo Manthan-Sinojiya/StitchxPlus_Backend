@@ -54,10 +54,13 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ title, subtitle }) => 
             Sartorial Journal & Style Guides
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold font-serif text-slate-950 tracking-tight">
-            {title && title !== 'Atelier Journal & Sartorial Guides' ? title : 'The Atelier Journal'}
+            {title && title !== 'Atelier Journal & Sartorial Guides'
+              ? title
+              : 'The Atelier Journal'}
           </h2>
           <p className="text-sm text-slate-600 max-w-xl font-sans">
-            {subtitle || 'Discover masterclass tailoring guides, Italian fabric insights, and dress code rules from our master tailors.'}
+            {subtitle ||
+              'Discover masterclass tailoring guides, Italian fabric insights, and dress code rules from our master tailors.'}
           </p>
         </div>
 

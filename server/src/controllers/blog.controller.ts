@@ -7,7 +7,8 @@ const DEFAULT_BLOG_POSTS = [
   {
     title: 'The Art of Italian Bespoke Tailoring: A Masterclass in Silhouette',
     slug: 'art-of-italian-bespoke-tailoring',
-    excerpt: 'Discover how century-old Neapolitan pattern engineering creates weightless structure, natural shoulders, and effortless elegance.',
+    excerpt:
+      'Discover how century-old Neapolitan pattern engineering creates weightless structure, natural shoulders, and effortless elegance.',
     content: `
       <h2>The Heritage of Italian Master Tailors</h2>
       <p>True bespoke tailoring is not merely about body measurements—it is an architectural art form designed to harmonize with your unique anatomy. Originating from renowned ateliers in Naples and Biella, the Italian silhouette is celebrated worldwide for its soft canvas structure, high armholes, and subtle hand-sewn details.</p>
@@ -23,7 +24,8 @@ const DEFAULT_BLOG_POSTS = [
       
       <p>When selecting your next custom suit, consider the weave and weight of the fabric. Super 130s and 150s Australian Merino wool offer optimal drape for year-round elegance.</p>
     `,
-    image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=80',
+    image:
+      'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=80',
     author: 'Master Tailor Alexander V.',
     category: 'Style & Heritage',
     tags: ['Tailoring', 'Bespoke', 'Italian Wool', 'Style Guide'],
@@ -34,7 +36,8 @@ const DEFAULT_BLOG_POSTS = [
   {
     title: 'Understanding Fabric Weights: From Super 110s to Super 180s',
     slug: 'understanding-fabric-weights-super-wools',
-    excerpt: 'Demystifying wool thread counts, micron ratings, and seasonal fabric weights for custom suit selection.',
+    excerpt:
+      'Demystifying wool thread counts, micron ratings, and seasonal fabric weights for custom suit selection.',
     content: `
       <h2>Navigating Wool Specifications</h2>
       <p>When curating your custom wardrobe, understanding wool specifications ensures your garments perform effortlessly across seasons. The 'Super' number designates the fineness of the raw wool fiber, measured in microns.</p>
@@ -48,7 +51,8 @@ const DEFAULT_BLOG_POSTS = [
         <li><strong>Winter Flannel & Cashmere (320g+):</strong> Rich texture and supreme insulation.</li>
       </ul>
     `,
-    image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
+    image:
+      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
     author: 'Elegance Editor Marcus Chen',
     category: 'Fabric Science',
     tags: ['Fabrics', 'Wool Guide', 'Material Care'],
@@ -59,7 +63,8 @@ const DEFAULT_BLOG_POSTS = [
   {
     title: 'The Modern Black Tie Dress Code: Tuxedos & Eveningwear Rules',
     slug: 'modern-black-tie-tuxedo-guide',
-    excerpt: 'Essential rules for black-tie events, dinner jackets, satin lapels, and evening accessories.',
+    excerpt:
+      'Essential rules for black-tie events, dinner jackets, satin lapels, and evening accessories.',
     content: `
       <h2>Mastering Formal Eveningwear</h2>
       <p>Black tie remains the pinnacle of men's sartorial traditions. Whether attending a gala or your own wedding, adhering to proper eveningwear protocol guarantees flawless confidence.</p>
@@ -67,7 +72,8 @@ const DEFAULT_BLOG_POSTS = [
       <h3>The Fundamentals of a Peak Lapel Tuxedo</h3>
       <p>Opt for single-breasted jacket designs with silk satin or grosgrain facing. Contrast the rich black or midnight blue wool with a crisp Marcella bib cotton tuxedo shirt and hand-tied silk bow tie.</p>
     `,
-    image: 'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&q=80',
+    image:
+      'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&q=80',
     author: 'Atelier Director Julian Vance',
     category: 'Formalwear',
     tags: ['Tuxedo', 'Black Tie', 'Gala', 'Eveningwear'],
@@ -122,7 +128,11 @@ export class BlogController {
   }
 
   // Public: Get single blog by slug or ID
-  public static async getBlogBySlug(req: Request, res: Response, next: NextFunction): Promise<void> {
+  public static async getBlogBySlug(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
     try {
       const { slug } = req.params;
       let blog = await BlogModel.findOne({
@@ -157,7 +167,18 @@ export class BlogController {
   // Admin: Create Blog
   public static async createBlog(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const { title, slug, excerpt, content, image, author, category, tags, readTime, isPublished } = req.body;
+      const {
+        title,
+        slug,
+        excerpt,
+        content,
+        image,
+        author,
+        category,
+        tags,
+        readTime,
+        isPublished,
+      } = req.body;
 
       if (!title || !content) {
         res.status(400).json({
@@ -184,7 +205,11 @@ export class BlogController {
         image: image || '',
         author: author || 'Stitchx Plus Atelier',
         category: category || 'General',
-        tags: Array.isArray(tags) ? tags : typeof tags === 'string' ? tags.split(',').map((t) => t.trim()) : [],
+        tags: Array.isArray(tags)
+          ? tags
+          : typeof tags === 'string'
+            ? tags.split(',').map((t) => t.trim())
+            : [],
         readTime: readTime || '5 min read',
         isPublished: isPublished !== undefined ? Boolean(isPublished) : true,
         publishedAt: new Date(),
@@ -217,7 +242,10 @@ export class BlogController {
         updateData.tags = updateData.tags.split(',').map((t: string) => t.trim());
       }
 
-      const updatedBlog = await BlogModel.findByIdAndUpdate(id, updateData, { new: true, runValidators: true }).exec();
+      const updatedBlog = await BlogModel.findByIdAndUpdate(id, updateData, {
+        new: true,
+        runValidators: true,
+      }).exec();
 
       if (!updatedBlog) {
         res.status(404).json({

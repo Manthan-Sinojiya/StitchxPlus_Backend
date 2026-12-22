@@ -60,7 +60,8 @@ export function AdminAuditLogsPage() {
             Security & Administration Audit Logs
           </h2>
           <p className="text-xs text-slate-500">
-            Compliance record of all administrative actions, updates, status changes, and IP addresses.
+            Compliance record of all administrative actions, updates, status changes, and IP
+            addresses.
           </p>
         </div>
       </div>
@@ -113,7 +114,9 @@ export function AdminAuditLogsPage() {
                           {log.action}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-700 font-sans font-medium">{log.entityType}</td>
+                      <td className="py-3.5 px-4 text-slate-700 font-sans font-medium">
+                        {log.entityType}
+                      </td>
                       <td className="py-3.5 px-4 text-slate-400 text-[10px]">{log.entityId}</td>
                       <td className="py-3.5 px-4 text-slate-500 text-[10px] flex items-center gap-1">
                         <Globe className="w-3 h-3 text-slate-400" />
@@ -126,7 +129,10 @@ export function AdminAuditLogsPage() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-400 font-sans font-medium">
+                    <td
+                      colSpan={6}
+                      className="py-8 text-center text-slate-400 font-sans font-medium"
+                    >
                       No security audit logs found matching query.
                     </td>
                   </tr>
@@ -140,7 +146,8 @@ export function AdminAuditLogsPage() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white border border-slate-200/80 rounded-2xl text-xs text-slate-600 mt-4 shadow-2xs">
               <span className="font-medium">
                 Showing {Math.min((currentPage - 1) * itemsPerPage + 1, filteredLogs.length)} to{' '}
-                {Math.min(currentPage * itemsPerPage, filteredLogs.length)} of {filteredLogs.length} audit logs
+                {Math.min(currentPage * itemsPerPage, filteredLogs.length)} of {filteredLogs.length}{' '}
+                audit logs
               </span>
               <Pagination
                 currentPage={currentPage}

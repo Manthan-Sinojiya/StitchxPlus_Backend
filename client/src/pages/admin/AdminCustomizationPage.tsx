@@ -1,5 +1,15 @@
 import { useState, useEffect } from 'react';
-import { Plus, Sliders, Edit2, Trash2, ArrowLeft, Save, Sparkles, Image as ImageIcon, Search } from 'lucide-react';
+import {
+  Plus,
+  Sliders,
+  Edit2,
+  Trash2,
+  ArrowLeft,
+  Save,
+  Sparkles,
+  Image as ImageIcon,
+  Search,
+} from 'lucide-react';
 import { Button, Input, ImageUploader, useToast, Loader, Pagination } from '../../components/ui';
 import { adminService } from '../../services/adminService';
 
@@ -177,7 +187,9 @@ export function AdminCustomizationPage() {
             <div>
               <h2 className="text-xl font-serif font-bold text-slate-900 flex items-center gap-2">
                 <Sliders className="w-5 h-5 text-amber-600" />
-                {editingGroup ? `Edit Customization Group: ${formData.group}` : 'Add Customization Group'}
+                {editingGroup
+                  ? `Edit Customization Group: ${formData.group}`
+                  : 'Add Customization Group'}
               </h2>
               <p className="text-xs text-slate-500">
                 Configure 3D option choices, swatches & price surcharges for suit customization
@@ -189,14 +201,23 @@ export function AdminCustomizationPage() {
             <Button variant="ghost" size="sm" onClick={() => setViewMode('list')}>
               Cancel
             </Button>
-            <Button variant="gold" size="sm" isLoading={submitting} onClick={handleSave} leftIcon={<Save className="w-4 h-4" />}>
+            <Button
+              variant="gold"
+              size="sm"
+              isLoading={submitting}
+              onClick={handleSave}
+              leftIcon={<Save className="w-4 h-4" />}
+            >
               Save Option Group
             </Button>
           </div>
         </div>
 
         {/* Editor Form Card */}
-        <form onSubmit={handleSave} className="bg-white rounded-2xl border border-slate-200/80 p-8 space-y-6 shadow-xs">
+        <form
+          onSubmit={handleSave}
+          className="bg-white rounded-2xl border border-slate-200/80 p-8 space-y-6 shadow-xs"
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Input
               label="Group Name *"
@@ -209,7 +230,12 @@ export function AdminCustomizationPage() {
             <Input
               label="Group Code *"
               value={formData.groupCode}
-              onChange={(e) => setFormData({ ...formData, groupCode: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '_') })}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  groupCode: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '_'),
+                })
+              }
               placeholder="lapel_styles"
               required
             />
@@ -220,7 +246,9 @@ export function AdminCustomizationPage() {
               label="Sort Order"
               type="number"
               value={formData.sortOrder}
-              onChange={(e) => setFormData({ ...formData, sortOrder: parseInt(e.target.value, 10) || 0 })}
+              onChange={(e) =>
+                setFormData({ ...formData, sortOrder: parseInt(e.target.value, 10) || 0 })
+              }
             />
 
             <div className="flex items-center gap-6 pt-6">
@@ -251,19 +279,31 @@ export function AdminCustomizationPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-amber-600" /> Group Option Swatches & Visual Choices
+                  <Sparkles className="w-4 h-4 text-amber-600" /> Group Option Swatches & Visual
+                  Choices
                 </h4>
-                <p className="text-[11px] text-slate-500">Every option requires a visual image preview (Cloudinary supported).</p>
+                <p className="text-[11px] text-slate-500">
+                  Every option requires a visual image preview (Cloudinary supported).
+                </p>
               </div>
 
-              <Button type="button" variant="outline" size="sm" onClick={addOptionField} leftIcon={<Plus className="w-4 h-4" />}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={addOptionField}
+                leftIcon={<Plus className="w-4 h-4" />}
+              >
                 Add Choice Option
               </Button>
             </div>
 
             <div className="space-y-4">
               {formData.options.map((opt, idx) => (
-                <div key={idx} className="p-5 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-4">
+                <div
+                  key={idx}
+                  className="p-5 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-4"
+                >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                       <ImageIcon className="w-4 h-4 text-amber-600" />
@@ -288,7 +328,9 @@ export function AdminCustomizationPage() {
                         const updated = [...formData.options];
                         updated[idx].name = e.target.value;
                         if (!updated[idx].code) {
-                          updated[idx].code = e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+                          updated[idx].code = e.target.value
+                            .toLowerCase()
+                            .replace(/[^a-z0-9_]/g, '_');
                         }
                         setFormData({ ...formData, options: updated });
                       }}
@@ -301,7 +343,9 @@ export function AdminCustomizationPage() {
                       value={opt.code}
                       onChange={(e) => {
                         const updated = [...formData.options];
-                        updated[idx].code = e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+                        updated[idx].code = e.target.value
+                          .toLowerCase()
+                          .replace(/[^a-z0-9_]/g, '_');
                         setFormData({ ...formData, options: updated });
                       }}
                       placeholder="peak_lapel"
@@ -340,7 +384,13 @@ export function AdminCustomizationPage() {
             <Button type="button" variant="ghost" size="sm" onClick={() => setViewMode('list')}>
               Cancel
             </Button>
-            <Button type="submit" variant="gold" size="sm" isLoading={submitting} leftIcon={<Save className="w-4 h-4" />}>
+            <Button
+              type="submit"
+              variant="gold"
+              size="sm"
+              isLoading={submitting}
+              leftIcon={<Save className="w-4 h-4" />}
+            >
               Save Option Group
             </Button>
           </div>
@@ -377,7 +427,8 @@ export function AdminCustomizationPage() {
             Bespoke Customization Engine Options
           </h2>
           <p className="text-xs text-slate-500">
-            Configure suit lapels, buttons, linings, vents and price adjustments with mandatory visual swatches.
+            Configure suit lapels, buttons, linings, vents and price adjustments with mandatory
+            visual swatches.
           </p>
         </div>
         <button
@@ -426,7 +477,9 @@ export function AdminCustomizationPage() {
                           <Sliders className="w-4 h-4 text-amber-600" />
                           {grp.group}
                         </h3>
-                        <span className="text-[11px] text-slate-400 font-mono">Code: {grp.groupCode}</span>
+                        <span className="text-[11px] text-slate-400 font-mono">
+                          Code: {grp.groupCode}
+                        </span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         {grp.isActive !== false ? (
@@ -457,11 +510,15 @@ export function AdminCustomizationPage() {
 
                     <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl">
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Required</span>
+                        <span className="text-slate-400 block text-[10px] uppercase font-bold">
+                          Required
+                        </span>
                         <span className="font-semibold">{grp.isRequired ? 'Yes' : 'Optional'}</span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Choices Configured</span>
+                        <span className="text-slate-400 block text-[10px] uppercase font-bold">
+                          Choices Configured
+                        </span>
                         <span className="font-semibold">{grp.options?.length || 0} Options</span>
                       </div>
                     </div>
@@ -477,16 +534,16 @@ export function AdminCustomizationPage() {
                             className="flex items-center gap-2 p-1.5 pr-3 bg-slate-50 rounded-xl border border-slate-200 text-xs"
                           >
                             {opt.image ? (
-                                <img
-                                  src={opt.image}
-                                  alt={opt.name}
-                                  className="w-6 h-6 rounded-md object-cover border border-slate-200"
-                                />
-                              ) : (
-                                <div className="w-6 h-6 rounded-md bg-slate-200 border border-slate-300 flex items-center justify-center">
-                                  <ImageIcon className="w-3 h-3 text-slate-400" />
-                                </div>
-                              )}
+                              <img
+                                src={opt.image}
+                                alt={opt.name}
+                                className="w-6 h-6 rounded-md object-cover border border-slate-200"
+                              />
+                            ) : (
+                              <div className="w-6 h-6 rounded-md bg-slate-200 border border-slate-300 flex items-center justify-center">
+                                <ImageIcon className="w-3 h-3 text-slate-400" />
+                              </div>
+                            )}
                             <span className="font-semibold text-slate-800">{opt.name}</span>
                             {opt.priceAdjustment > 0 && (
                               <span className="text-[10px] font-bold text-amber-700">
@@ -512,7 +569,8 @@ export function AdminCustomizationPage() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white border border-slate-200/80 rounded-2xl text-xs text-slate-600 mt-4 shadow-2xs">
               <span className="font-medium">
                 Showing {Math.min((currentPage - 1) * itemsPerPage + 1, filteredGroups.length)} to{' '}
-                {Math.min(currentPage * itemsPerPage, filteredGroups.length)} of {filteredGroups.length} option groups
+                {Math.min(currentPage * itemsPerPage, filteredGroups.length)} of{' '}
+                {filteredGroups.length} option groups
               </span>
               <Pagination
                 currentPage={currentPage}

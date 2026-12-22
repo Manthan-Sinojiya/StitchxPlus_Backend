@@ -1,4 +1,7 @@
-import { MeasurementProfileModel, IMeasurementProfileDocument } from '../models/measurementProfile.model.js';
+import {
+  MeasurementProfileModel,
+  IMeasurementProfileDocument,
+} from '../models/measurementProfile.model.js';
 import { Types } from 'mongoose';
 
 export class PatternRepository {

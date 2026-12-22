@@ -55,7 +55,18 @@ const envSchema = z.object({
   SMTP_PASS: z.string().optional(),
   SMTP_FROM: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
+  CLOUDINARY_CLOUD_NAME: z.string().default('demo_cloud'),
+  CLOUDINARY_API_KEY: z.string().default('1234567890'),
+  CLOUDINARY_API_SECRET: z.string().default('sample_secret'),
   COMPANY_NAME: z.string().optional(),
+  COMPANY_BRAND: z.string().optional(),
+  COMPANY_TAGLINE: z.string().optional(),
+  COMPANY_STREET: z.string().optional(),
+  COMPANY_CITY: z.string().optional(),
+  COMPANY_STATE: z.string().optional(),
+  COMPANY_PINCODE: z.string().optional(),
+  COMPANY_COUNTRY: z.string().optional(),
+  COMPANY_WEBSITE: z.string().optional(),
   COMPANY_GSTIN: z.string().optional(),
   COMPANY_PAN: z.string().optional(),
   COMPANY_EMAIL: z.string().optional(),
@@ -66,7 +77,9 @@ const _env = envSchema.safeParse(process.env);
 
 if (!_env.success) {
   console.error('❌ Invalid environment variables:', _env.error.format());
-  throw new Error('Invalid environment variables. Please ensure all required credentials are set in .env');
+  throw new Error(
+    'Invalid environment variables. Please ensure all required credentials are set in .env',
+  );
 }
 
 export const env = _env.data;

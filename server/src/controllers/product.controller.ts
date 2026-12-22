@@ -26,7 +26,11 @@ export async function getProducts(req: Request, res: Response, next: NextFunctio
   }
 }
 
-export async function getProductBySlug(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getProductBySlug(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { slug } = req.params;
     const product = await productService.getProductBySlug(slug);
@@ -36,7 +40,11 @@ export async function getProductBySlug(req: Request, res: Response, next: NextFu
   }
 }
 
-export async function getRelatedProducts(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getRelatedProducts(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { id } = req.params;
     const related = await productService.getRelatedProducts(id);
@@ -46,7 +54,11 @@ export async function getRelatedProducts(req: Request, res: Response, next: Next
   }
 }
 
-export async function createProduct(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function createProduct(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const product = await productService.createProduct(req.body);
     sendSuccess(res, product, 'Product created successfully', 201);
@@ -55,7 +67,11 @@ export async function createProduct(req: Request, res: Response, next: NextFunct
   }
 }
 
-export async function updateProduct(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function updateProduct(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { id } = req.params;
     const product = await productService.updateProduct(id, req.body);
@@ -65,7 +81,11 @@ export async function updateProduct(req: Request, res: Response, next: NextFunct
   }
 }
 
-export async function deleteProduct(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function deleteProduct(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { id } = req.params;
     await productService.deleteProduct(id);

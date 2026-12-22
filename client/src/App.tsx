@@ -27,9 +27,7 @@ const CheckoutPage = lazy(() =>
 const OrderConfirmationPage = lazy(() =>
   import('./pages/OrderConfirmationPage').then((m) => ({ default: m.OrderConfirmationPage })),
 );
-const LoginPage = lazy(() =>
-  import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })),
-);
+const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() =>
   import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage })),
 );
@@ -45,9 +43,7 @@ const AccountPage = lazy(() =>
 const CMSPageDetailView = lazy(() =>
   import('./pages/CMSPageDetailView').then((m) => ({ default: m.CMSPageDetailView })),
 );
-const BlogPage = lazy(() =>
-  import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })),
-);
+const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
 const BlogDetailPage = lazy(() =>
   import('./pages/BlogDetailPage').then((m) => ({ default: m.BlogDetailPage })),
 );
@@ -75,7 +71,9 @@ const AdminFabricsPage = lazy(() =>
   import('./pages/admin/AdminFabricsPage').then((m) => ({ default: m.AdminFabricsPage })),
 );
 const AdminCustomizationPage = lazy(() =>
-  import('./pages/admin/AdminCustomizationPage').then((m) => ({ default: m.AdminCustomizationPage })),
+  import('./pages/admin/AdminCustomizationPage').then((m) => ({
+    default: m.AdminCustomizationPage,
+  })),
 );
 const AdminOrdersPage = lazy(() =>
   import('./pages/admin/AdminOrdersPage').then((m) => ({ default: m.AdminOrdersPage })),

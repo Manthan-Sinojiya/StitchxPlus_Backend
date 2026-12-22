@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { X, Ruler, Check, Info, ArrowRight, Sparkles, Scale, RefreshCw } from 'lucide-react';
 import { Button } from './Button';
-import { contentService, CMSSizeGuideData, CMSSizeChartCategory, DEFAULT_SIZE_GUIDE_DATA } from '../../services/contentService';
+import {
+  contentService,
+  CMSSizeGuideData,
+  CMSSizeChartCategory,
+  DEFAULT_SIZE_GUIDE_DATA,
+} from '../../services/contentService';
 
 interface SizeChartModalProps {
   isOpen: boolean;
@@ -38,7 +43,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
     const catMatch = guideData.categories.find(
       (c) =>
         c.slug.toLowerCase() === defaultCategory.toLowerCase() ||
-        c.name.toLowerCase().includes(defaultCategory.toLowerCase())
+        c.name.toLowerCase().includes(defaultCategory.toLowerCase()),
     );
     if (catMatch) {
       setActiveTabSlug(catMatch.slug);
@@ -168,7 +173,9 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                 type="button"
                 onClick={() => setUnit('in')}
                 className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all ${
-                  unit === 'in' ? 'bg-amber-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-950'
+                  unit === 'in'
+                    ? 'bg-amber-600 text-white shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
                 Inches (in)
@@ -177,7 +184,9 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                 type="button"
                 onClick={() => setUnit('cm')}
                 className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all ${
-                  unit === 'cm' ? 'bg-amber-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-950'
+                  unit === 'cm'
+                    ? 'bg-amber-600 text-white shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
                 Centimeters (cm)
@@ -204,7 +213,9 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30">
                   {currentCategory.name} Specification
                 </span>
-                <h3 className="text-xl font-bold font-serif text-white">{currentCategory.name} Size Chart</h3>
+                <h3 className="text-xl font-bold font-serif text-white">
+                  {currentCategory.name} Size Chart
+                </h3>
                 {currentCategory.description && (
                   <p className="text-xs text-slate-300 max-w-2xl">{currentCategory.description}</p>
                 )}
@@ -220,7 +231,9 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-slate-900">Interactive Size Calculator</h4>
+                  <h4 className="text-xs sm:text-sm font-bold text-slate-900">
+                    Interactive Size Calculator
+                  </h4>
                   <p className="text-[11px] text-slate-600">
                     Enter your body measurement to highlight your recommended size.
                   </p>
@@ -292,8 +305,8 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                           isSelected
                             ? 'bg-amber-100/90 font-bold border-l-4 border-l-amber-600 text-slate-950'
                             : idx % 2 === 0
-                            ? 'bg-white'
-                            : 'bg-slate-50/60'
+                              ? 'bg-white'
+                              : 'bg-slate-50/60'
                         }`}
                       >
                         {currentCategory.columns.map((col) => (
@@ -379,7 +392,9 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
         <div className="p-4 sm:p-5 bg-slate-950 text-white border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-slate-300">
             <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Backed by our 30-Day Bespoke Fit Guarantee & Free Atelier Tailoring Adjustments.</span>
+            <span>
+              Backed by our 30-Day Bespoke Fit Guarantee & Free Atelier Tailoring Adjustments.
+            </span>
           </div>
 
           <Button

@@ -61,7 +61,11 @@ export function CustomizePage() {
     }
 
     if (!selectedPatternSnapshot) {
-      toast('info', 'Measurements Required', 'Please select or enter a measurement pattern profile.');
+      toast(
+        'info',
+        'Measurements Required',
+        'Please select or enter a measurement pattern profile.',
+      );
       return;
     }
 
@@ -201,8 +205,8 @@ export function CustomizePage() {
               {isReviewStep
                 ? 'Final Review & Order Summary'
                 : isMeasurementStep
-                ? 'Select Measurement Pattern'
-                : currentGroup?.group}
+                  ? 'Select Measurement Pattern'
+                  : currentGroup?.group}
             </span>
           </div>
 
@@ -222,8 +226,8 @@ export function CustomizePage() {
                     isActive
                       ? 'bg-gold-500/10 border-2 border-gold-500 text-gold-700 shadow-sm'
                       : isCompleted
-                      ? 'bg-navy-50 text-navy-800 border border-navy-200 hover:bg-navy-100'
-                      : 'bg-navy-50/50 text-navy-400 border border-transparent hover:border-navy-200'
+                        ? 'bg-navy-50 text-navy-800 border border-navy-200 hover:bg-navy-100'
+                        : 'bg-navy-50/50 text-navy-400 border border-transparent hover:border-navy-200'
                   }`}
                 >
                   <div
@@ -231,8 +235,8 @@ export function CustomizePage() {
                       isActive
                         ? 'bg-gold-500 text-navy-950'
                         : isCompleted
-                        ? 'bg-navy-900 text-white'
-                        : 'bg-navy-200 text-navy-600'
+                          ? 'bg-navy-900 text-white'
+                          : 'bg-navy-200 text-navy-600'
                     }`}
                   >
                     {isCompleted ? <Check className="w-3.5 h-3.5" /> : idx + 1}
@@ -252,8 +256,8 @@ export function CustomizePage() {
                 isMeasurementStep
                   ? 'bg-gold-500/10 border-2 border-gold-500 text-gold-700 shadow-sm'
                   : selectedPatternSnapshot
-                  ? 'bg-navy-50 text-navy-800 border border-navy-200'
-                  : 'bg-navy-50/50 text-navy-400 border border-transparent hover:border-navy-200'
+                    ? 'bg-navy-50 text-navy-800 border border-navy-200'
+                    : 'bg-navy-50/50 text-navy-400 border border-transparent hover:border-navy-200'
               }`}
             >
               <div
@@ -261,8 +265,8 @@ export function CustomizePage() {
                   isMeasurementStep
                     ? 'bg-gold-500 text-navy-950'
                     : selectedPatternSnapshot
-                    ? 'bg-navy-900 text-white'
-                    : 'bg-navy-200 text-navy-600'
+                      ? 'bg-navy-900 text-white'
+                      : 'bg-navy-200 text-navy-600'
                 }`}
               >
                 <Ruler className="w-3.5 h-3.5" />
@@ -400,7 +404,8 @@ export function CustomizePage() {
                       <span>Select Tailoring Measurement Profile</span>
                     </h2>
                     <p className="text-xs text-navy-500 mt-1">
-                      Choose an existing fit pattern or create a new profile for laser-guided cutting.
+                      Choose an existing fit pattern or create a new profile for laser-guided
+                      cutting.
                     </p>
                   </div>
 
@@ -439,15 +444,15 @@ export function CustomizePage() {
                           <div className="grid grid-cols-3 gap-2 text-xs text-navy-600 bg-white/80 p-3 rounded-xl border border-navy-100">
                             <div>
                               <span className="text-[10px] text-navy-400 block">Chest</span>
-                              <span className="font-bold">{pat.chest}"</span>
+                              <span className="font-bold">{pat.chest}&quot;</span>
                             </div>
                             <div>
                               <span className="text-[10px] text-navy-400 block">Waist</span>
-                              <span className="font-bold">{pat.waist}"</span>
+                              <span className="font-bold">{pat.waist}&quot;</span>
                             </div>
                             <div>
                               <span className="text-[10px] text-navy-400 block">Inseam</span>
-                              <span className="font-bold">{pat.inseam}"</span>
+                              <span className="font-bold">{pat.inseam}&quot;</span>
                             </div>
                           </div>
 
@@ -504,18 +509,21 @@ export function CustomizePage() {
                           </span>
                         )}
                       </div>
-                      <h3 className="font-heading font-bold text-xl text-white">
-                        {productName}
-                      </h3>
+                      <h3 className="font-heading font-bold text-xl text-white">{productName}</h3>
                       <p className="text-xs text-navy-300">
-                        {groups.length} bespoke customization options configured with master tailor swatches.
+                        {groups.length} bespoke customization options configured with master tailor
+                        swatches.
                       </p>
                     </div>
                   </div>
 
                   <div className="text-right flex-shrink-0">
-                    <span className="text-[10px] uppercase text-navy-400 block font-bold">Base Price</span>
-                    <span className="text-lg font-bold font-heading text-gold-400">${targetProduct?.basePrice || 899}</span>
+                    <span className="text-[10px] uppercase text-navy-400 block font-bold">
+                      Base Price
+                    </span>
+                    <span className="text-lg font-bold font-heading text-gold-400">
+                      ${targetProduct?.basePrice || 899}
+                    </span>
                   </div>
                 </div>
 
@@ -541,19 +549,27 @@ export function CustomizePage() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-white p-3 rounded-xl border border-gold-200">
                       <div>
                         <span className="text-navy-400 text-[10px] block">Chest</span>
-                        <span className="font-bold text-navy-900">{selectedPatternSnapshot.chest}"</span>
+                        <span className="font-bold text-navy-900">
+                          {selectedPatternSnapshot.chest}&quot;
+                        </span>
                       </div>
                       <div>
                         <span className="text-navy-400 text-[10px] block">Waist</span>
-                        <span className="font-bold text-navy-900">{selectedPatternSnapshot.waist}"</span>
+                        <span className="font-bold text-navy-900">
+                          {selectedPatternSnapshot.waist}&quot;
+                        </span>
                       </div>
                       <div>
                         <span className="text-navy-400 text-[10px] block">Shoulder</span>
-                        <span className="font-bold text-navy-900">{selectedPatternSnapshot.shoulder}"</span>
+                        <span className="font-bold text-navy-900">
+                          {selectedPatternSnapshot.shoulder}&quot;
+                        </span>
                       </div>
                       <div>
                         <span className="text-navy-400 text-[10px] block">Inseam</span>
-                        <span className="font-bold text-navy-900">{selectedPatternSnapshot.inseam}"</span>
+                        <span className="font-bold text-navy-900">
+                          {selectedPatternSnapshot.inseam}&quot;
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -624,7 +640,8 @@ export function CustomizePage() {
                 <div className="p-4 bg-navy-950 text-white rounded-2xl flex items-center gap-3">
                   <ShieldCheck className="w-6 h-6 text-gold-400 flex-shrink-0" />
                   <p className="text-xs text-navy-200 leading-relaxed">
-                    Backed by our <strong>100% Perfect Fit Guarantee</strong>. Includes free remote fitting consultation and up to $75 local alteration credit.
+                    Backed by our <strong>100% Perfect Fit Guarantee</strong>. Includes free remote
+                    fitting consultation and up to $75 local alteration credit.
                   </p>
                 </div>
               </div>
@@ -688,19 +705,12 @@ export function CustomizePage() {
                     onClick={nextStep}
                     rightIcon={<ChevronRight className="w-5 h-5" />}
                   >
-                    {currentStepIndex === totalSteps - 2
-                      ? 'Review Final Order'
-                      : 'Next Step'}
+                    {currentStepIndex === totalSteps - 2 ? 'Review Final Order' : 'Next Step'}
                   </Button>
                 )}
 
                 {isAddedToCart && (
-                  <Button
-                    variant="outline"
-                    size="md"
-                    fullWidth
-                    onClick={() => navigate('/cart')}
-                  >
+                  <Button variant="outline" size="md" fullWidth onClick={() => navigate('/cart')}>
                     Proceed to Shopping Bag
                   </Button>
                 )}
@@ -731,7 +741,13 @@ export function CustomizePage() {
             variant="gold"
             size="sm"
             onClick={isReviewStep ? handleAddToCart : nextStep}
-            rightIcon={isReviewStep ? <ShoppingBag className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+            rightIcon={
+              isReviewStep ? (
+                <ShoppingBag className="w-4 h-4" />
+              ) : (
+                <ChevronRight className="w-4 h-4" />
+              )
+            }
           >
             {isReviewStep ? 'Add to Bag' : 'Next'}
           </Button>

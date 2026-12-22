@@ -26,7 +26,7 @@ describe('AdminLayout', () => {
         <AdminLayout>
           <div data-testid="test-content">Dashboard Content</div>
         </AdminLayout>
-      </BrowserRouter>
+      </BrowserRouter>,
     );
 
     // Brand
@@ -54,7 +54,7 @@ describe('AdminLayout', () => {
         <AdminLayout>
           <div>Content</div>
         </AdminLayout>
-      </BrowserRouter>
+      </BrowserRouter>,
     );
 
     const logoutBtn = screen.getByLabelText('Logout from Admin');

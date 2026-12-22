@@ -18,20 +18,23 @@ const DEFAULT_HOME_CONTENT = {
       id: 't1',
       author: 'Lord Charles Montagu',
       role: 'Diplomat & Patron',
-      quote: 'The shoulder drape and Italian Vitale Barberis wool hand-feel are indistinguishable from Savile Row.',
+      quote:
+        'The shoulder drape and Italian Vitale Barberis wool hand-feel are indistinguishable from Savile Row.',
       rating: 5,
     },
     {
       id: 't2',
       author: 'Julian Thorne',
       role: 'Executive Director',
-      quote: 'Digital pattern measurement matched my exact jacket length on the very first try. Flawless fit.',
+      quote:
+        'Digital pattern measurement matched my exact jacket length on the very first try. Flawless fit.',
       rating: 5,
     },
   ],
   newsletter: {
     headline: 'Join the Stitchx Privé Circle',
-    subtext: 'Receive private trunk show invitations and seasonal Italian fabric releases directly to your inbox.',
+    subtext:
+      'Receive private trunk show invitations and seasonal Italian fabric releases directly to your inbox.',
   },
 };
 
@@ -120,7 +123,11 @@ const DEFAULT_SETTINGS = {
 // PUBLIC READ CONTROLLERS
 // ============================================================================
 
-export async function getPublicPageBySlug(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getPublicPageBySlug(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { slug } = req.params;
     const page = await PageModel.findOne({ slug: slug.toLowerCase(), status: 'published' });
@@ -135,7 +142,11 @@ export async function getPublicPageBySlug(req: Request, res: Response, next: Nex
   }
 }
 
-export async function getPublicHomeContent(_req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getPublicHomeContent(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const doc = await SiteContentModel.findOne({ key: 'home', status: 'published' });
     const content = doc ? doc.data : DEFAULT_HOME_CONTENT;
@@ -145,7 +156,11 @@ export async function getPublicHomeContent(_req: Request, res: Response, next: N
   }
 }
 
-export async function getPublicNavContent(_req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getPublicNavContent(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const doc = await SiteContentModel.findOne({ key: 'nav', status: 'published' });
     const content = doc ? doc.data : DEFAULT_NAV_CONTENT;
@@ -155,7 +170,11 @@ export async function getPublicNavContent(_req: Request, res: Response, next: Ne
   }
 }
 
-export async function getPublicFooterContent(_req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getPublicFooterContent(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const doc = await SiteContentModel.findOne({ key: 'footer', status: 'published' });
     const content = doc ? doc.data : DEFAULT_FOOTER_CONTENT;
@@ -165,7 +184,11 @@ export async function getPublicFooterContent(_req: Request, res: Response, next:
   }
 }
 
-export async function getPublicAnnouncementContent(_req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getPublicAnnouncementContent(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const doc = await SiteContentModel.findOne({ key: 'announcement', status: 'published' });
     const content = doc ? doc.data : DEFAULT_ANNOUNCEMENT;
@@ -175,7 +198,11 @@ export async function getPublicAnnouncementContent(_req: Request, res: Response,
   }
 }
 
-export async function getPublicSettingsContent(_req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getPublicSettingsContent(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const doc = await SiteContentModel.findOne({ key: 'settings', status: 'published' });
     const content = doc ? doc.data : DEFAULT_SETTINGS;
@@ -185,7 +212,11 @@ export async function getPublicSettingsContent(_req: Request, res: Response, nex
   }
 }
 
-export async function getPublicFaqContent(_req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getPublicFaqContent(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const doc = await SiteContentModel.findOne({ key: 'faq', status: 'published' });
     const content = doc ? doc.data : DEFAULT_FAQ_CONTENT;
@@ -199,7 +230,11 @@ export async function getPublicFaqContent(_req: Request, res: Response, next: Ne
 // ADMIN CONTENT CONTROLLERS (PROTECTED)
 // ============================================================================
 
-export async function adminGetPages(_req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function adminGetPages(
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const pages = await PageModel.find().sort({ updatedAt: -1 });
     res.status(200).json({ status: 'success', data: { pages } });
@@ -208,7 +243,11 @@ export async function adminGetPages(_req: Request, res: Response, next: NextFunc
   }
 }
 
-export async function adminGetPageById(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function adminGetPageById(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { id } = req.params;
     const page = await PageModel.findById(id);
@@ -221,7 +260,11 @@ export async function adminGetPageById(req: Request, res: Response, next: NextFu
   }
 }
 
-export async function adminCreatePage(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function adminCreatePage(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { title, slug, body, seo, status, selectedProducts } = req.body;
     if (!title || !slug) {
@@ -256,7 +299,11 @@ export async function adminCreatePage(req: Request, res: Response, next: NextFun
   }
 }
 
-export async function adminUpdatePage(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function adminUpdatePage(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { id } = req.params;
     const page = await PageModel.findById(id);
@@ -270,7 +317,8 @@ export async function adminUpdatePage(req: Request, res: Response, next: NextFun
     if (title) page.title = title;
     if (slug) page.slug = slug.toLowerCase().trim();
     if (body !== undefined) page.body = sanitizeRichText(body);
-    if (selectedProducts !== undefined) page.selectedProducts = Array.isArray(selectedProducts) ? selectedProducts : [];
+    if (selectedProducts !== undefined)
+      page.selectedProducts = Array.isArray(selectedProducts) ? selectedProducts : [];
     if (seo) page.seo = { ...page.seo, ...seo };
     if (status) page.status = status;
 
@@ -293,7 +341,11 @@ export async function adminUpdatePage(req: Request, res: Response, next: NextFun
   }
 }
 
-export async function adminDeletePage(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function adminDeletePage(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { id } = req.params;
     const page = await PageModel.findByIdAndDelete(id);
@@ -319,7 +371,11 @@ export async function adminDeletePage(req: Request, res: Response, next: NextFun
   }
 }
 
-export async function adminGetBlockContent(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function adminGetBlockContent(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { key } = req.params;
     let doc = await SiteContentModel.findOne({ key });
@@ -343,7 +399,11 @@ export async function adminGetBlockContent(req: Request, res: Response, next: Ne
   }
 }
 
-export async function adminUpdateBlockContent(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function adminUpdateBlockContent(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { key } = req.params;
     const { data, status } = req.body;

@@ -20,7 +20,12 @@ export class UserController {
       const userRole = ((req.user?.role || '') as string).toUpperCase();
       const requestedId = req.params.id;
 
-      if (requesterId !== requestedId && userRole !== 'ADMIN' && userRole !== 'SUPER_ADMIN' && userRole !== 'STAFF') {
+      if (
+        requesterId !== requestedId &&
+        userRole !== 'ADMIN' &&
+        userRole !== 'SUPER_ADMIN' &&
+        userRole !== 'STAFF'
+      ) {
         const { AppError } = await import('../utils/appError.js');
         throw new AppError('Forbidden: Access denied to this user profile', 403);
       }
@@ -124,7 +129,11 @@ export class UserController {
     }
   };
 
-  public removeFromWishlist = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public removeFromWishlist = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const userId = req.user?.userId || (req as any).user?.id;
       const { productId } = req.params;
@@ -135,7 +144,11 @@ export class UserController {
     }
   };
 
-  public changePassword = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public changePassword = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const userId = req.user?.userId || (req as any).user?.id;
       const { currentPassword, newPassword } = req.body;

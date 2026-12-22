@@ -48,7 +48,9 @@ export const StripePaymentElement: React.FC<StripePaymentElementProps> = ({
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
       if (simulateFailure) {
-        throw new Error('Your card was declined. Please verify your card details or try a different payment method.');
+        throw new Error(
+          'Your card was declined. Please verify your card details or try a different payment method.',
+        );
       }
 
       const mockPaymentIntentId = `pi_stitchx_${Math.random().toString(36).substring(2, 10)}`;

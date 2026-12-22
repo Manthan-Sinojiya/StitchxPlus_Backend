@@ -22,7 +22,13 @@ router.post('/me/wishlist/:productId', authenticate, userController.addToWishlis
 router.delete('/me/wishlist/:productId', authenticate, userController.removeFromWishlist);
 
 // Admin / User Management (Strictly Protected)
-router.get('/', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('customers'), userController.getUsers);
+router.get(
+  '/',
+  authenticate,
+  authorize('ADMIN', 'STAFF'),
+  requirePermission('customers'),
+  userController.getUsers,
+);
 router.get('/:id', authenticate, userController.getUserById);
 router.post('/', authenticate, authorize('ADMIN'), userController.createUser);
 

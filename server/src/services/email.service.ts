@@ -11,7 +11,10 @@ export interface EmailPayload {
 }
 
 export interface IEmailService {
-  sendEmail(payload: EmailPayload, metadata?: { templateType?: string; sentBy?: string }): Promise<boolean>;
+  sendEmail(
+    payload: EmailPayload,
+    metadata?: { templateType?: string; sentBy?: string },
+  ): Promise<boolean>;
   sendRegistrationEmail(user: { email: string; name: string }): Promise<boolean>;
   sendOrderConfirmationEmail(order: any, email: string): Promise<boolean>;
   sendPaymentConfirmationEmail(order: any, email: string): Promise<boolean>;
@@ -41,7 +44,7 @@ export class TransactionalEmailService implements IEmailService {
         this.providerName = 'smtp';
         try {
           const port = Number(process.env.SMTP_PORT) || env.SMTP_PORT || 587;
-          const secure = (process.env.SMTP_SECURE === 'true') || env.SMTP_SECURE || false;
+          const secure = process.env.SMTP_SECURE === 'true' || env.SMTP_SECURE || false;
           this.transporter = nodemailer.createTransport({
             host: smtpHost,
             port,
@@ -76,7 +79,9 @@ export class TransactionalEmailService implements IEmailService {
     const templateType = metadata.templateType || 'transactional';
     const sentBy = metadata.sentBy || 'system';
 
-    logger.info(`[EmailService:${this.providerName}] Sending email to ${payload.to} | Subject: "${payload.subject}"`);
+    logger.info(
+      `[EmailService:${this.providerName}] Sending email to ${payload.to} | Subject: "${payload.subject}"`,
+    );
 
     let isSuccess = true;
     let errorMessage: string | undefined;
@@ -91,7 +96,9 @@ export class TransactionalEmailService implements IEmailService {
           text: payload.text,
         });
       } catch (err: any) {
-        logger.error(`[EmailService:smtp] Failed to deliver email to ${payload.to}: ${err.message}`);
+        logger.error(
+          `[EmailService:smtp] Failed to deliver email to ${payload.to}: ${err.message}`,
+        );
         isSuccess = false;
         errorMessage = err.message;
       }
@@ -137,9 +144,12 @@ export class TransactionalEmailService implements IEmailService {
       .map((item: any) => {
         const prodName = item.product?.name || item.name || 'Bespoke Suit Garment';
         const prodSku = item.product?.sku || item.sku || 'STX-BESPOKE';
-        const colorName = item.selectedColor?.name || (typeof item.selectedColor === 'string' ? item.selectedColor : null);
+        const colorName =
+          item.selectedColor?.name ||
+          (typeof item.selectedColor === 'string' ? item.selectedColor : null);
         const sizeVal = item.selectedSize || 'Custom Profile';
-        const imgUrl = item.product?.image || (item.product?.images && item.product.images[0]) || '';
+        const imgUrl =
+          item.product?.image || (item.product?.images && item.product.images[0]) || '';
         const qty = item.quantity || 1;
         const unitPx = item.unitPrice || item.priceAtAddition || 0;
         const totalPx = item.totalPrice || unitPx * qty;
@@ -155,11 +165,11 @@ export class TransactionalEmailService implements IEmailService {
                 <strong style="color: #92400e; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">✨ Bespoke Customization Options:</strong>
                 <ul style="margin: 0; padding-left: 16px;">
                   ${opts
-                .map(
-                  (o: any) =>
-                    `<li><strong>${o.group}:</strong> ${o.optionName} ${o.priceAdjustment > 0 ? `(+$${o.priceAdjustment})` : '(Included)'}</li>`,
-                )
-                .join('')}
+                    .map(
+                      (o: any) =>
+                        `<li><strong>${o.group}:</strong> ${o.optionName} ${o.priceAdjustment > 0 ? `(+$${o.priceAdjustment})` : '(Included)'}</li>`,
+                    )
+                    .join('')}
                 </ul>
               </div>
             `;
@@ -169,8 +179,8 @@ export class TransactionalEmailService implements IEmailService {
                 <strong style="color: #92400e; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">✨ Bespoke Customization Choices:</strong>
                 <ul style="margin: 0; padding-left: 16px;">
                   ${Object.entries(selMap)
-                .map(([grp, val]) => `<li><strong>${grp}:</strong> ${val}</li>`)
-                .join('')}
+                    .map(([grp, val]) => `<li><strong>${grp}:</strong> ${val}</li>`)
+                    .join('')}
                 </ul>
               </div>
             `;
@@ -228,7 +238,8 @@ export class TransactionalEmailService implements IEmailService {
 
   async sendOrderConfirmationEmail(order: any, email: string): Promise<boolean> {
     const shipping = order.shippingAddress || {};
-    const recipientName = `${shipping.firstName || ''} ${shipping.lastName || ''}`.trim() || 'Valued Customer';
+    const recipientName =
+      `${shipping.firstName || ''} ${shipping.lastName || ''}`.trim() || 'Valued Customer';
     const itemsTable = this.renderOrderItemsHtml(order.items || []);
 
     const htmlContent = `
@@ -279,11 +290,15 @@ export class TransactionalEmailService implements IEmailService {
               <span>Subtotal:</span>
               <span>$${(order.subtotal || 0).toFixed(2)}</span>
             </div>
-            ${order.discount ? `
+            ${
+              order.discount
+                ? `
             <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: #16a34a;">
               <span>Discount:</span>
               <span>-$${order.discount.toFixed(2)}</span>
-            </div>` : ''}
+            </div>`
+                : ''
+            }
             <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: #475569;">
               <span>Shipping Fee:</span>
               <span>$${(order.shipping || 0).toFixed(2)}</span>
@@ -314,9 +329,14 @@ export class TransactionalEmailService implements IEmailService {
     return this.sendOrderConfirmationEmail(order, email);
   }
 
-  async sendShipmentEmail(order: any, email: string, trackingNumber = 'STX-TRK-98412'): Promise<boolean> {
+  async sendShipmentEmail(
+    order: any,
+    email: string,
+    trackingNumber = 'STX-TRK-98412',
+  ): Promise<boolean> {
     const shipping = order.shippingAddress || {};
-    const recipientName = `${shipping.firstName || ''} ${shipping.lastName || ''}`.trim() || 'Valued Customer';
+    const recipientName =
+      `${shipping.firstName || ''} ${shipping.lastName || ''}`.trim() || 'Valued Customer';
     const itemsTable = this.renderOrderItemsHtml(order.items || []);
 
     const htmlContent = `
@@ -377,7 +397,12 @@ export class TransactionalEmailService implements IEmailService {
     });
   }
 
-  async sendOrderStatusUpdateEmail(email: string, name: string, orderNumber: string, status: string): Promise<boolean> {
+  async sendOrderStatusUpdateEmail(
+    email: string,
+    name: string,
+    orderNumber: string,
+    status: string,
+  ): Promise<boolean> {
     return this.sendEmail(
       {
         to: email,
@@ -446,12 +471,26 @@ export class TransactionalEmailService implements IEmailService {
     return EmailLogModel.find().sort({ createdAt: -1 }).limit(limit).exec();
   }
 
-  static async sendOrderStatusUpdateEmail(email: string, name: string, orderNumber: string, status: string): Promise<boolean> {
+  static async sendOrderStatusUpdateEmail(
+    email: string,
+    name: string,
+    orderNumber: string,
+    status: string,
+  ): Promise<boolean> {
     return emailService.sendOrderStatusUpdateEmail(email, name, orderNumber, status);
   }
 
-  static async sendOrderShippedEmail(email: string, name: string, orderNumber: string, trackingNumber?: string): Promise<boolean> {
-    return emailService.sendShipmentEmail({ orderNumber, shippingAddress: { firstName: name, email } }, email, trackingNumber);
+  static async sendOrderShippedEmail(
+    email: string,
+    name: string,
+    orderNumber: string,
+    trackingNumber?: string,
+  ): Promise<boolean> {
+    return emailService.sendShipmentEmail(
+      { orderNumber, shippingAddress: { firstName: name, email } },
+      email,
+      trackingNumber,
+    );
   }
 }
 

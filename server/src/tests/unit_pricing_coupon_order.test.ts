@@ -36,7 +36,7 @@ export function applyCoupon(
 
   let discount = 0;
   if (coupon.discountType === 'percentage') {
-    discount = Math.round((subtotal * (coupon.discountValue / 100)) * 100) / 100;
+    discount = Math.round(subtotal * (coupon.discountValue / 100) * 100) / 100;
   } else {
     discount = Math.min(subtotal, coupon.discountValue);
   }
@@ -67,7 +67,10 @@ const VALID_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
   REFUNDED: [],
 };
 
-export function validateStatusTransition(currentStatus: OrderStatus, newStatus: OrderStatus): boolean {
+export function validateStatusTransition(
+  currentStatus: OrderStatus,
+  newStatus: OrderStatus,
+): boolean {
   if (currentStatus === newStatus) return true;
   const allowed = VALID_TRANSITIONS[currentStatus] || [];
   return allowed.includes(newStatus);
@@ -77,9 +80,9 @@ describe('Unit Tests: Pricing Engine', () => {
   it('calculates total price with positive and premium customization adjustments', () => {
     const basePrice = 850;
     const options = [
-      { priceAdjustment: 50 },  // Peak Lapel
+      { priceAdjustment: 50 }, // Peak Lapel
       { priceAdjustment: 120 }, // Loro Piana Lining
-      { priceAdjustment: 30 },  // Horn Buttons
+      { priceAdjustment: 30 }, // Horn Buttons
     ];
     const total = calculateCustomizationPrice(basePrice, options);
     expect(total).toBe(1050);

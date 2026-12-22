@@ -9,6 +9,12 @@ const router = Router();
 const controller = new CheckoutController();
 
 router.post('/validate', checkoutRateLimiter, authenticateOptional, controller.validate);
-router.post('/create-payment', checkoutRateLimiter, authenticateOptional, validateRequest(createPaymentSchema), controller.createPayment);
+router.post(
+  '/create-payment',
+  checkoutRateLimiter,
+  authenticateOptional,
+  validateRequest(createPaymentSchema),
+  controller.createPayment,
+);
 
 export default router;

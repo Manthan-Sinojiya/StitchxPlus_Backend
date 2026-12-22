@@ -18,7 +18,11 @@ export class CheckoutService {
   /**
    * Re-verifies product availability and recalculates the authoritative total before payment
    */
-  async validateCheckout(userId?: string, sessionId?: string, shippingState?: string): Promise<CheckoutValidateResult> {
+  async validateCheckout(
+    userId?: string,
+    sessionId?: string,
+    shippingState?: string,
+  ): Promise<CheckoutValidateResult> {
     const cart = await this.cartService.getCart(userId, sessionId);
 
     if (!cart || !cart.items || cart.items.length === 0) {
@@ -29,7 +33,10 @@ export class CheckoutService {
     const validatedItems = [];
 
     for (const item of cart.items) {
-      const productId = typeof item.productId === 'object' ? (item.productId as any)?._id || (item.productId as any)?.id : item.productId;
+      const productId =
+        typeof item.productId === 'object'
+          ? (item.productId as any)?._id || (item.productId as any)?.id
+          : item.productId;
       const product = await ProductModel.findById(productId).exec();
       if (!product || !product.inStock) {
         unavailableItems.push(item.product?.name || item.productId);
@@ -37,9 +44,11 @@ export class CheckoutService {
         const gstRate = typeof product.gstRate === 'number' ? product.gstRate : 18;
         const isGstIncluded = product.isGstIncluded !== false;
         const hsnCode = product.hsnCode || '6203';
-        const itemTaxable = item.taxableAmount ?? (isGstIncluded
-          ? Math.round((item.totalPrice / (1 + gstRate / 100)) * 100) / 100
-          : item.totalPrice);
+        const itemTaxable =
+          item.taxableAmount ??
+          (isGstIncluded
+            ? Math.round((item.totalPrice / (1 + gstRate / 100)) * 100) / 100
+            : item.totalPrice);
         const itemGst = item.gstAmount ?? Math.round((item.totalPrice - itemTaxable) * 100) / 100;
 
         validatedItems.push({
@@ -69,15 +78,18 @@ export class CheckoutService {
     }
 
     const isValid = unavailableItems.length === 0;
-    const totalTaxable = cart.taxableAmount ?? validatedItems.reduce((sum, it) => sum + (it.taxableAmount || 0), 0);
-    const totalGst = cart.totalGstAmount ?? validatedItems.reduce((sum, it) => sum + (it.gstAmount || 0), 0);
-    
+    const totalTaxable =
+      cart.taxableAmount ?? validatedItems.reduce((sum, it) => sum + (it.taxableAmount || 0), 0);
+    const totalGst =
+      cart.totalGstAmount ?? validatedItems.reduce((sum, it) => sum + (it.gstAmount || 0), 0);
+
     // Determine CGST + SGST vs IGST
     const normalizedState = (shippingState || '').trim().toUpperCase();
     const isInterState = normalizedState.length > 0 && !['GUJARAT', 'GJ'].includes(normalizedState);
     const taxType: 'INTRA_STATE' | 'INTER_STATE' = isInterState ? 'INTER_STATE' : 'INTRA_STATE';
     const cgstAmount = taxType === 'INTRA_STATE' ? Math.round((totalGst / 2) * 100) / 100 : 0;
-    const sgstAmount = taxType === 'INTRA_STATE' ? Math.round((totalGst - cgstAmount) * 100) / 100 : 0;
+    const sgstAmount =
+      taxType === 'INTRA_STATE' ? Math.round((totalGst - cgstAmount) * 100) / 100 : 0;
     const igstAmount = taxType === 'INTER_STATE' ? totalGst : 0;
 
     return {

@@ -90,7 +90,11 @@ export const BlogPage: React.FC = () => {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2">
-              <Badge variant="gold" size="sm" className="inline-flex items-center gap-1.5 px-3 py-1">
+              <Badge
+                variant="gold"
+                size="sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1"
+              >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Sartorial Masterclasses</span>
               </Badge>
@@ -98,7 +102,8 @@ export const BlogPage: React.FC = () => {
                 The Atelier Journal
               </h1>
               <p className="text-sm 3xl:text-base text-charcoal-600 max-w-2xl leading-relaxed font-light">
-                Curated insights on bespoke tailoring, Italian wool craftsmanship, formal eveningwear, and modern elegance.
+                Curated insights on bespoke tailoring, Italian wool craftsmanship, formal
+                eveningwear, and modern elegance.
               </p>
             </div>
 
@@ -150,7 +155,10 @@ export const BlogPage: React.FC = () => {
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 gap-6 sm:gap-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="space-y-4 bg-white p-6 rounded-3xl border border-charcoal-200/60">
+                <div
+                  key={i}
+                  className="space-y-4 bg-white p-6 rounded-3xl border border-charcoal-200/60"
+                >
                   <Skeleton className="h-48 w-full rounded-2xl" />
                   <Skeleton className="h-6 w-3/4" />
                   <Skeleton className="h-16 w-full" />
@@ -160,9 +168,12 @@ export const BlogPage: React.FC = () => {
           ) : filteredBlogs.length === 0 ? (
             <div className="py-20 text-center space-y-3 bg-white rounded-3xl border border-charcoal-200/80 p-8">
               <BookOpen className="w-12 h-12 text-bronze-500 mx-auto opacity-70" />
-              <h3 className="text-xl font-bold font-serif text-charcoal-900">No Journal Articles Found</h3>
+              <h3 className="text-xl font-bold font-serif text-charcoal-900">
+                No Journal Articles Found
+              </h3>
               <p className="text-sm text-charcoal-500 max-w-md mx-auto">
-                No blog posts matched your search criteria. Try choosing another category or clearing your query.
+                No blog posts matched your search criteria. Try choosing another category or
+                clearing your query.
               </p>
             </div>
           ) : (

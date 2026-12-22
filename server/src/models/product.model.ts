@@ -24,7 +24,14 @@ export interface IProductDocument extends Document {
   fitType?: string;
   isCustomizable?: boolean;
   sizes?: string[];
-  simpleVariants?: Array<{ name?: string; colorName?: string; sizeName?: string; sku?: string; stockQuantity?: number; inStock?: boolean }>;
+  simpleVariants?: Array<{
+    name?: string;
+    colorName?: string;
+    sizeName?: string;
+    sku?: string;
+    stockQuantity?: number;
+    inStock?: boolean;
+  }>;
   colors?: any[];
   tags?: string[];
   inStock: boolean;
@@ -114,7 +121,11 @@ const productSchema = new Schema(
     showSizeChart: { type: Boolean, default: true },
     sizeChartType: { type: String, default: 'suits' },
     returnPolicy: { type: String, default: '30-Day Hassle-Free Returns & Perfect Fit Guarantee' },
-    guaranteeDetails: { type: String, default: 'Every garment is backed by our 100% Fit Guarantee. Free alterations within 30 days.' },
+    guaranteeDetails: {
+      type: String,
+      default:
+        'Every garment is backed by our 100% Fit Guarantee. Free alterations within 30 days.',
+    },
     productDetailsSections: [
       {
         id: { type: String },

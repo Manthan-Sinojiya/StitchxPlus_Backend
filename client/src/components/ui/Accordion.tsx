@@ -60,7 +60,9 @@ export function Accordion({
             <div
               className={cn(
                 'grid transition-all duration-300 ease-in-out text-sm text-slate-600 leading-relaxed',
-                isExpanded ? 'grid-rows-[1fr] opacity-100 px-5 pb-5 pt-1 border-t border-slate-100' : 'grid-rows-[0fr] opacity-0 px-5 overflow-hidden',
+                isExpanded
+                  ? 'grid-rows-[1fr] opacity-100 px-5 pb-5 pt-1 border-t border-slate-100'
+                  : 'grid-rows-[0fr] opacity-0 px-5 overflow-hidden',
               )}
             >
               <div className="overflow-hidden">{item.content}</div>
@@ -71,4 +73,3 @@ export function Accordion({
     </div>
   );
 }
-

@@ -7,7 +7,13 @@ import {
   DEFAULT_CURATED_COLLECTION,
 } from '../../services/contentService';
 
-const FIT_FILTERS = ['All Styles', 'Bespoke Slim', 'Italian Classic', 'Black Tie Formal', 'Double-Breasted'];
+const FIT_FILTERS = [
+  'All Styles',
+  'Bespoke Slim',
+  'Italian Classic',
+  'Black Tie Formal',
+  'Double-Breasted',
+];
 
 export const CuratedCollectionsSection: React.FC = () => {
   const [data, setData] = useState<CMSCuratedCollectionSection>(DEFAULT_CURATED_COLLECTION);
@@ -60,9 +66,14 @@ export const CuratedCollectionsSection: React.FC = () => {
   if (!data || !data.items || data.items.length === 0) return null;
 
   // Filter items by active filter tag if matching
-  const filteredItems = selectedFilter === 'All Styles'
-    ? data.items
-    : data.items.filter((item) => item.title.toLowerCase().includes(selectedFilter.toLowerCase()) || (item.description || '').toLowerCase().includes(selectedFilter.toLowerCase()));
+  const filteredItems =
+    selectedFilter === 'All Styles'
+      ? data.items
+      : data.items.filter(
+          (item) =>
+            item.title.toLowerCase().includes(selectedFilter.toLowerCase()) ||
+            (item.description || '').toLowerCase().includes(selectedFilter.toLowerCase()),
+        );
 
   const displayList = filteredItems.length > 0 ? filteredItems : data.items;
   const safeActiveIndex = activeIndex < displayList.length ? activeIndex : 0;
@@ -197,4 +208,3 @@ export const CuratedCollectionsSection: React.FC = () => {
     </section>
   );
 };
-

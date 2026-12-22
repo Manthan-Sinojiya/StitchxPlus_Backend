@@ -17,7 +17,16 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { Button, Input, Select, ImageUploader, useToast, Loader, Pagination, RichTextEditor } from '../../components/ui';
+import {
+  Button,
+  Input,
+  Select,
+  ImageUploader,
+  useToast,
+  Loader,
+  Pagination,
+  RichTextEditor,
+} from '../../components/ui';
 import { adminService } from '../../services/adminService';
 import { contentService } from '../../services/contentService';
 import { Product, Category, Fabric } from '@stitchx/shared';
@@ -88,10 +97,23 @@ export function AdminProductsPage() {
     showSizeChart: true,
     sizeChartType: 'suits' as 'suits' | 'shirts' | 'trousers',
     returnPolicy: '30-Day Hassle-Free Returns & Perfect Fit Guarantee',
-    guaranteeDetails: 'Every garment is backed by our 100% Fit Guarantee. Free alterations within 30 days.',
+    guaranteeDetails:
+      'Every garment is backed by our 100% Fit Guarantee. Free alterations within 30 days.',
     productDetailsSections: [] as Array<{ id?: string; title: string; content: string }>,
-    simpleVariants: [] as Array<{ name?: string; colorName?: string; sizeName?: string; sku?: string; stockQuantity: number; inStock: boolean }>,
-    colors: [] as Array<{ name: string; hex: string; image?: string; images?: Array<string | { url: string; altText?: string }> }>,
+    simpleVariants: [] as Array<{
+      name?: string;
+      colorName?: string;
+      sizeName?: string;
+      sku?: string;
+      stockQuantity: number;
+      inStock: boolean;
+    }>,
+    colors: [] as Array<{
+      name: string;
+      hex: string;
+      image?: string;
+      images?: Array<string | { url: string; altText?: string }>;
+    }>,
     images: [] as { url: string; altText?: string; isPrimary?: boolean; isHover?: boolean }[],
     seo: {
       metaTitle: '',
@@ -166,7 +188,8 @@ export function AdminProductsPage() {
       showSizeChart: true,
       sizeChartType: 'suits',
       returnPolicy: '30-Day Hassle-Free Returns & Perfect Fit Guarantee',
-      guaranteeDetails: 'Every garment is backed by our 100% Fit Guarantee. Free alterations within 30 days.',
+      guaranteeDetails:
+        'Every garment is backed by our 100% Fit Guarantee. Free alterations within 30 days.',
       productDetailsSections: [],
       simpleVariants: [],
       colors: [
@@ -204,16 +227,17 @@ export function AdminProductsPage() {
         ? (product.category as any)?._id || (product.category as any)?.id
         : product.category;
 
-    const parsedColors = Array.isArray(product.colors) && product.colors.length > 0
-      ? product.colors.map((c: any) =>
-          typeof c === 'string'
-            ? { name: c, hex: c.startsWith('#') ? c : '#1c2536', image: '' }
-            : { name: c.name || 'Color', hex: c.hex || '#1c2536', image: c.image || '' }
-        )
-      : [
-          { name: 'Navy Blue', hex: '#1c2536', image: '' },
-          { name: 'Classic Khaki', hex: '#8c7b6c', image: '' },
-        ];
+    const parsedColors =
+      Array.isArray(product.colors) && product.colors.length > 0
+        ? product.colors.map((c: any) =>
+            typeof c === 'string'
+              ? { name: c, hex: c.startsWith('#') ? c : '#1c2536', image: '' }
+              : { name: c.name || 'Color', hex: c.hex || '#1c2536', image: c.image || '' },
+          )
+        : [
+            { name: 'Navy Blue', hex: '#1c2536', image: '' },
+            { name: 'Classic Khaki', hex: '#8c7b6c', image: '' },
+          ];
 
     setFormData({
       name: product.name || '',
@@ -237,14 +261,18 @@ export function AdminProductsPage() {
       status: product.status || 'active',
       isFeatured: product.isFeatured || false,
       isNew: product.isNew ?? true,
-      isOnSale: product.isOnSale ?? Boolean(product.compareAtPrice && product.compareAtPrice > product.basePrice),
+      isOnSale:
+        product.isOnSale ??
+        Boolean(product.compareAtPrice && product.compareAtPrice > product.basePrice),
       isDeal: (product as any).isDeal || false,
       tags: (product as any).tags || (product as any).customSections || [],
       sizes: (product as any).sizes || ['S', 'M', 'L', 'XL'],
       showSizeChart: product.showSizeChart ?? true,
       sizeChartType: (product.sizeChartType as any) || 'suits',
       returnPolicy: product.returnPolicy || '30-Day Hassle-Free Returns & Perfect Fit Guarantee',
-      guaranteeDetails: product.guaranteeDetails || 'Every garment is backed by our 100% Fit Guarantee. Free alterations within 30 days.',
+      guaranteeDetails:
+        product.guaranteeDetails ||
+        'Every garment is backed by our 100% Fit Guarantee. Free alterations within 30 days.',
       productDetailsSections: (product as any).productDetailsSections || [],
       simpleVariants: (product as any).simpleVariants || [],
       colors: parsedColors,
@@ -256,9 +284,9 @@ export function AdminProductsPage() {
                 : {
                     url: img.url || '',
                     altText: img.altText || product.name,
-                    isPrimary: img.isPrimary ?? (i === 0),
-                    isHover: img.isHover ?? (i === 1),
-                  }
+                    isPrimary: img.isPrimary ?? i === 0,
+                    isHover: img.isHover ?? i === 1,
+                  },
             )
           : [
               {
@@ -292,7 +320,10 @@ export function AdminProductsPage() {
     if (!sectionForm.name.trim()) return;
 
     const code =
-      sectionForm.code.trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_') ||
+      sectionForm.code
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_]+/g, '_') ||
       sectionForm.name.toLowerCase().replace(/[^a-z0-9_]+/g, '_');
     const badgeText = sectionForm.badgeText.trim() || sectionForm.name.trim();
 
@@ -328,7 +359,10 @@ export function AdminProductsPage() {
       setSubmitting(true);
       const generatedSlug =
         formData.slug.trim() ||
-        formData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+        formData.name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)+/g, '');
 
       const payload = {
         ...formData,
@@ -371,11 +405,13 @@ export function AdminProductsPage() {
   const filteredProducts = products.filter((p) => {
     const s = search.toLowerCase().trim();
 
-    const pCatObj = typeof p.category === 'object' && p.category !== null ? (p.category as any) : null;
+    const pCatObj =
+      typeof p.category === 'object' && p.category !== null ? (p.category as any) : null;
     const pCatName = pCatObj?.name || '';
     const pCatId = pCatObj ? String(pCatObj._id || pCatObj.id || '') : String(p.category || '');
 
-    const pFabObj = typeof p.fabricRef === 'object' && p.fabricRef !== null ? (p.fabricRef as any) : null;
+    const pFabObj =
+      typeof p.fabricRef === 'object' && p.fabricRef !== null ? (p.fabricRef as any) : null;
     const pFabName = pFabObj?.name || '';
 
     const matchesSearch =
@@ -418,9 +454,7 @@ export function AdminProductsPage() {
                 <Shirt className="w-5 h-5 text-amber-600" />
                 {editingProduct ? `Edit Garment: ${formData.name}` : 'Create New Custom Garment'}
               </h2>
-              <p className="text-xs text-slate-500">
-                Full bespoke catalog editor & media manager
-              </p>
+              <p className="text-xs text-slate-500">Full bespoke catalog editor & media manager</p>
             </div>
           </div>
 
@@ -441,7 +475,10 @@ export function AdminProductsPage() {
         </div>
 
         {/* Editor Form Card */}
-        <form onSubmit={handleSaveProduct} className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <form
+          onSubmit={handleSaveProduct}
+          className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden"
+        >
           {/* Editor Navigation Tabs */}
           <div className="flex items-center border-b border-slate-200/80 bg-slate-50/80 px-4 sm:px-6 overflow-x-auto no-scrollbar">
             {[
@@ -482,7 +519,10 @@ export function AdminProductsPage() {
                     value={formData.name}
                     onChange={(e) => {
                       const name = e.target.value;
-                      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+                      const slug = name
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, '-')
+                        .replace(/(^-|-$)+/g, '');
                       setFormData({
                         ...formData,
                         name,
@@ -497,13 +537,17 @@ export function AdminProductsPage() {
                     <Input
                       label="URL Slug"
                       value={formData.slug}
-                      onChange={(e) => setFormData({ ...formData, slug: e.target.value.toLowerCase() })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, slug: e.target.value.toLowerCase() })
+                      }
                       placeholder="royal-navy-italian-wool-suit"
                     />
                     <Input
                       label="SKU Code"
                       value={formData.sku}
-                      onChange={(e) => setFormData({ ...formData, sku: e.target.value.toUpperCase() })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, sku: e.target.value.toUpperCase() })
+                      }
                       placeholder="SUIT-NAV-001"
                     />
                   </div>
@@ -514,14 +558,18 @@ export function AdminProductsPage() {
                     label="Base Price ($ USD) *"
                     type="number"
                     value={formData.basePrice}
-                    onChange={(e) => setFormData({ ...formData, basePrice: parseFloat(e.target.value) || 0 })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, basePrice: parseFloat(e.target.value) || 0 })
+                    }
                     required
                   />
                   <Input
                     label="Compare-At Price ($ USD)"
                     type="number"
                     value={formData.compareAtPrice}
-                    onChange={(e) => setFormData({ ...formData, compareAtPrice: parseFloat(e.target.value) || 0 })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, compareAtPrice: parseFloat(e.target.value) || 0 })
+                    }
                   />
                   <Select
                     label="Currency Code"
@@ -543,7 +591,8 @@ export function AdminProductsPage() {
                         Goods & Services Tax (GST) & HSN Compliance
                       </h4>
                       <p className="text-xs text-amber-700/80 mt-0.5">
-                        Configure statutory tax rates and itemized classification for compliant invoices
+                        Configure statutory tax rates and itemized classification for compliant
+                        invoices
                       </p>
                     </div>
                     <span className="text-[10px] font-mono bg-amber-200/60 text-amber-900 px-2 py-0.5 rounded font-bold">
@@ -555,7 +604,9 @@ export function AdminProductsPage() {
                     <Select
                       label="GST Tax Rate (%) *"
                       value={String(formData.gstRate)}
-                      onChange={(e) => setFormData({ ...formData, gstRate: parseFloat(e.target.value) || 0 })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, gstRate: parseFloat(e.target.value) || 0 })
+                      }
                       options={[
                         { value: '0', label: '0% — Tax Exempt' },
                         { value: '5', label: '5% — Standard Textiles' },
@@ -577,7 +628,9 @@ export function AdminProductsPage() {
                         <input
                           type="checkbox"
                           checked={formData.isGstIncluded}
-                          onChange={(e) => setFormData({ ...formData, isGstIncluded: e.target.checked })}
+                          onChange={(e) =>
+                            setFormData({ ...formData, isGstIncluded: e.target.checked })
+                          }
                           className="w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500"
                         />
                         <span>Base Price Includes GST (Tax-Inclusive MRP)</span>
@@ -643,7 +696,8 @@ export function AdminProductsPage() {
                     <div>
                       <h4 className="text-xs font-bold text-slate-900">Cloudinary Asset Gallery</h4>
                       <p className="text-[11px] text-slate-600">
-                        Upload high-resolution photography directly or enter Cloudinary image URLs. Alt tags are required for SEO indexing.
+                        Upload high-resolution photography directly or enter Cloudinary image URLs.
+                        Alt tags are required for SEO indexing.
                       </p>
                     </div>
                   </div>
@@ -672,7 +726,10 @@ export function AdminProductsPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {formData.images.map((img, idx) => (
-                    <div key={idx} className="p-4 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-3 relative">
+                    <div
+                      key={idx}
+                      className="p-4 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-3 relative"
+                    >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-xs font-bold text-slate-900 flex items-center gap-1">
@@ -765,7 +822,8 @@ export function AdminProductsPage() {
                         Color Swatches & Color-Specific Garment Imagery
                       </h4>
                       <p className="text-[11px] text-slate-500">
-                        Add color swatches and attach specific photos. Upload image files or paste direct URLs, with SEO alt tags for each photo!
+                        Add color swatches and attach specific photos. Upload image files or paste
+                        direct URLs, with SEO alt tags for each photo!
                       </p>
                     </div>
                     <Button
@@ -777,7 +835,12 @@ export function AdminProductsPage() {
                           ...formData,
                           colors: [
                             ...formData.colors,
-                            { name: `Color ${formData.colors.length + 1}`, hex: '#1c2536', image: '', images: [] },
+                            {
+                              name: `Color ${formData.colors.length + 1}`,
+                              hex: '#1c2536',
+                              image: '',
+                              images: [],
+                            },
                           ],
                         })
                       }
@@ -789,9 +852,17 @@ export function AdminProductsPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {formData.colors.map((clr, cIdx) => {
-                      const colorImages = clr.images && clr.images.length > 0 ? clr.images : (clr.image ? [clr.image] : []);
+                      const colorImages =
+                        clr.images && clr.images.length > 0
+                          ? clr.images
+                          : clr.image
+                            ? [clr.image]
+                            : [];
 
-                      const handleFileUploadForColor = async (e: React.ChangeEvent<HTMLInputElement>, targetImgIdx?: number) => {
+                      const handleFileUploadForColor = async (
+                        e: React.ChangeEvent<HTMLInputElement>,
+                        targetImgIdx?: number,
+                      ) => {
                         const file = e.target.files?.[0];
                         if (!file) return;
 
@@ -806,16 +877,21 @@ export function AdminProductsPage() {
                             data.append('signature', sig.signature);
                             data.append('folder', sig.folder || 'stitchx_uploads');
 
-                            const res = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`, {
-                              method: 'POST',
-                              body: data,
-                            });
+                            const res = await fetch(
+                              `https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`,
+                              {
+                                method: 'POST',
+                                body: data,
+                              },
+                            );
                             if (res.ok) {
                               const json = await res.json();
                               if (json.secure_url) uploadedUrl = json.secure_url;
                             }
                           }
-                        } catch (_err) {}
+                        } catch (_err) {
+                          // Fall back to base64 data URL if Cloudinary upload fails
+                        }
 
                         if (!uploadedUrl) {
                           uploadedUrl = await new Promise<string>((resolve) => {
@@ -829,19 +905,28 @@ export function AdminProductsPage() {
 
                         const defaultAlt = `${clr.name || 'Garment'} Suit View`;
                         const updated = [...formData.colors];
-                        const currentImgs = updated[cIdx].images && updated[cIdx].images.length > 0
-                          ? [...updated[cIdx].images]
-                          : (updated[cIdx].image ? [updated[cIdx].image] : []);
+                        const currentImgs =
+                          updated[cIdx].images && updated[cIdx].images.length > 0
+                            ? [...updated[cIdx].images]
+                            : updated[cIdx].image
+                              ? [updated[cIdx].image]
+                              : [];
 
                         if (typeof targetImgIdx === 'number') {
                           const existing = currentImgs[targetImgIdx];
-                          const prevAlt = typeof existing === 'string' ? defaultAlt : existing?.altText || defaultAlt;
+                          const prevAlt =
+                            typeof existing === 'string'
+                              ? defaultAlt
+                              : existing?.altText || defaultAlt;
                           currentImgs[targetImgIdx] = { url: uploadedUrl, altText: prevAlt };
                         } else {
                           currentImgs.push({ url: uploadedUrl, altText: defaultAlt });
                         }
 
-                        const firstUrl = typeof currentImgs[0] === 'string' ? currentImgs[0] : currentImgs[0]?.url || '';
+                        const firstUrl =
+                          typeof currentImgs[0] === 'string'
+                            ? currentImgs[0]
+                            : currentImgs[0]?.url || '';
 
                         updated[cIdx] = {
                           ...updated[cIdx],
@@ -853,14 +938,19 @@ export function AdminProductsPage() {
                       };
 
                       return (
-                        <div key={cIdx} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
+                        <div
+                          key={cIdx}
+                          className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-4"
+                        >
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               <span
                                 className="w-5 h-5 rounded-full border border-slate-300 shadow-2xs"
                                 style={{ backgroundColor: clr.hex }}
                               />
-                              <span className="text-xs font-bold text-slate-900">Color Swatch #{cIdx + 1}</span>
+                              <span className="text-xs font-bold text-slate-900">
+                                Color Swatch #{cIdx + 1}
+                              </span>
                             </div>
                             <button
                               type="button"
@@ -920,7 +1010,8 @@ export function AdminProductsPage() {
                           <div className="space-y-3 pt-2 border-t border-slate-200/80">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
-                                Photos for "{clr.name || `Color ${cIdx + 1}`}" ({colorImages.length})
+                                Photos for &quot;{clr.name || `Color ${cIdx + 1}`}&quot; (
+                                {colorImages.length})
                               </label>
 
                               <div className="flex items-center gap-2">
@@ -941,12 +1032,18 @@ export function AdminProductsPage() {
                                   type="button"
                                   onClick={() => {
                                     const updated = [...formData.colors];
-                                    const currentImgs = updated[cIdx].images && updated[cIdx].images.length > 0
-                                      ? updated[cIdx].images
-                                      : (updated[cIdx].image ? [updated[cIdx].image] : []);
+                                    const currentImgs =
+                                      updated[cIdx].images && updated[cIdx].images.length > 0
+                                        ? updated[cIdx].images
+                                        : updated[cIdx].image
+                                          ? [updated[cIdx].image]
+                                          : [];
                                     updated[cIdx] = {
                                       ...updated[cIdx],
-                                      images: [...currentImgs, { url: '', altText: `${clr.name || 'Color'} Garment View` }],
+                                      images: [
+                                        ...currentImgs,
+                                        { url: '', altText: `${clr.name || 'Color'} Garment View` },
+                                      ],
                                     };
                                     setFormData({ ...formData, colors: updated });
                                   }}
@@ -960,23 +1057,34 @@ export function AdminProductsPage() {
                             {/* List of Photo Inputs with URL + Upload File button + SEO Alt Tag */}
                             {colorImages.length === 0 ? (
                               <p className="text-[11px] text-slate-400 italic bg-white p-3 rounded-xl border border-dashed border-slate-200 text-center">
-                                No photos added for this color yet. Click "Upload Image File" or "Add Image URL" above to add garment photos!
+                                No photos added for this color yet. Click &quot;Upload Image
+                                File&quot; or &quot;Add Image URL&quot; above to add garment photos!
                               </p>
                             ) : (
                               <div className="space-y-3">
                                 {colorImages.map((imgItem, imgIdx) => {
-                                  const imgObj = typeof imgItem === 'string'
-                                    ? { url: imgItem, altText: '' }
-                                    : { url: imgItem?.url || '', altText: imgItem?.altText || '' };
+                                  const imgObj =
+                                    typeof imgItem === 'string'
+                                      ? { url: imgItem, altText: '' }
+                                      : {
+                                          url: imgItem?.url || '',
+                                          altText: imgItem?.altText || '',
+                                        };
 
                                   const updatePhotoUrl = (newUrl: string) => {
                                     const updated = [...formData.colors];
-                                    const currentImgs = updated[cIdx].images && updated[cIdx].images.length > 0
-                                      ? [...updated[cIdx].images]
-                                      : (updated[cIdx].image ? [updated[cIdx].image] : []);
+                                    const currentImgs =
+                                      updated[cIdx].images && updated[cIdx].images.length > 0
+                                        ? [...updated[cIdx].images]
+                                        : updated[cIdx].image
+                                          ? [updated[cIdx].image]
+                                          : [];
                                     currentImgs[imgIdx] = { url: newUrl, altText: imgObj.altText };
 
-                                    const firstUrl = typeof currentImgs[0] === 'string' ? currentImgs[0] : currentImgs[0]?.url || '';
+                                    const firstUrl =
+                                      typeof currentImgs[0] === 'string'
+                                        ? currentImgs[0]
+                                        : currentImgs[0]?.url || '';
 
                                     updated[cIdx] = {
                                       ...updated[cIdx],
@@ -988,12 +1096,18 @@ export function AdminProductsPage() {
 
                                   const updatePhotoAlt = (newAlt: string) => {
                                     const updated = [...formData.colors];
-                                    const currentImgs = updated[cIdx].images && updated[cIdx].images.length > 0
-                                      ? [...updated[cIdx].images]
-                                      : (updated[cIdx].image ? [updated[cIdx].image] : []);
+                                    const currentImgs =
+                                      updated[cIdx].images && updated[cIdx].images.length > 0
+                                        ? [...updated[cIdx].images]
+                                        : updated[cIdx].image
+                                          ? [updated[cIdx].image]
+                                          : [];
                                     currentImgs[imgIdx] = { url: imgObj.url, altText: newAlt };
 
-                                    const firstUrl = typeof currentImgs[0] === 'string' ? currentImgs[0] : currentImgs[0]?.url || '';
+                                    const firstUrl =
+                                      typeof currentImgs[0] === 'string'
+                                        ? currentImgs[0]
+                                        : currentImgs[0]?.url || '';
 
                                     updated[cIdx] = {
                                       ...updated[cIdx],
@@ -1004,7 +1118,10 @@ export function AdminProductsPage() {
                                   };
 
                                   return (
-                                    <div key={imgIdx} className="p-3 bg-white rounded-xl border border-slate-200/90 shadow-2xs space-y-2.5">
+                                    <div
+                                      key={imgIdx}
+                                      className="p-3 bg-white rounded-xl border border-slate-200/90 shadow-2xs space-y-2.5"
+                                    >
                                       <div className="flex items-center justify-between">
                                         <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
                                           Photo #{imgIdx + 1}
@@ -1013,8 +1130,13 @@ export function AdminProductsPage() {
                                           type="button"
                                           onClick={() => {
                                             const updated = [...formData.colors];
-                                            const currentImgs = (updated[cIdx].images || []).filter((_: any, i: number) => i !== imgIdx);
-                                            const firstUrl = typeof currentImgs[0] === 'string' ? currentImgs[0] : currentImgs[0]?.url || '';
+                                            const currentImgs = (updated[cIdx].images || []).filter(
+                                              (_: any, i: number) => i !== imgIdx,
+                                            );
+                                            const firstUrl =
+                                              typeof currentImgs[0] === 'string'
+                                                ? currentImgs[0]
+                                                : currentImgs[0]?.url || '';
                                             updated[cIdx] = {
                                               ...updated[cIdx],
                                               image: firstUrl,
@@ -1073,7 +1195,8 @@ export function AdminProductsPage() {
                                       <div className="space-y-1 pt-1.5 border-t border-slate-100">
                                         <div className="flex items-center justify-between">
                                           <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1">
-                                            <Sparkles className="w-3 h-3 text-amber-500" /> SEO Image Alt Tag
+                                            <Sparkles className="w-3 h-3 text-amber-500" /> SEO
+                                            Image Alt Tag
                                           </span>
                                         </div>
                                         <input
@@ -1109,10 +1232,13 @@ export function AdminProductsPage() {
                     className="w-5 h-5 text-amber-600 rounded"
                   />
                   <div>
-                    <span className="font-bold text-xs text-slate-900 block">Enable 3D Customization Engine</span>
+                    <span className="font-bold text-xs text-slate-900 block">
+                      Enable 3D Customization Engine
+                    </span>
                     <span className="text-[11px] text-slate-500">
-                      When enabled, product is treated as a bespoke garment with customizer options (lapels, monograms, linings).
-                      When disabled, product displays as a simple ready-to-wear item with color & size variant matrix.
+                      When enabled, product is treated as a bespoke garment with customizer options
+                      (lapels, monograms, linings). When disabled, product displays as a simple
+                      ready-to-wear item with color & size variant matrix.
                     </span>
                   </div>
                 </label>
@@ -1147,8 +1273,12 @@ export function AdminProductsPage() {
                               className="mt-0.5 rounded text-amber-600"
                             />
                             <div>
-                              <span className="font-bold text-xs text-slate-900 block">{g.title || g.groupCode}</span>
-                              <span className="text-[11px] text-slate-500">{g.options?.length || 0} Choices Configured</span>
+                              <span className="font-bold text-xs text-slate-900 block">
+                                {g.title || g.groupCode}
+                              </span>
+                              <span className="text-[11px] text-slate-500">
+                                {g.options?.length || 0} Choices Configured
+                              </span>
                             </div>
                           </label>
                         );
@@ -1165,7 +1295,8 @@ export function AdminProductsPage() {
                           Simple Product Variants (Color & Size Matrix)
                         </h4>
                         <p className="text-xs text-slate-500">
-                          Define size options and manage inventory quantities per color and size combination.
+                          Define size options and manage inventory quantities per color and size
+                          combination.
                         </p>
                       </div>
 
@@ -1181,7 +1312,10 @@ export function AdminProductsPage() {
                               stockQuantity: 10,
                               inStock: true,
                             };
-                            setFormData({ ...formData, simpleVariants: [...formData.simpleVariants, newV] });
+                            setFormData({
+                              ...formData,
+                              simpleVariants: [...formData.simpleVariants, newV],
+                            });
                             toast('info', 'Variant Added', 'Added a new custom variant row.');
                           }}
                           className="px-3.5 py-2 bg-white border border-slate-200 hover:border-slate-300 text-slate-800 font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5"
@@ -1192,19 +1326,34 @@ export function AdminProductsPage() {
                         <button
                           type="button"
                           onClick={() => {
-                            const activeColors = formData.colors.length > 0 ? formData.colors.map(c => c.name) : ['Default Color'];
-                            const activeSizes = formData.sizes.length > 0 ? formData.sizes : ['One Size'];
-                            const newVariants: Array<{ name?: string; colorName?: string; sizeName?: string; sku?: string; stockQuantity: number; inStock: boolean }> = [];
+                            const activeColors =
+                              formData.colors.length > 0
+                                ? formData.colors.map((c) => c.name)
+                                : ['Default Color'];
+                            const activeSizes =
+                              formData.sizes.length > 0 ? formData.sizes : ['One Size'];
+                            const newVariants: Array<{
+                              name?: string;
+                              colorName?: string;
+                              sizeName?: string;
+                              sku?: string;
+                              stockQuantity: number;
+                              inStock: boolean;
+                            }> = [];
 
                             activeColors.forEach((colorName) => {
                               activeSizes.forEach((sizeName) => {
                                 const existing = formData.simpleVariants.find(
-                                  v => (v.colorName === colorName || v.name?.includes(colorName)) &&
-                                       (v.sizeName === sizeName || v.name?.includes(sizeName))
+                                  (v) =>
+                                    (v.colorName === colorName || v.name?.includes(colorName)) &&
+                                    (v.sizeName === sizeName || v.name?.includes(sizeName)),
                                 );
 
                                 const skuPrefix = formData.sku ? formData.sku.toUpperCase() : 'SKU';
-                                const colorTag = colorName.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+                                const colorTag = colorName
+                                  .toUpperCase()
+                                  .replace(/[^A-Z0-9]/g, '')
+                                  .slice(0, 4);
                                 const sizeTag = sizeName.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
                                 if (existing) {
@@ -1228,7 +1377,11 @@ export function AdminProductsPage() {
                             });
 
                             setFormData({ ...formData, simpleVariants: newVariants });
-                            toast('info', 'Matrix Generated', `Generated ${newVariants.length} color/size combinations.`);
+                            toast(
+                              'info',
+                              'Matrix Generated',
+                              `Generated ${newVariants.length} color/size combinations.`,
+                            );
                           }}
                           className="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-1.5"
                         >
@@ -1246,21 +1399,33 @@ export function AdminProductsPage() {
                         <span className="text-[11px] text-slate-500 font-semibold">Presets:</span>
                         <button
                           type="button"
-                          onClick={() => setFormData({ ...formData, sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] })}
+                          onClick={() =>
+                            setFormData({ ...formData, sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] })
+                          }
                           className="px-2.5 py-1 bg-white border border-slate-200 hover:border-amber-400 rounded-lg text-[11px] font-bold text-slate-700 transition-colors"
                         >
                           Apparel (XS–XXL)
                         </button>
                         <button
                           type="button"
-                          onClick={() => setFormData({ ...formData, sizes: ['36R', '38R', '40R', '42R', '44R', '46R'] })}
+                          onClick={() =>
+                            setFormData({
+                              ...formData,
+                              sizes: ['36R', '38R', '40R', '42R', '44R', '46R'],
+                            })
+                          }
                           className="px-2.5 py-1 bg-white border border-slate-200 hover:border-amber-400 rounded-lg text-[11px] font-bold text-slate-700 transition-colors"
                         >
                           Jacket / Suit Chest (36R–46R)
                         </button>
                         <button
                           type="button"
-                          onClick={() => setFormData({ ...formData, sizes: ['30', '32', '34', '36', '38', '40'] })}
+                          onClick={() =>
+                            setFormData({
+                              ...formData,
+                              sizes: ['30', '32', '34', '36', '38', '40'],
+                            })
+                          }
                           className="px-2.5 py-1 bg-white border border-slate-200 hover:border-amber-400 rounded-lg text-[11px] font-bold text-slate-700 transition-colors"
                         >
                           Trouser Waist (30–40)
@@ -1271,7 +1436,10 @@ export function AdminProductsPage() {
                         value={formData.sizes.join(', ')}
                         onChange={(e) => {
                           const val = e.target.value;
-                          const splitSizes = val.split(',').map((s) => s.trim()).filter(Boolean);
+                          const splitSizes = val
+                            .split(',')
+                            .map((s) => s.trim())
+                            .filter(Boolean);
                           setFormData({ ...formData, sizes: splitSizes });
                         }}
                         placeholder="e.g. S, M, L, XL or 38R, 40R, 42R"
@@ -1343,7 +1511,9 @@ export function AdminProductsPage() {
                                   <button
                                     type="button"
                                     onClick={() => {
-                                      const updated = formData.simpleVariants.filter((_, i) => i !== idx);
+                                      const updated = formData.simpleVariants.filter(
+                                        (_, i) => i !== idx,
+                                      );
                                       setFormData({ ...formData, simpleVariants: updated });
                                     }}
                                     className="p-1 text-slate-400 hover:text-red-600 rounded transition-colors"
@@ -1362,9 +1532,14 @@ export function AdminProductsPage() {
                           <Layers className="w-5 h-5" />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-slate-800">No variant combination matrix built yet.</p>
+                          <p className="text-xs font-bold text-slate-800">
+                            No variant combination matrix built yet.
+                          </p>
                           <p className="text-[11px] text-slate-500 max-w-md mx-auto mt-1 leading-relaxed">
-                            Type garment sizes above (or click a Preset), then click <strong>Auto-Generate Matrix</strong> to create stock rows for all color & size pairings, or click <strong>Add Single Variant</strong> to add manually.
+                            Type garment sizes above (or click a Preset), then click{' '}
+                            <strong>Auto-Generate Matrix</strong> to create stock rows for all color
+                            & size pairings, or click <strong>Add Single Variant</strong> to add
+                            manually.
                           </p>
                         </div>
                         <div className="flex items-center justify-center gap-2 pt-1">
@@ -1389,14 +1564,30 @@ export function AdminProductsPage() {
                           <button
                             type="button"
                             onClick={() => {
-                              const activeColors = formData.colors.length > 0 ? formData.colors.map(c => c.name) : ['Default Color'];
-                              const activeSizes = formData.sizes.length > 0 ? formData.sizes : ['One Size'];
-                              const newVariants: Array<{ name?: string; colorName?: string; sizeName?: string; sku?: string; stockQuantity: number; inStock: boolean }> = [];
+                              const activeColors =
+                                formData.colors.length > 0
+                                  ? formData.colors.map((c) => c.name)
+                                  : ['Default Color'];
+                              const activeSizes =
+                                formData.sizes.length > 0 ? formData.sizes : ['One Size'];
+                              const newVariants: Array<{
+                                name?: string;
+                                colorName?: string;
+                                sizeName?: string;
+                                sku?: string;
+                                stockQuantity: number;
+                                inStock: boolean;
+                              }> = [];
 
                               activeColors.forEach((colorName) => {
                                 activeSizes.forEach((sizeName) => {
-                                  const skuPrefix = formData.sku ? formData.sku.toUpperCase() : 'SKU';
-                                  const colorTag = colorName.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+                                  const skuPrefix = formData.sku
+                                    ? formData.sku.toUpperCase()
+                                    : 'SKU';
+                                  const colorTag = colorName
+                                    .toUpperCase()
+                                    .replace(/[^A-Z0-9]/g, '')
+                                    .slice(0, 4);
                                   const sizeTag = sizeName.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
                                   newVariants.push({
@@ -1411,7 +1602,11 @@ export function AdminProductsPage() {
                               });
 
                               setFormData({ ...formData, simpleVariants: newVariants });
-                              toast('info', 'Matrix Generated', `Generated ${newVariants.length} color/size combinations.`);
+                              toast(
+                                'info',
+                                'Matrix Generated',
+                                `Generated ${newVariants.length} color/size combinations.`,
+                              );
                             }}
                             className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-lg transition-colors inline-flex items-center gap-1.5"
                           >
@@ -1431,7 +1626,8 @@ export function AdminProductsPage() {
                       Size Chart, 30-Day Return Policy & Custom Details Sections
                     </h4>
                     <p className="text-xs text-slate-500">
-                      Configure size guide visibility, return policy terms, and custom information tabs for this garment.
+                      Configure size guide visibility, return policy terms, and custom information
+                      tabs for this garment.
                     </p>
                   </div>
 
@@ -1440,19 +1636,27 @@ export function AdminProductsPage() {
                       <input
                         type="checkbox"
                         checked={formData.showSizeChart}
-                        onChange={(e) => setFormData({ ...formData, showSizeChart: e.target.checked })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, showSizeChart: e.target.checked })
+                        }
                         className="w-5 h-5 text-amber-600 rounded"
                       />
                       <div>
-                        <span className="font-bold text-xs text-slate-900 block">Show Size Chart Button on Product Page</span>
-                        <span className="text-[11px] text-slate-500">Exposes the interactive size & measurement modal.</span>
+                        <span className="font-bold text-xs text-slate-900 block">
+                          Show Size Chart Button on Product Page
+                        </span>
+                        <span className="text-[11px] text-slate-500">
+                          Exposes the interactive size & measurement modal.
+                        </span>
                       </div>
                     </label>
 
                     <Select
                       label="Size Chart Template Category"
                       value={formData.sizeChartType}
-                      onChange={(e) => setFormData({ ...formData, sizeChartType: e.target.value as any })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, sizeChartType: e.target.value as any })
+                      }
                       options={[
                         { value: 'suits', label: 'Suits, Blazers & Tuxedos' },
                         { value: 'shirts', label: 'Dress Shirts & Casual Tops' },
@@ -1472,7 +1676,9 @@ export function AdminProductsPage() {
                     <Input
                       label="100% Fit Guarantee Details"
                       value={formData.guaranteeDetails}
-                      onChange={(e) => setFormData({ ...formData, guaranteeDetails: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, guaranteeDetails: e.target.value })
+                      }
                       placeholder="e.g. Backed by our 100% Fit Guarantee with up to $75 tailoring credit."
                     />
                   </div>
@@ -1485,7 +1691,9 @@ export function AdminProductsPage() {
                           Custom Garment Information Tabs
                         </h5>
                         <p className="text-[11px] text-slate-500">
-                          Add custom sections (e.g. "Fabric Origin", "Customization Notes", "Alteration Policy") to appear on the product details page.
+                          Add custom sections (e.g. &quot;Fabric Origin&quot;, &quot;Customization
+                          Notes&quot;, &quot;Alteration Policy&quot;) to appear on the product
+                          details page.
                         </p>
                       </div>
 
@@ -1498,7 +1706,10 @@ export function AdminProductsPage() {
                             ...formData,
                             productDetailsSections: [
                               ...formData.productDetailsSections,
-                              { title: 'New Garment Section', content: 'Detailed information regarding this garment.' },
+                              {
+                                title: 'New Garment Section',
+                                content: 'Detailed information regarding this garment.',
+                              },
                             ],
                           })
                         }
@@ -1510,12 +1721,16 @@ export function AdminProductsPage() {
 
                     {formData.productDetailsSections.length === 0 ? (
                       <p className="text-xs text-slate-400 italic bg-white p-4 rounded-xl border border-dashed border-slate-200 text-center">
-                        No custom detail sections added yet. Click "Add Custom Section" above to create product detail tabs.
+                        No custom detail sections added yet. Click &quot;Add Custom Section&quot;
+                        above to create product detail tabs.
                       </p>
                     ) : (
                       <div className="space-y-3">
                         {formData.productDetailsSections.map((sec, secIdx) => (
-                          <div key={secIdx} className="p-4 bg-white rounded-xl border border-slate-200/90 shadow-2xs space-y-3">
+                          <div
+                            key={secIdx}
+                            className="p-4 bg-white rounded-xl border border-slate-200/90 shadow-2xs space-y-3"
+                          >
                             <div className="flex items-center justify-between gap-3">
                               <Input
                                 label={`Section #${secIdx + 1} Title`}
@@ -1531,7 +1746,9 @@ export function AdminProductsPage() {
                               <button
                                 type="button"
                                 onClick={() => {
-                                  const updated = formData.productDetailsSections.filter((_, i) => i !== secIdx);
+                                  const updated = formData.productDetailsSections.filter(
+                                    (_, i) => i !== secIdx,
+                                  );
                                   setFormData({ ...formData, productDetailsSections: updated });
                                 }}
                                 className="p-2 text-slate-400 hover:text-red-600 rounded hover:bg-slate-100 transition-colors mt-6"
@@ -1587,13 +1804,23 @@ export function AdminProductsPage() {
                       label="Available Stock Quantity"
                       type="number"
                       value={formData.stockQuantity}
-                      onChange={(e) => setFormData({ ...formData, stockQuantity: parseInt(e.target.value, 10) || 0 })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          stockQuantity: parseInt(e.target.value, 10) || 0,
+                        })
+                      }
                     />
                     <Input
                       label="Low Stock Warning Limit"
                       type="number"
                       value={formData.lowStockThreshold}
-                      onChange={(e) => setFormData({ ...formData, lowStockThreshold: parseInt(e.target.value, 10) || 5 })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          lowStockThreshold: parseInt(e.target.value, 10) || 5,
+                        })
+                      }
                     />
                   </div>
                 </div>
@@ -1607,8 +1834,12 @@ export function AdminProductsPage() {
                       className="w-4 h-4 text-amber-600 rounded"
                     />
                     <div>
-                      <span className="font-bold text-xs text-slate-900 block">Mark as ON SALE</span>
-                      <span className="text-[11px] text-slate-500">Shows red SALE pill & discount ticker.</span>
+                      <span className="font-bold text-xs text-slate-900 block">
+                        Mark as ON SALE
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        Shows red SALE pill & discount ticker.
+                      </span>
                     </div>
                   </label>
 
@@ -1620,8 +1851,12 @@ export function AdminProductsPage() {
                       className="w-4 h-4 text-amber-600 rounded"
                     />
                     <div>
-                      <span className="font-bold text-xs text-slate-900 block">Mark as NEW ARRIVAL</span>
-                      <span className="text-[11px] text-slate-500">Shows green NEW pill on Product Card.</span>
+                      <span className="font-bold text-xs text-slate-900 block">
+                        Mark as NEW ARRIVAL
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        Shows green NEW pill on Product Card.
+                      </span>
                     </div>
                   </label>
 
@@ -1633,8 +1868,12 @@ export function AdminProductsPage() {
                       className="w-4 h-4 text-amber-600 rounded"
                     />
                     <div>
-                      <span className="font-bold text-xs text-slate-900 block">Featured Homepage</span>
-                      <span className="text-[11px] text-slate-500">Display in top showcase carousels.</span>
+                      <span className="font-bold text-xs text-slate-900 block">
+                        Featured Homepage
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        Display in top showcase carousels.
+                      </span>
                     </div>
                   </label>
 
@@ -1646,8 +1885,12 @@ export function AdminProductsPage() {
                       className="w-4 h-4 text-amber-600 rounded"
                     />
                     <div>
-                      <span className="font-bold text-xs text-slate-900 block">Mark as SPECIAL DEALS</span>
-                      <span className="text-[11px] text-slate-500">Shows in Deals & Special Sale section.</span>
+                      <span className="font-bold text-xs text-slate-900 block">
+                        Mark as SPECIAL DEALS
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        Shows in Deals & Special Sale section.
+                      </span>
                     </div>
                   </label>
 
@@ -1655,12 +1898,18 @@ export function AdminProductsPage() {
                     <input
                       type="checkbox"
                       checked={formData.isMadeToOrder}
-                      onChange={(e) => setFormData({ ...formData, isMadeToOrder: e.target.checked })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, isMadeToOrder: e.target.checked })
+                      }
                       className="w-4 h-4 text-amber-600 rounded"
                     />
                     <div>
-                      <span className="font-bold text-xs text-slate-900 block">Bespoke Made-to-Order</span>
-                      <span className="text-[11px] text-slate-500">Crafted upon order placement.</span>
+                      <span className="font-bold text-xs text-slate-900 block">
+                        Bespoke Made-to-Order
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        Crafted upon order placement.
+                      </span>
                     </div>
                   </label>
                 </div>
@@ -1670,7 +1919,8 @@ export function AdminProductsPage() {
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div>
                       <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-amber-600" /> Custom Dynamic Showcase Sections (Diwali Sale, Festive Offers, etc.)
+                        <Sparkles className="w-4 h-4 text-amber-600" /> Custom Dynamic Showcase
+                        Sections (Diwali Sale, Festive Offers, etc.)
                       </h4>
                       <p className="text-[11px] text-slate-500">
                         Create, edit, or select custom promotional sections for this garment.
@@ -1680,7 +1930,14 @@ export function AdminProductsPage() {
                       type="button"
                       onClick={() => {
                         setEditingSection(null);
-                        setSectionForm({ name: '', code: '', badgeText: '', description: '', badgeColor: 'amber', isActive: true });
+                        setSectionForm({
+                          name: '',
+                          code: '',
+                          badgeText: '',
+                          description: '',
+                          badgeColor: 'amber',
+                          isActive: true,
+                        });
                         setShowSectionModal(true);
                       }}
                       className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold shadow-xs transition-all flex items-center gap-1.5"
@@ -1716,7 +1973,9 @@ export function AdminProductsPage() {
                                 className="w-4 h-4 text-amber-600 rounded mt-0.5"
                               />
                               <div>
-                                <span className="font-bold text-xs text-slate-900 block">{sec.name}</span>
+                                <span className="font-bold text-xs text-slate-900 block">
+                                  {sec.name}
+                                </span>
                                 <span className="text-[11px] text-slate-500 block">
                                   {sec.description || `Shows badge: ${sec.badgeText}`}
                                 </span>
@@ -1766,8 +2025,14 @@ export function AdminProductsPage() {
                     </div>
                   ) : (
                     <div className="p-6 bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-center text-xs text-slate-500 space-y-2">
-                      <p className="font-semibold text-slate-700">No custom showcase sections created yet.</p>
-                      <p>Click "+ Add / Manage Custom Sections" above to create sections like "Diwali Sale", "Summer Luxury", "Festive Edition", etc.</p>
+                      <p className="font-semibold text-slate-700">
+                        No custom showcase sections created yet.
+                      </p>
+                      <p>
+                        Click &quot;+ Add / Manage Custom Sections&quot; above to create sections
+                        like &quot;Diwali Sale&quot;, &quot;Summer Luxury&quot;, &quot;Festive
+                        Edition&quot;, etc.
+                      </p>
                     </div>
                   )}
                 </div>
@@ -1785,7 +2050,12 @@ export function AdminProductsPage() {
                   <Input
                     label="SEO Meta Title"
                     value={formData.seo.metaTitle}
-                    onChange={(e) => setFormData({ ...formData, seo: { ...formData.seo, metaTitle: e.target.value } })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        seo: { ...formData.seo, metaTitle: e.target.value },
+                      })
+                    }
                     placeholder="e.g. Royal Navy Bespoke Wool Suit | Stitchx Plus Luxury"
                   />
 
@@ -1796,7 +2066,12 @@ export function AdminProductsPage() {
                     <textarea
                       rows={3}
                       value={formData.seo.metaDescription}
-                      onChange={(e) => setFormData({ ...formData, seo: { ...formData.seo, metaDescription: e.target.value } })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          seo: { ...formData.seo, metaDescription: e.target.value },
+                        })
+                      }
                       placeholder="Provide a search snippet summarizing the garment craftsmanship and fabrics..."
                       className="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
                     />
@@ -1805,7 +2080,12 @@ export function AdminProductsPage() {
                   <Input
                     label="SEO Keywords (Comma Separated)"
                     value={formData.seo.keywords}
-                    onChange={(e) => setFormData({ ...formData, seo: { ...formData.seo, keywords: e.target.value } })}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        seo: { ...formData.seo, keywords: e.target.value },
+                      })
+                    }
                     placeholder="bespoke suit, italian wool suit, custom menswear, tailor made tux"
                   />
                 </div>
@@ -1847,7 +2127,9 @@ export function AdminProductsPage() {
                 </div>
 
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                  <h5 className="text-xs font-bold text-slate-900 uppercase">Package Dimensions (cm)</h5>
+                  <h5 className="text-xs font-bold text-slate-900 uppercase">
+                    Package Dimensions (cm)
+                  </h5>
                   <div className="grid grid-cols-3 gap-4">
                     <Input
                       label="Length (L)"
@@ -1858,7 +2140,10 @@ export function AdminProductsPage() {
                           ...formData,
                           shipping: {
                             ...formData.shipping,
-                            dimensions: { ...formData.shipping.dimensions, length: parseInt(e.target.value, 10) || 0 },
+                            dimensions: {
+                              ...formData.shipping.dimensions,
+                              length: parseInt(e.target.value, 10) || 0,
+                            },
                           },
                         })
                       }
@@ -1872,7 +2157,10 @@ export function AdminProductsPage() {
                           ...formData,
                           shipping: {
                             ...formData.shipping,
-                            dimensions: { ...formData.shipping.dimensions, width: parseInt(e.target.value, 10) || 0 },
+                            dimensions: {
+                              ...formData.shipping.dimensions,
+                              width: parseInt(e.target.value, 10) || 0,
+                            },
                           },
                         })
                       }
@@ -1886,7 +2174,10 @@ export function AdminProductsPage() {
                           ...formData,
                           shipping: {
                             ...formData.shipping,
-                            dimensions: { ...formData.shipping.dimensions, height: parseInt(e.target.value, 10) || 0 },
+                            dimensions: {
+                              ...formData.shipping.dimensions,
+                              height: parseInt(e.target.value, 10) || 0,
+                            },
                           },
                         })
                       }
@@ -1906,7 +2197,13 @@ export function AdminProductsPage() {
               <Button type="button" variant="ghost" size="sm" onClick={() => setViewMode('list')}>
                 Cancel
               </Button>
-              <Button type="submit" variant="gold" size="sm" isLoading={submitting} leftIcon={<Save className="w-4 h-4" />}>
+              <Button
+                type="submit"
+                variant="gold"
+                size="sm"
+                isLoading={submitting}
+                leftIcon={<Save className="w-4 h-4" />}
+              >
                 Save Garment Record
               </Button>
             </div>
@@ -1927,7 +2224,8 @@ export function AdminProductsPage() {
             Product Catalog Management
           </h2>
           <p className="text-xs text-slate-500">
-            Full control over bespoke suits, shirts, tuxedos, fabrics, pricing, and 3D customization profiles.
+            Full control over bespoke suits, shirts, tuxedos, fabrics, pricing, and 3D customization
+            profiles.
           </p>
         </div>
         <button
@@ -2007,29 +2305,43 @@ export function AdminProductsPage() {
                   paginatedProducts.map((p) => {
                     const id = p.id || (p as any)._id;
                     const catName =
-                      typeof p.category === 'object' ? (p.category as any)?.name : 'Bespoke Garment';
+                      typeof p.category === 'object'
+                        ? (p.category as any)?.name
+                        : 'Bespoke Garment';
                     const firstImg = p.images?.[0];
-                    const imgUrl = (typeof firstImg === 'string' ? firstImg : firstImg?.url) || 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=400&q=80';
+                    const imgUrl =
+                      (typeof firstImg === 'string' ? firstImg : firstImg?.url) ||
+                      'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=400&q=80';
 
                     return (
                       <tr key={id} className="hover:bg-slate-50/80 transition-colors">
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
-                            <img src={imgUrl} alt={p.name} className="w-10 h-10 rounded-lg object-cover border border-slate-200" />
+                            <img
+                              src={imgUrl}
+                              alt={p.name}
+                              className="w-10 h-10 rounded-lg object-cover border border-slate-200"
+                            />
                             <div>
                               <span className="font-bold text-slate-900 block">{p.name}</span>
-                              <span className="text-[11px] font-mono text-slate-400">SKU: {p.sku || 'N/A'}</span>
+                              <span className="text-[11px] font-mono text-slate-400">
+                                SKU: {p.sku || 'N/A'}
+                              </span>
                             </div>
                           </div>
                         </td>
                         <td className="py-3.5 px-4 text-slate-700 font-medium">{catName}</td>
-                        <td className="py-3.5 px-4 font-bold text-slate-900">${p.basePrice?.toFixed(2)} USD</td>
+                        <td className="py-3.5 px-4 font-bold text-slate-900">
+                          ${p.basePrice?.toFixed(2)} USD
+                        </td>
                         <td className="py-3.5 px-4">
-                          <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
-                            p.status === 'active'
-                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                              : 'bg-amber-50 text-amber-800 border-amber-200'
-                          }`}>
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                              p.status === 'active'
+                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                            }`}
+                          >
                             {p.status}
                           </span>
                         </td>
@@ -2068,7 +2380,8 @@ export function AdminProductsPage() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white border border-slate-200/80 rounded-2xl text-xs text-slate-600 mt-4 shadow-2xs">
               <span className="font-medium">
                 Showing {Math.min((currentPage - 1) * itemsPerPage + 1, filteredProducts.length)} to{' '}
-                {Math.min(currentPage * itemsPerPage, filteredProducts.length)} of {filteredProducts.length} garments
+                {Math.min(currentPage * itemsPerPage, filteredProducts.length)} of{' '}
+                {filteredProducts.length} garments
               </span>
               <Pagination
                 currentPage={currentPage}
@@ -2151,10 +2464,20 @@ export function AdminProductsPage() {
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
-                <Button type="button" variant="ghost" size="sm" onClick={() => setShowSectionModal(false)}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowSectionModal(false)}
+                >
                   Cancel
                 </Button>
-                <Button type="submit" variant="gold" size="sm" leftIcon={<Save className="w-4 h-4" />}>
+                <Button
+                  type="submit"
+                  variant="gold"
+                  size="sm"
+                  leftIcon={<Save className="w-4 h-4" />}
+                >
                   {editingSection ? 'Update Section' : 'Create Section'}
                 </Button>
               </div>

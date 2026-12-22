@@ -4,7 +4,7 @@ import { Types } from 'mongoose';
 export class CartRepository {
   async getCartByOwner(userId?: string, sessionId?: string): Promise<ICartDocument | null> {
     if (userId && Types.ObjectId.isValid(userId)) {
-      let userCart = await CartModel.findOne({ userId: new Types.ObjectId(userId) })
+      const userCart = await CartModel.findOne({ userId: new Types.ObjectId(userId) })
         .populate('items.productId')
         .exec();
 

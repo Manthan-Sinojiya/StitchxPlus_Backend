@@ -77,7 +77,14 @@ export function Modal({ isOpen, onClose, title, children, footer, maxWidth = 'md
       >
         {/* Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4.5 border-b border-slate-100 bg-slate-50/60">
-          {title && <h3 id="modal-title" className="text-base sm:text-lg font-bold text-slate-950 font-serif">{title}</h3>}
+          {title && (
+            <h3
+              id="modal-title"
+              className="text-base sm:text-lg font-bold text-slate-950 font-serif"
+            >
+              {title}
+            </h3>
+          )}
           <button
             onClick={onClose}
             className="text-slate-400 hover:text-slate-900 p-1.5 rounded-full hover:bg-slate-200/70 transition-colors ml-auto cursor-pointer"
@@ -88,7 +95,9 @@ export function Modal({ isOpen, onClose, title, children, footer, maxWidth = 'md
         </div>
 
         {/* Content Body */}
-        <div className="px-4 sm:px-6 py-4 sm:py-5 max-h-[80vh] sm:max-h-[75vh] overflow-y-auto">{children}</div>
+        <div className="px-4 sm:px-6 py-4 sm:py-5 max-h-[80vh] sm:max-h-[75vh] overflow-y-auto">
+          {children}
+        </div>
 
         {/* Footer */}
         {footer && (
@@ -100,4 +109,3 @@ export function Modal({ isOpen, onClose, title, children, footer, maxWidth = 'md
     </div>
   );
 }
-

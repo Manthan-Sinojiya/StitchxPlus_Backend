@@ -11,7 +11,22 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, helperText, error, startIcon, endIcon, id, numericOnly, onKeyDown, onInput, ...props }, ref) => {
+  (
+    {
+      className,
+      label,
+      helperText,
+      error,
+      startIcon,
+      endIcon,
+      id,
+      numericOnly,
+      onKeyDown,
+      onInput,
+      ...props
+    },
+    ref,
+  ) => {
     const generatedId = React.useId();
     const inputId = id || generatedId;
 
@@ -22,7 +37,18 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         if (
           e.ctrlKey ||
           e.metaKey ||
-          ['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', 'Home', 'End'].includes(e.key)
+          [
+            'Backspace',
+            'Delete',
+            'Tab',
+            'ArrowLeft',
+            'ArrowRight',
+            'ArrowUp',
+            'ArrowDown',
+            'Enter',
+            'Home',
+            'End',
+          ].includes(e.key)
         ) {
           onKeyDown?.(e);
           return;

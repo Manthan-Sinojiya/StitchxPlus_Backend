@@ -4,13 +4,15 @@ import { Order } from '@stitchx/shared';
 export const orderService = {
   async getUserOrders(): Promise<Order[]> {
     const res = await apiClient.get<Order[]>('/orders/my-orders');
-    if (!res.success || !res.data) throw new Error(res.error?.message || 'Failed to fetch user orders');
+    if (!res.success || !res.data)
+      throw new Error(res.error?.message || 'Failed to fetch user orders');
     return res.data;
   },
 
   async getOrderById(id: string): Promise<Order> {
     const res = await apiClient.get<Order>(`/orders/${id}`);
-    if (!res.success || !res.data) throw new Error(res.error?.message || 'Failed to fetch order details');
+    if (!res.success || !res.data)
+      throw new Error(res.error?.message || 'Failed to fetch order details');
     return res.data;
   },
 
@@ -22,7 +24,8 @@ export const orderService = {
 
   async getOrderInvoice(id: string): Promise<any> {
     const res = await apiClient.get<any>(`/orders/${id}/invoice`);
-    if (!res.success || !res.data) throw new Error(res.error?.message || 'Failed to fetch order invoice');
+    if (!res.success || !res.data)
+      throw new Error(res.error?.message || 'Failed to fetch order invoice');
     return res.data;
   },
 };

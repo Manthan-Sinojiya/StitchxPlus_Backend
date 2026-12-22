@@ -62,7 +62,9 @@ export function Header() {
   const [fabricResults, setFabricResults] = useState<any[]>([]);
   const [colorResults, setColorResults] = useState<any[]>([]);
   const [searching, setSearching] = useState(false);
-  const [activeTab, setActiveTab] = useState<'all' | 'products' | 'categories' | 'fabrics' | 'colors'>('all');
+  const [activeTab, setActiveTab] = useState<
+    'all' | 'products' | 'categories' | 'fabrics' | 'colors'
+  >('all');
 
   const [cmsNavItems, setCmsNavItems] = useState<CMSNavItem[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -75,8 +77,10 @@ export function Header() {
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
-      const insideDesktop = searchContainerRef.current && searchContainerRef.current.contains(target);
-      const insideMobile = mobileSearchContainerRef.current && mobileSearchContainerRef.current.contains(target);
+      const insideDesktop =
+        searchContainerRef.current && searchContainerRef.current.contains(target);
+      const insideMobile =
+        mobileSearchContainerRef.current && mobileSearchContainerRef.current.contains(target);
       if (!insideDesktop && !insideMobile) {
         setIsSearchFocused(false);
       }
@@ -97,16 +101,14 @@ export function Header() {
     }
 
     const matchedCats = categories.filter(
-      (c: any) => c.name?.toLowerCase().includes(q) || c.slug?.toLowerCase().includes(q)
+      (c: any) => c.name?.toLowerCase().includes(q) || c.slug?.toLowerCase().includes(q),
     );
 
     const matchedFabrics = KNOWN_FABRICS.filter(
-      (f) => f.name.toLowerCase().includes(q) || f.composition.toLowerCase().includes(q)
+      (f) => f.name.toLowerCase().includes(q) || f.composition.toLowerCase().includes(q),
     );
 
-    const matchedColors = KNOWN_COLORS.filter(
-      (c) => c.name.toLowerCase().includes(q)
-    );
+    const matchedColors = KNOWN_COLORS.filter((c) => c.name.toLowerCase().includes(q));
 
     setCategoryResults(matchedCats);
     setFabricResults(matchedFabrics);
@@ -119,10 +121,10 @@ export function Header() {
         const list = Array.isArray(res.data?.products)
           ? res.data.products
           : Array.isArray(res.data)
-          ? res.data
-          : Array.isArray(res)
-          ? (res as any)
-          : [];
+            ? res.data
+            : Array.isArray(res)
+              ? (res as any)
+              : [];
         setProductResults(list);
       } catch (_err) {
         setProductResults([]);
@@ -145,7 +147,7 @@ export function Header() {
     try {
       const [items, catRes, annData] = await Promise.all([
         contentService.getNavContent().catch(() => []),
-        categoryService.getCategories().catch(() => ({ data: [] } as any)),
+        categoryService.getCategories().catch(() => ({ data: [] }) as any),
         contentService.getAnnouncementContent().catch(() => null),
       ]);
 
@@ -232,17 +234,22 @@ export function Header() {
 
   // Build dynamic department & category navigation structure from DB
   const departments = categories.filter(
-    (c: any) => (c.isTopLevel || c.type === 'department' || !c.parentCategory) && c.isActive !== false
+    (c: any) =>
+      (c.isTopLevel || c.type === 'department' || !c.parentCategory) && c.isActive !== false,
   );
   const subCategories = categories.filter(
-    (c: any) => (!c.isTopLevel && c.type !== 'department' && !!c.parentCategory) && c.isActive !== false
+    (c: any) =>
+      !c.isTopLevel && c.type !== 'department' && !!c.parentCategory && c.isActive !== false,
   );
 
   const departmentNavItems = departments.map((dept) => {
     const deptId = dept.id || (dept as any)._id;
     const children = subCategories
       .filter((c: any) => {
-        const parentId = typeof c.parentCategory === 'object' ? (c.parentCategory?.id || (c.parentCategory as any)?._id) : c.parentCategory;
+        const parentId =
+          typeof c.parentCategory === 'object'
+            ? c.parentCategory?.id || (c.parentCategory as any)?._id
+            : c.parentCategory;
         return parentId === deptId;
       })
       .map((c) => ({
@@ -277,9 +284,12 @@ export function Header() {
         item.label.toLowerCase().includes('category');
 
       if (isCollectionsLink && (!item.children || item.children.length === 0)) {
-        const dynamicChildren = departmentNavItems.length > 0
-          ? departmentNavItems.flatMap(d => d.children || [{ id: d.id, label: d.label, link: d.link }])
-          : categorySubItems;
+        const dynamicChildren =
+          departmentNavItems.length > 0
+            ? departmentNavItems.flatMap(
+                (d) => d.children || [{ id: d.id, label: d.label, link: d.link }],
+              )
+            : categorySubItems;
 
         if (dynamicChildren.length > 0) {
           return {
@@ -445,7 +455,9 @@ export function Header() {
                       <h5 className="text-xs font-bold text-slate-900 group-hover:text-amber-800 transition-colors">
                         {fab.name}
                       </h5>
-                      <span className="text-[10px] text-slate-500 font-medium">{fab.composition} • {fab.origin}</span>
+                      <span className="text-[10px] text-slate-500 font-medium">
+                        {fab.composition} • {fab.origin}
+                      </span>
                     </div>
                     <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full shrink-0">
                       Fabric →
@@ -493,8 +505,14 @@ export function Header() {
                 {productResults.map((prod) => {
                   const prodId = prod._id || prod.id;
                   const prodSlug = prod.slug || prodId;
-                  const imgUrl = (Array.isArray(prod.images) ? (typeof prod.images[0] === 'string' ? prod.images[0] : prod.images[0]?.url) : null) || '/images/hero/suit1.jpg';
-                  const catName = typeof prod.category === 'object' ? prod.category?.name : prod.category;
+                  const imgUrl =
+                    (Array.isArray(prod.images)
+                      ? typeof prod.images[0] === 'string'
+                        ? prod.images[0]
+                        : prod.images[0]?.url
+                      : null) || '/images/hero/suit1.jpg';
+                  const catName =
+                    typeof prod.category === 'object' ? prod.category?.name : prod.category;
 
                   return (
                     <Link
@@ -550,28 +568,37 @@ export function Header() {
       ) : (
         <div className="py-2 text-[11px] text-slate-500 font-medium px-1 space-y-3">
           <div className="space-y-1.5">
-            <span className="text-slate-400 font-semibold block text-[10px] uppercase tracking-wider font-mono">Popular Categories:</span>
+            <span className="text-slate-400 font-semibold block text-[10px] uppercase tracking-wider font-mono">
+              Popular Categories:
+            </span>
             <div className="flex flex-wrap gap-1.5">
-              {(categories.length > 0 ? categories : [
-                { name: 'Bespoke Suits', slug: 'bespoke-suits' },
-                { name: 'Tuxedos & Formal', slug: 'tuxedos-formal' },
-                { name: 'Blazers & Jackets', slug: 'blazers-jackets' },
-                { name: 'Dress Shirts', slug: 'dress-shirts' },
-              ]).slice(0, 4).map((cat: any) => (
-                <button
-                  key={cat.slug || cat.name}
-                  type="button"
-                  onClick={() => handleCategoryClick(cat.slug)}
-                  className="px-2.5 py-1 bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 font-semibold rounded-lg transition-colors cursor-pointer text-[11px]"
-                >
-                  {cat.name}
-                </button>
-              ))}
+              {(categories.length > 0
+                ? categories
+                : [
+                    { name: 'Bespoke Suits', slug: 'bespoke-suits' },
+                    { name: 'Tuxedos & Formal', slug: 'tuxedos-formal' },
+                    { name: 'Blazers & Jackets', slug: 'blazers-jackets' },
+                    { name: 'Dress Shirts', slug: 'dress-shirts' },
+                  ]
+              )
+                .slice(0, 4)
+                .map((cat: any) => (
+                  <button
+                    key={cat.slug || cat.name}
+                    type="button"
+                    onClick={() => handleCategoryClick(cat.slug)}
+                    className="px-2.5 py-1 bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 font-semibold rounded-lg transition-colors cursor-pointer text-[11px]"
+                  >
+                    {cat.name}
+                  </button>
+                ))}
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-slate-400 font-semibold block text-[10px] uppercase tracking-wider font-mono">Luxury Fabrics & Colors:</span>
+            <span className="text-slate-400 font-semibold block text-[10px] uppercase tracking-wider font-mono">
+              Luxury Fabrics & Colors:
+            </span>
             <div className="flex flex-wrap gap-1.5">
               {['Italian Wool', 'Silk Satin', 'Cashmere', 'Navy Blue', 'Emerald'].map((tag) => (
                 <button
@@ -600,7 +627,10 @@ export function Header() {
         <div className="bg-cream-100 border-b border-charcoal-200/50 text-charcoal-800 text-xs py-2 px-4 text-center font-medium tracking-wider uppercase flex items-center justify-center gap-2">
           <Sparkles className="w-3.5 h-3.5 text-bronze-600 animate-pulse" />
           {announcement.link ? (
-            <Link to={announcement.link} className="hover:text-bronze-600 hover:underline flex items-center gap-1 transition-colors">
+            <Link
+              to={announcement.link}
+              className="hover:text-bronze-600 hover:underline flex items-center gap-1 transition-colors"
+            >
               <span>{announcement.text}</span>
             </Link>
           ) : (
@@ -716,8 +746,8 @@ export function Header() {
                                             sub.badge.toLowerCase().includes('hot')
                                               ? 'bg-rose-50 text-rose-600 border-rose-200'
                                               : sub.badge.toLowerCase().includes('new')
-                                              ? 'bg-purple-50 text-purple-600 border-purple-200'
-                                              : 'bg-amber-50 text-amber-700 border-amber-200'
+                                                ? 'bg-purple-50 text-purple-600 border-purple-200'
+                                                : 'bg-amber-50 text-amber-700 border-amber-200'
                                           }`}
                                         >
                                           {sub.badge}
@@ -779,7 +809,10 @@ export function Header() {
         </nav>
 
         {/* IN-BUILT INLINE SEARCH BAR IN NAVBAR WITH AUTOCOMPLETE POPOVER */}
-        <div ref={searchContainerRef} className="hidden sm:block flex-1 max-w-xs md:max-w-sm lg:max-w-md 3xl:max-w-lg relative">
+        <div
+          ref={searchContainerRef}
+          className="hidden sm:block flex-1 max-w-xs md:max-w-sm lg:max-w-md 3xl:max-w-lg relative"
+        >
           <form onSubmit={handleSearchSubmit} className="relative flex items-center w-full">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-charcoal-400 pointer-events-none" />
             <input
@@ -823,7 +856,9 @@ export function Header() {
           {/* Wishlist Trigger (Hidden for Admin users) */}
           {user?.role !== 'ADMIN' && (
             <Link
-              to={isAuthenticated ? "/account?tab=wishlist" : "/login?redirect=/account?tab=wishlist"}
+              to={
+                isAuthenticated ? '/account?tab=wishlist' : '/login?redirect=/account?tab=wishlist'
+              }
               className="p-2.5 bg-cream-50 hover:bg-cream-100 text-charcoal-700 hover:text-charcoal-950 rounded-xl border border-charcoal-200 transition-all flex items-center gap-1.5"
               title="Saved Wishlist"
               aria-label="Wishlist"
@@ -871,7 +906,9 @@ export function Header() {
                   className="flex items-center gap-2 p-2 px-3 text-charcoal-800 hover:text-charcoal-950 bg-cream-50 hover:bg-cream-100 rounded-xl border border-charcoal-200 transition-all text-xs font-semibold"
                 >
                   <UserIcon className="w-4 h-4 text-bronze-600" />
-                  <span className="hidden sm:inline max-w-[100px] truncate">{user?.name.split(' ')[0]}</span>
+                  <span className="hidden sm:inline max-w-[100px] truncate">
+                    {user?.name.split(' ')[0]}
+                  </span>
                 </Link>
               )}
               <button
@@ -1040,7 +1077,11 @@ export function Header() {
             {user?.role !== 'ADMIN' && (
               <>
                 <Link
-                  to={isAuthenticated ? "/account?tab=wishlist" : "/login?redirect=/account?tab=wishlist"}
+                  to={
+                    isAuthenticated
+                      ? '/account?tab=wishlist'
+                      : '/login?redirect=/account?tab=wishlist'
+                  }
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="px-4 py-3 rounded-xl hover:bg-cream-100 font-semibold text-charcoal-900 text-base flex items-center justify-between w-full text-left"
                 >

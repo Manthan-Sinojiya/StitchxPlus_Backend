@@ -3,7 +3,7 @@ import { useAuthStore } from '../store/useAuthStore';
 import { CustomSection, HomeLayoutSection } from '@stitchx/shared';
 
 /** Returns true only if the current session holds a valid access token. */
-const isAdminAuthed = (): boolean => !!(useAuthStore.getState().accessToken);
+const isAdminAuthed = (): boolean => !!useAuthStore.getState().accessToken;
 
 export interface CMSHeroSlide {
   id?: string;
@@ -67,7 +67,8 @@ export const DEFAULT_CURATED_COLLECTION: CMSCuratedCollectionSection = {
       title: 'Fresh Seasonal Designs',
       description:
         'A carefully curated selection of timeless essentials designed for effortless daily styling, a refined look that seamlessly adapts to your everyday lifestyle.',
-      image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80',
+      image:
+        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80',
       link: '/collections?category=new',
     },
     {
@@ -75,7 +76,8 @@ export const DEFAULT_CURATED_COLLECTION: CMSCuratedCollectionSection = {
       title: 'Sparkling Diamond Favorites',
       description:
         'Handcrafted luxury pieces with brilliant detailing, bringing a touch of sparkle and opulent craftsmanship to your wardrobe.',
-      image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80',
+      image:
+        'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80',
       link: '/collections?category=suits',
     },
     {
@@ -83,7 +85,8 @@ export const DEFAULT_CURATED_COLLECTION: CMSCuratedCollectionSection = {
       title: 'Bold Designs That Elevate Looks',
       description:
         'Contemporary silhouettes and tailored cuts crafted from premier Italian wool, engineered to make a bold statement at every occasion.',
-      image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
+      image:
+        'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
       link: '/collections?category=blazers',
     },
     {
@@ -91,7 +94,8 @@ export const DEFAULT_CURATED_COLLECTION: CMSCuratedCollectionSection = {
       title: 'Responsibly Made Conscious Fashion',
       description:
         'Sustainably sourced fabrics woven by heritage mills in Biella & Como, crafted with zero compromise on luxury or sustainability.',
-      image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=80',
+      image:
+        'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&q=80',
       link: '/collections?category=tuxedos',
     },
   ],
@@ -194,7 +198,8 @@ export const DEFAULT_SIZE_GUIDE_DATA: CMSSizeGuideData = {
       slug: 'suits',
       name: 'Suits & Blazers',
       description: 'Standard sizing for Italian Wool Jackets, Tuxedos, and Blazers.',
-      bannerImage: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1000&q=80',
+      bannerImage:
+        'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1000&q=80',
       columns: [
         { key: 'size', label: 'Standard Size' },
         { key: 'chest', label: 'Chest Circumference' },
@@ -216,29 +221,36 @@ export const DEFAULT_SIZE_GUIDE_DATA: CMSSizeGuideData = {
           id: 'm-chest',
           key: 'chest',
           label: 'Chest Size & Circumference',
-          description: 'Measure around the fullest part of your chest, keeping tape parallel to ground under the armpits.',
-          image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
+          description:
+            'Measure around the fullest part of your chest, keeping tape parallel to ground under the armpits.',
+          image:
+            'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
         },
         {
           id: 'm-shoulder',
           key: 'shoulder',
           label: 'Shoulder Width',
-          description: 'Measure from one shoulder point straight across the upper back bone to the opposite shoulder point.',
-          image: 'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=600&q=80',
+          description:
+            'Measure from one shoulder point straight across the upper back bone to the opposite shoulder point.',
+          image:
+            'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=600&q=80',
         },
         {
           id: 'm-waist',
           key: 'waist',
           label: 'Natural Waist Size',
-          description: 'Measure around the waistline where you naturally wear trousers (typically at navel level).',
-          image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
+          description:
+            'Measure around the waistline where you naturally wear trousers (typically at navel level).',
+          image:
+            'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
         },
         {
           id: 'm-sleeve',
           key: 'sleeve',
           label: 'Sleeve Length',
           description: 'From shoulder seam down along the outer arm to your wrist bone.',
-          image: 'https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=600&q=80',
+          image:
+            'https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=600&q=80',
         },
       ],
     },
@@ -247,7 +259,8 @@ export const DEFAULT_SIZE_GUIDE_DATA: CMSSizeGuideData = {
       slug: 'shirts',
       name: 'Dress Shirts',
       description: 'Size chart for Egyptian Cotton & Formal Shirts.',
-      bannerImage: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1000&q=80',
+      bannerImage:
+        'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1000&q=80',
       columns: [
         { key: 'size', label: 'Shirt Size' },
         { key: 'neck', label: 'Collar/Neck' },
@@ -267,15 +280,18 @@ export const DEFAULT_SIZE_GUIDE_DATA: CMSSizeGuideData = {
           id: 'm-neck',
           key: 'neck',
           label: 'Neck & Collar Size',
-          description: 'Measure around the neck base where shirt collar sits, leaving index finger inside tape for comfort.',
-          image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80',
+          description:
+            'Measure around the neck base where shirt collar sits, leaving index finger inside tape for comfort.',
+          image:
+            'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80',
         },
         {
           id: 'm-chest-shirt',
           key: 'chest',
           label: 'Chest Size',
           description: 'Measure under arms around armpits over broad part of chest.',
-          image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
+          image:
+            'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
         },
       ],
     },
@@ -284,7 +300,8 @@ export const DEFAULT_SIZE_GUIDE_DATA: CMSSizeGuideData = {
       slug: 'trousers',
       name: 'Trousers & Slacks',
       description: 'Dimensions for tailored suit trousers and formal slacks.',
-      bannerImage: 'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?auto=format&fit=crop&w=1000&q=80',
+      bannerImage:
+        'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?auto=format&fit=crop&w=1000&q=80',
       columns: [
         { key: 'size', label: 'Waist Size' },
         { key: 'waist', label: 'Natural Waist' },
@@ -306,14 +323,17 @@ export const DEFAULT_SIZE_GUIDE_DATA: CMSSizeGuideData = {
           key: 'waist',
           label: 'Trouser Waist',
           description: 'Wrap measuring tape around natural waistline where trouser waistband sits.',
-          image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
+          image:
+            'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
         },
         {
           id: 'm-inseam',
           key: 'inseam',
           label: 'Inseam Length',
-          description: 'Measure along the inner leg seam from crotch down to desired shoe drop line.',
-          image: 'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?auto=format&fit=crop&w=600&q=80',
+          description:
+            'Measure along the inner leg seam from crotch down to desired shoe drop line.',
+          image:
+            'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?auto=format&fit=crop&w=600&q=80',
         },
       ],
     },
@@ -338,25 +358,29 @@ export const DEFAULT_FAQ_ITEMS: CMSFAQItem[] = [
   {
     id: 'faq-1',
     question: 'How accurate is the digital pattern measurement system?',
-    answer: 'Our digital fit algorithm asks 6 key physical metrics and calculates over 30 micro-body variables with 99.4% tailor accuracy.',
+    answer:
+      'Our digital fit algorithm asks 6 key physical metrics and calculates over 30 micro-body variables with 99.4% tailor accuracy.',
     sortOrder: 1,
   },
   {
     id: 'faq-2',
     question: 'How long does bespoke tailoring and delivery take?',
-    answer: 'Standard bespoke tailoring takes 2-3 weeks from digital order confirmation to your doorstep. Expedited 10-day atelier rush delivery is available.',
+    answer:
+      'Standard bespoke tailoring takes 2-3 weeks from digital order confirmation to your doorstep. Expedited 10-day atelier rush delivery is available.',
     sortOrder: 2,
   },
   {
     id: 'faq-3',
     question: 'What fabrics do you source?',
-    answer: 'We exclusively partner with heritage mills in Biella and Como, Italy including Loro Piana, Vitale Barberis Canonico, and Dormeuil.',
+    answer:
+      'We exclusively partner with heritage mills in Biella and Como, Italy including Loro Piana, Vitale Barberis Canonico, and Dormeuil.',
     sortOrder: 3,
   },
   {
     id: 'faq-4',
     question: 'What if my suit needs minor adjustments?',
-    answer: 'We cover up to $75 in local tailoring credits or provide a complete free remake if your garment falls outside our Fit Guarantee.',
+    answer:
+      'We cover up to $75 in local tailoring credits or provide a complete free remake if your garment falls outside our Fit Guarantee.',
     sortOrder: 4,
   },
 ];
@@ -366,35 +390,138 @@ export const DEFAULT_TESTIMONIALS: CMSTestimonial[] = [
     id: 't-1',
     author: 'Alexander V.',
     role: 'Managing Partner, Financial Advisory',
-    quote: 'The digital fit algorithm was impeccably accurate. The Italian wool double-breasted suit fits better than my $4,000 Savile Row custom suit.',
+    quote:
+      'The digital fit algorithm was impeccably accurate. The Italian wool double-breasted suit fits better than my $4,000 Savile Row custom suit.',
     rating: 5,
   },
   {
     id: 't-2',
     author: 'Julian M.',
     role: 'Architect & Design Principal',
-    quote: 'Unrivaled tailoring precision. The jacket drape, sleeve length, and fabric hand feel are world class. Stitchx Plus is now my exclusive tailor.',
+    quote:
+      'Unrivaled tailoring precision. The jacket drape, sleeve length, and fabric hand feel are world class. Stitchx Plus is now my exclusive tailor.',
     rating: 5,
   },
 ];
 
 export const DEFAULT_CUSTOM_SECTIONS: CustomSection[] = [
-  { id: 'sec-new', name: 'New Arrivals', code: 'new', badgeText: 'New', isBuiltin: true, isActive: true, sortOrder: 1 },
-  { id: 'sec-bestsellers', name: 'Best Sellers', code: 'bestsellers', badgeText: 'Top Choice', isBuiltin: true, isActive: true, sortOrder: 2 },
-  { id: 'sec-sale', name: 'On Sale', code: 'sale', badgeText: 'Sale', isBuiltin: true, isActive: true, sortOrder: 3 },
-  { id: 'sec-deals', name: 'Special Deals', code: 'deals', badgeText: 'Special', isBuiltin: true, isActive: true, sortOrder: 4 },
-  { id: 'sec-diwali', name: 'Diwali Sale', code: 'diwali_sale', badgeText: 'Diwali Special', description: 'Festive promotional offers & discounts', badgeColor: 'amber', isBuiltin: false, isActive: true, sortOrder: 5 },
-  { id: 'sec-summer', name: 'Summer Luxury', code: 'summer_luxury', badgeText: 'Summer Edition', description: 'Lightweight linen & silk bespoke suits', badgeColor: 'blue', isBuiltin: false, isActive: true, sortOrder: 6 },
+  {
+    id: 'sec-new',
+    name: 'New Arrivals',
+    code: 'new',
+    badgeText: 'New',
+    isBuiltin: true,
+    isActive: true,
+    sortOrder: 1,
+  },
+  {
+    id: 'sec-bestsellers',
+    name: 'Best Sellers',
+    code: 'bestsellers',
+    badgeText: 'Top Choice',
+    isBuiltin: true,
+    isActive: true,
+    sortOrder: 2,
+  },
+  {
+    id: 'sec-sale',
+    name: 'On Sale',
+    code: 'sale',
+    badgeText: 'Sale',
+    isBuiltin: true,
+    isActive: true,
+    sortOrder: 3,
+  },
+  {
+    id: 'sec-deals',
+    name: 'Special Deals',
+    code: 'deals',
+    badgeText: 'Special',
+    isBuiltin: true,
+    isActive: true,
+    sortOrder: 4,
+  },
+  {
+    id: 'sec-diwali',
+    name: 'Diwali Sale',
+    code: 'diwali_sale',
+    badgeText: 'Diwali Special',
+    description: 'Festive promotional offers & discounts',
+    badgeColor: 'amber',
+    isBuiltin: false,
+    isActive: true,
+    sortOrder: 5,
+  },
+  {
+    id: 'sec-summer',
+    name: 'Summer Luxury',
+    code: 'summer_luxury',
+    badgeText: 'Summer Edition',
+    description: 'Lightweight linen & silk bespoke suits',
+    badgeColor: 'blue',
+    isBuiltin: false,
+    isActive: true,
+    sortOrder: 6,
+  },
 ];
 
 export const DEFAULT_HOME_LAYOUT_SECTIONS: HomeLayoutSection[] = [
-  { id: 'sec_hero', type: 'hero', title: 'Immersive Full-Bleed Hero Slider', subtitle: 'Hero Banner', isActive: true, sortOrder: 1 },
-  { id: 'sec_showcase', type: 'showcase_tabs', title: 'Dynamic Product Showcase Tabs', subtitle: 'New Arrivals, Best Sellers, Custom Sections', isActive: true, sortOrder: 2 },
-  { id: 'sec_categories', type: 'categories', title: 'Signature Menswear Categories', subtitle: 'Curated Apparel Grids', isActive: true, sortOrder: 3 },
-  { id: 'sec_curated', type: 'curated_collections' as any, title: 'Curated Collections For Style', subtitle: 'Interactive Accordion & Dynamic Image Gallery', isActive: true, sortOrder: 4 },
-  { id: 'sec_blog', type: 'blog' as any, title: 'The Atelier Journal', subtitle: 'Published Sartorial Guides & Articles', isActive: true, sortOrder: 5 },
-  { id: 'sec_faq', type: 'faq', title: 'Tailoring Process & FAQ', subtitle: 'Frequently Asked Questions', isActive: true, sortOrder: 6 },
-  { id: 'sec_testimonials', type: 'testimonials', title: 'Words From Our Bespoke Clientele', subtitle: 'Client Reviews', isActive: true, sortOrder: 7 },
+  {
+    id: 'sec_hero',
+    type: 'hero',
+    title: 'Immersive Full-Bleed Hero Slider',
+    subtitle: 'Hero Banner',
+    isActive: true,
+    sortOrder: 1,
+  },
+  {
+    id: 'sec_showcase',
+    type: 'showcase_tabs',
+    title: 'Dynamic Product Showcase Tabs',
+    subtitle: 'New Arrivals, Best Sellers, Custom Sections',
+    isActive: true,
+    sortOrder: 2,
+  },
+  {
+    id: 'sec_categories',
+    type: 'categories',
+    title: 'Signature Menswear Categories',
+    subtitle: 'Curated Apparel Grids',
+    isActive: true,
+    sortOrder: 3,
+  },
+  {
+    id: 'sec_curated',
+    type: 'curated_collections' as any,
+    title: 'Curated Collections For Style',
+    subtitle: 'Interactive Accordion & Dynamic Image Gallery',
+    isActive: true,
+    sortOrder: 4,
+  },
+  {
+    id: 'sec_blog',
+    type: 'blog' as any,
+    title: 'The Atelier Journal',
+    subtitle: 'Published Sartorial Guides & Articles',
+    isActive: true,
+    sortOrder: 5,
+  },
+  {
+    id: 'sec_faq',
+    type: 'faq',
+    title: 'Tailoring Process & FAQ',
+    subtitle: 'Frequently Asked Questions',
+    isActive: true,
+    sortOrder: 6,
+  },
+  {
+    id: 'sec_testimonials',
+    type: 'testimonials',
+    title: 'Words From Our Bespoke Clientele',
+    subtitle: 'Client Reviews',
+    isActive: true,
+    sortOrder: 7,
+  },
 ];
 
 export const contentService = {
@@ -430,21 +557,27 @@ export const contentService = {
       if (res.data?.items && Array.isArray(res.data.items) && res.data.items.length > 0) {
         items = res.data.items;
       }
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     if (items.length === 0) {
       try {
         const block = await contentService.getBlockContent('faq_items');
         if (Array.isArray(block) && block.length > 0) {
           items = block;
         }
-      } catch (_e) {}
+      } catch (_e) {
+        // Fall back to local cache or defaults
+      }
     }
     if (items.length === 0) {
       const saved = localStorage.getItem('stitchx_faq_items');
       if (saved) {
         try {
           items = JSON.parse(saved);
-        } catch (_e) {}
+        } catch (_e) {
+          // Fall back to local cache or defaults
+        }
       }
     }
     if (!items || items.length === 0) {
@@ -459,7 +592,9 @@ export const contentService = {
     localStorage.setItem('stitchx_faq_items', JSON.stringify(ordered));
     try {
       await contentService.updateBlockContent('faq_items', ordered);
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     window.dispatchEvent(new CustomEvent('cms-faq-updated'));
   },
 
@@ -470,13 +605,17 @@ export const contentService = {
       if (Array.isArray(block) && block.length > 0) {
         items = block;
       }
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     if (items.length === 0) {
       const saved = localStorage.getItem('stitchx_testimonials_items');
       if (saved) {
         try {
           items = JSON.parse(saved);
-        } catch (_e) {}
+        } catch (_e) {
+          // Fall back to local cache or defaults
+        }
       }
     }
     if (!items || items.length === 0) {
@@ -490,7 +629,9 @@ export const contentService = {
     localStorage.setItem('stitchx_testimonials_items', JSON.stringify(items));
     try {
       await contentService.updateBlockContent('testimonials_items', items);
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     window.dispatchEvent(new CustomEvent('cms-testimonials-updated'));
   },
 
@@ -509,13 +650,17 @@ export const contentService = {
       if (block && block.title && Array.isArray(block.items)) {
         data = block;
       }
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     if (!data) {
       const saved = localStorage.getItem('stitchx_curated_collections');
       if (saved) {
         try {
           data = JSON.parse(saved);
-        } catch (_e) {}
+        } catch (_e) {
+          // Fall back to local cache or defaults
+        }
       }
     }
     if (!data || !data.items || data.items.length === 0) {
@@ -529,7 +674,9 @@ export const contentService = {
     localStorage.setItem('stitchx_curated_collections', JSON.stringify(data));
     try {
       await contentService.updateBlockContent('curated_collections', data);
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     window.dispatchEvent(new CustomEvent('curated-collections-updated'));
   },
 
@@ -579,13 +726,17 @@ export const contentService = {
       if (Array.isArray(data) && data.length > 0) {
         sections = data;
       }
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     if (sections.length === 0) {
       const saved = localStorage.getItem('stitchx_custom_sections');
       if (saved) {
         try {
           sections = JSON.parse(saved);
-        } catch (_e) {}
+        } catch (_e) {
+          // Fall back to local cache or defaults
+        }
       }
     }
     if (!sections || sections.length === 0) {
@@ -607,7 +758,9 @@ export const contentService = {
     localStorage.setItem('stitchx_custom_sections', JSON.stringify(ordered));
     try {
       await contentService.updateBlockContent('custom_publication_sections', ordered);
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     window.dispatchEvent(new CustomEvent('custom-sections-updated'));
   },
 
@@ -618,13 +771,17 @@ export const contentService = {
       if (Array.isArray(data) && data.length > 0) {
         sections = data;
       }
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     if (sections.length === 0) {
       const saved = localStorage.getItem('stitchx_home_layout_sections');
       if (saved) {
         try {
           sections = JSON.parse(saved);
-        } catch (_e) {}
+        } catch (_e) {
+          // Fall back to local cache or defaults
+        }
       }
     }
     if (!sections || sections.length === 0) {
@@ -655,11 +812,15 @@ export const contentService = {
   },
 
   saveHomeLayout: async (sections: HomeLayoutSection[]): Promise<void> => {
-    const ordered = sections.filter((sec) => sec.type !== 'newsletter').map((sec, idx) => ({ ...sec, sortOrder: idx + 1 }));
+    const ordered = sections
+      .filter((sec) => sec.type !== 'newsletter')
+      .map((sec, idx) => ({ ...sec, sortOrder: idx + 1 }));
     localStorage.setItem('stitchx_home_layout_sections', JSON.stringify(ordered));
     try {
       await contentService.updateBlockContent('home_layout_sections', ordered);
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     window.dispatchEvent(new CustomEvent('home-layout-updated'));
   },
 
@@ -670,13 +831,17 @@ export const contentService = {
       if (block && Array.isArray(block.categories) && block.categories.length > 0) {
         data = block;
       }
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     if (!data) {
       const saved = localStorage.getItem('stitchx_size_guide');
       if (saved) {
         try {
           data = JSON.parse(saved);
-        } catch (_e) {}
+        } catch (_e) {
+          // Fall back to local cache or defaults
+        }
       }
     }
     if (!data || !data.categories || data.categories.length === 0) {
@@ -690,7 +855,9 @@ export const contentService = {
     localStorage.setItem('stitchx_size_guide', JSON.stringify(data));
     try {
       await contentService.updateBlockContent('size_guide', data);
-    } catch (_e) {}
+    } catch (_e) {
+      // Fall back to local cache or defaults
+    }
     window.dispatchEvent(new CustomEvent('cms-size-guide-updated'));
   },
 };

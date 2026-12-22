@@ -9,8 +9,26 @@ router.get('/', BlogController.getBlogs);
 router.get('/:slug', BlogController.getBlogBySlug);
 
 // Protected Admin / Staff routes
-router.post('/', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('blogs'), BlogController.createBlog);
-router.put('/:id', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('blogs'), BlogController.updateBlog);
-router.delete('/:id', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('blogs'), BlogController.deleteBlog);
+router.post(
+  '/',
+  authenticate,
+  authorize('ADMIN', 'STAFF'),
+  requirePermission('blogs'),
+  BlogController.createBlog,
+);
+router.put(
+  '/:id',
+  authenticate,
+  authorize('ADMIN', 'STAFF'),
+  requirePermission('blogs'),
+  BlogController.updateBlog,
+);
+router.delete(
+  '/:id',
+  authenticate,
+  authorize('ADMIN', 'STAFF'),
+  requirePermission('blogs'),
+  BlogController.deleteBlog,
+);
 
 export default router;

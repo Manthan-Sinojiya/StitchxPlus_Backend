@@ -92,13 +92,10 @@ describe('Checkout & Payment Processing Integration Tests', () => {
     const outOfStockSessionId = 'out_of_stock_session_111';
 
     // Add out-of-stock item
-    await request(app)
-      .post('/api/v1/cart/items')
-      .set('X-Session-ID', outOfStockSessionId)
-      .send({
-        productId: outOfStockProductId,
-        quantity: 1,
-      });
+    await request(app).post('/api/v1/cart/items').set('X-Session-ID', outOfStockSessionId).send({
+      productId: outOfStockProductId,
+      quantity: 1,
+    });
 
     const res = await request(app)
       .post('/api/v1/checkout/validate')
@@ -269,6 +266,8 @@ describe('Checkout & Payment Processing Integration Tests', () => {
 
     const order = await OrderModel.findOne({ orderNumber });
     // Event ID is recorded exactly once
-    expect(order?.processedWebhookEvents.filter((id) => id === 'evt_duplicate_id_555').length).toBe(1);
+    expect(order?.processedWebhookEvents.filter((id) => id === 'evt_duplicate_id_555').length).toBe(
+      1,
+    );
   });
 });

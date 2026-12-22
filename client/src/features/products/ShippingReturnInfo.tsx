@@ -22,7 +22,8 @@ export function ShippingReturnInfo({ returnPolicy, guaranteeDetails }: ShippingR
           </p>
           <p>
             If your garment requires minor adjustments upon arrival, we provide up to{' '}
-            <strong>$75 in local tailoring credits</strong> or will recreate your garment from scratch at zero cost to you.
+            <strong>$75 in local tailoring credits</strong> or will recreate your garment from
+            scratch at zero cost to you.
           </p>
         </div>
       ),
@@ -34,7 +35,8 @@ export function ShippingReturnInfo({ returnPolicy, guaranteeDetails }: ShippingR
       content: (
         <div className="space-y-2 text-xs sm:text-sm text-navy-600 leading-relaxed pt-2">
           <p>
-            Custom garments are tailored in 10-14 business days and delivered via DHL Express worldwide tracking.
+            Custom garments are tailored in 10-14 business days and delivered via DHL Express
+            worldwide tracking.
           </p>
           <ul className="list-disc pl-4 space-y-1">
             <li>US & Canada: 2-3 business days express shipping</li>
@@ -56,7 +58,8 @@ export function ShippingReturnInfo({ returnPolicy, guaranteeDetails }: ShippingR
               : 'Unworn, unaltered off-the-rack accessories or standard fitting suits can be returned within 30 days of receipt.'}
           </p>
           <p>
-            We provide pre-paid return shipping labels and full refunds processed within 3 business days of return receipt.
+            We provide pre-paid return shipping labels and full refunds processed within 3 business
+            days of return receipt.
           </p>
         </div>
       ),

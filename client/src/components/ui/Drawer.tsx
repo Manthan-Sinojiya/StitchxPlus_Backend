@@ -95,7 +95,14 @@ export function Drawer({
         {/* Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4.5 border-b border-slate-100 bg-slate-50/60">
           {title ? (
-            <h3 ref={drawerRef} tabIndex={-1} id="drawer-title" className="text-base sm:text-lg font-bold text-slate-950 font-serif outline-none">{title}</h3>
+            <h3
+              ref={drawerRef}
+              tabIndex={-1}
+              id="drawer-title"
+              className="text-base sm:text-lg font-bold text-slate-950 font-serif outline-none"
+            >
+              {title}
+            </h3>
           ) : (
             <div />
           )}
@@ -115,13 +122,24 @@ export function Drawer({
               <span>
                 {amountRemaining > 0 ? (
                   <>
-                    Add <strong className="text-amber-700 font-bold">${amountRemaining.toFixed(2)}</strong> more for <strong className="text-amber-800 font-bold">Complimentary Express Shipping</strong>
+                    Add{' '}
+                    <strong className="text-amber-700 font-bold">
+                      ${amountRemaining.toFixed(2)}
+                    </strong>{' '}
+                    more for{' '}
+                    <strong className="text-amber-800 font-bold">
+                      Complimentary Express Shipping
+                    </strong>
                   </>
                 ) : (
-                  <span className="text-emerald-700 font-bold">🎉 You qualify for Free Express Shipping!</span>
+                  <span className="text-emerald-700 font-bold">
+                    🎉 You qualify for Free Express Shipping!
+                  </span>
                 )}
               </span>
-              <span className="text-[11px] font-mono text-amber-800 font-bold">{progressPercent}%</span>
+              <span className="text-[11px] font-mono text-amber-800 font-bold">
+                {progressPercent}%
+              </span>
             </div>
             <div className="w-full bg-slate-200/80 rounded-full h-2 overflow-hidden">
               <div
@@ -136,9 +154,10 @@ export function Drawer({
         <div className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</div>
 
         {/* Footer */}
-        {footer && <div className="p-4 sm:p-6 border-t border-slate-100 bg-slate-50/40">{footer}</div>}
+        {footer && (
+          <div className="p-4 sm:p-6 border-t border-slate-100 bg-slate-50/40">{footer}</div>
+        )}
       </aside>
     </div>
   );
 }
-

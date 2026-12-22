@@ -23,16 +23,16 @@ export const errorHandler = (
       statusCode === 400
         ? 'BAD_REQUEST'
         : statusCode === 401
-        ? 'UNAUTHORIZED'
-        : statusCode === 403
-        ? 'FORBIDDEN'
-        : statusCode === 404
-        ? 'NOT_FOUND'
-        : statusCode === 409
-        ? 'CONFLICT'
-        : statusCode === 429
-        ? 'TOO_MANY_REQUESTS'
-        : 'API_ERROR';
+          ? 'UNAUTHORIZED'
+          : statusCode === 403
+            ? 'FORBIDDEN'
+            : statusCode === 404
+              ? 'NOT_FOUND'
+              : statusCode === 409
+                ? 'CONFLICT'
+                : statusCode === 429
+                  ? 'TOO_MANY_REQUESTS'
+                  : 'API_ERROR';
   } else if ((err as any).code === 11000) {
     statusCode = 409;
     const field = Object.keys((err as any).keyPattern || {})[0] || 'field';

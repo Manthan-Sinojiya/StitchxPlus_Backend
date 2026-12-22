@@ -14,10 +14,7 @@ async function migrateDepartments() {
 
     // 1. Check if top-level "Men" department exists
     let menDepartment = await CategoryModel.findOne({
-      $or: [
-        { slug: 'men' },
-        { name: /^men$/i, isTopLevel: true },
-      ],
+      $or: [{ slug: 'men' }, { name: /^men$/i, isTopLevel: true }],
     });
 
     if (!menDepartment) {
@@ -46,10 +43,7 @@ async function migrateDepartments() {
     // 2. Find all categories that do NOT have a parentCategory and are not top-level departments
     const orphanCategories = await CategoryModel.find({
       _id: { $ne: menDepartment._id },
-      $or: [
-        { parentCategory: null },
-        { parentCategory: { $exists: false } },
-      ],
+      $or: [{ parentCategory: null }, { parentCategory: { $exists: false } }],
       isTopLevel: { $ne: true },
     });
 

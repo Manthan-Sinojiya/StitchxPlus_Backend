@@ -28,15 +28,10 @@ export const validateRequest = (schema: AnyZodObject) => {
           message: err.message,
         }));
 
-        const primaryMessage = formattedErrors[0]?.message || 'Request data failed schema validation check.';
+        const primaryMessage =
+          formattedErrors[0]?.message || 'Request data failed schema validation check.';
 
-        sendError(
-          res,
-          400,
-          'VALIDATION_ERROR',
-          primaryMessage,
-          formattedErrors,
-        );
+        sendError(res, 400, 'VALIDATION_ERROR', primaryMessage, formattedErrors);
         return;
       }
 

@@ -82,7 +82,11 @@ export function AddressBookSection() {
     e.preventDefault();
     const cleanPhone = (formData.phone || '').replace(/[\s\-()]/g, '');
     if (cleanPhone && !/^[+]?[0-9]{7,15}$/.test(cleanPhone)) {
-      toast('error', 'Invalid Phone Number', 'Phone number must contain only numbers (7 to 15 digits).');
+      toast(
+        'error',
+        'Invalid Phone Number',
+        'Phone number must contain only numbers (7 to 15 digits).',
+      );
       return;
     }
 
@@ -159,7 +163,8 @@ export function AddressBookSection() {
           </div>
           <h4 className="text-base font-bold text-navy-900">No Saved Addresses</h4>
           <p className="text-xs text-navy-600 max-w-sm mx-auto">
-            You have not added any delivery addresses yet. Add your primary residence or office address.
+            You have not added any delivery addresses yet. Add your primary residence or office
+            address.
           </p>
           <Button variant="outline" size="sm" onClick={openAddModal}>
             Add Address Now
@@ -180,9 +185,14 @@ export function AddressBookSection() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-navy-900">{addr.label || 'Address'}</span>
+                    <span className="font-bold text-sm text-navy-900">
+                      {addr.label || 'Address'}
+                    </span>
                     {addr.isDefault && (
-                      <Badge variant="gold" className="text-[10px] uppercase font-bold tracking-wider">
+                      <Badge
+                        variant="gold"
+                        className="text-[10px] uppercase font-bold tracking-wider"
+                      >
                         Default
                       </Badge>
                     )}
@@ -308,7 +318,9 @@ export function AddressBookSection() {
               type="tel"
               numericOnly
               value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/[^0-9+]/g, '') })}
+              onChange={(e) =>
+                setFormData({ ...formData, phone: e.target.value.replace(/[^0-9+]/g, '') })
+              }
               placeholder="+1234567890"
               helperText="Numbers only (7 to 15 digits)"
               required

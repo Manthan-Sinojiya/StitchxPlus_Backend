@@ -21,8 +21,26 @@ router.get('/:id/customization', cacheControl(0), getProductCustomization);
 router.get('/:slug', cacheControl(0), getProductBySlug);
 
 // Admin / Staff with permission routes
-router.post('/', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('products'), createProduct);
-router.patch('/:id', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('products'), updateProduct);
-router.delete('/:id', authenticate, authorize('ADMIN', 'STAFF'), requirePermission('products'), deleteProduct);
+router.post(
+  '/',
+  authenticate,
+  authorize('ADMIN', 'STAFF'),
+  requirePermission('products'),
+  createProduct,
+);
+router.patch(
+  '/:id',
+  authenticate,
+  authorize('ADMIN', 'STAFF'),
+  requirePermission('products'),
+  updateProduct,
+);
+router.delete(
+  '/:id',
+  authenticate,
+  authorize('ADMIN', 'STAFF'),
+  requirePermission('products'),
+  deleteProduct,
+);
 
 export default router;

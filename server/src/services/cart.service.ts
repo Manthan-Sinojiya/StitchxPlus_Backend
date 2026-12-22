@@ -69,7 +69,7 @@ export class CartService {
       } else {
         anyExcludedGst = true;
         taxableItemTotal = Math.round(unitPrice * item.quantity * 100) / 100;
-        gstItemTotal = Math.round((taxableItemTotal * (gstRate / 100)) * 100) / 100;
+        gstItemTotal = Math.round(taxableItemTotal * (gstRate / 100) * 100) / 100;
         itemTotal = Math.round((taxableItemTotal + gstItemTotal) * 100) / 100;
       }
 
@@ -193,7 +193,9 @@ export class CartService {
     const existingIndex = cart.items.findIndex((item: any) => {
       if (item.productId.toString() !== input.productId) return false;
       const colorA = item.selectedColor?.name || '';
-      const colorB = input.selectedColor?.name || (typeof input.selectedColor === 'string' ? input.selectedColor : '');
+      const colorB =
+        input.selectedColor?.name ||
+        (typeof input.selectedColor === 'string' ? input.selectedColor : '');
       if (colorA !== colorB) return false;
       const sizeA = item.selectedSize || '';
       const sizeB = input.selectedSize || '';
@@ -217,7 +219,10 @@ export class CartService {
         productId: product._id,
         quantity,
         priceAtAddition: unitPrice,
-        selectedColor: typeof input.selectedColor === 'string' ? { name: input.selectedColor } : input.selectedColor,
+        selectedColor:
+          typeof input.selectedColor === 'string'
+            ? { name: input.selectedColor }
+            : input.selectedColor,
         selectedSize: input.selectedSize,
         customization: customizationData,
         measurementProfile: input.measurementProfile,
@@ -228,7 +233,12 @@ export class CartService {
     return this.formatAndCalculateCart(updatedCart);
   }
 
-  async updateItem(userId?: string, sessionId?: string, itemId?: string, input?: any): Promise<any> {
+  async updateItem(
+    userId?: string,
+    sessionId?: string,
+    itemId?: string,
+    input?: any,
+  ): Promise<any> {
     if (!itemId) {
       throw new AppError('Cart item ID is required', 400);
     }
@@ -294,7 +304,9 @@ export class CartService {
             product.basePrice || product.price,
           );
           unitPrice = priceCalc.totalPrice;
-        } catch (_err) {}
+        } catch (_err) {
+          // Keep base price if customization pricing fails
+        }
       }
       subtotal += unitPrice * item.quantity;
     }

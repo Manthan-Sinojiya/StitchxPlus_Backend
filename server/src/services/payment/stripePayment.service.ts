@@ -35,10 +35,7 @@ export class StripePaymentService implements IPaymentService {
   /**
    * Cryptographically verifies Stripe Webhook signature (HMAC-SHA256)
    */
-  verifyWebhookSignature(
-    rawBody: string | Buffer,
-    signatureHeader: string,
-  ): WebhookEventResult {
+  verifyWebhookSignature(rawBody: string | Buffer, signatureHeader: string): WebhookEventResult {
     if (!signatureHeader) {
       throw new AppError('Missing Stripe webhook signature header', 400);
     }

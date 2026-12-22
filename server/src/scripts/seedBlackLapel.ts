@@ -58,8 +58,15 @@ async function fetchAllBlackLapelProducts(): Promise<BlackLapelProduct[]> {
 }
 
 function cleanHtmlDescription(html: string): { shortDesc: string; fullDesc: string } {
-  if (!html) return { shortDesc: 'Custom bespoke garment tailored to your exact measurements.', fullDesc: 'Custom bespoke garment tailored to your exact measurements.' };
-  const cleanText = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!html)
+    return {
+      shortDesc: 'Custom bespoke garment tailored to your exact measurements.',
+      fullDesc: 'Custom bespoke garment tailored to your exact measurements.',
+    };
+  const cleanText = html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   const shortDesc = cleanText.length > 160 ? cleanText.substring(0, 157) + '...' : cleanText;
   return { shortDesc, fullDesc: html };
 }
@@ -95,8 +102,22 @@ export async function runBlackLapelSeed() {
     // 1. Admin Users
     const passwordHash = await hashPassword('Password123!');
     await UserModel.create([
-      { name: 'Alexander Vance', email: 'admin@stitchxplus.com', password: passwordHash, role: 'ADMIN', phone: '+1 (212) 555-0199', isVerified: true },
-      { name: 'Henry Cavendish', email: 'henry@stitchx.com', password: passwordHash, role: 'CUSTOMER', phone: '+1 (415) 555-0144', isVerified: true },
+      {
+        name: 'Alexander Vance',
+        email: 'admin@stitchxplus.com',
+        password: passwordHash,
+        role: 'ADMIN',
+        phone: '+1 (212) 555-0199',
+        isVerified: true,
+      },
+      {
+        name: 'Henry Cavendish',
+        email: 'henry@stitchx.com',
+        password: passwordHash,
+        role: 'CUSTOMER',
+        phone: '+1 (415) 555-0144',
+        isVerified: true,
+      },
     ]);
     console.log('✅ Admin: admin@stitchxplus.com / Password123!\n');
 
@@ -106,50 +127,80 @@ export async function runBlackLapelSeed() {
       {
         name: 'Custom Suits',
         slug: 'custom-suits',
-        description: 'Impeccably tailored bespoke two-piece and three-piece custom suits made from premium Italian and British wools.',
+        description:
+          'Impeccably tailored bespoke two-piece and three-piece custom suits made from premium Italian and British wools.',
         image: `${BL_CDN}/SUM101-03HERO-TheFoundationBlackHerringboneSuit_1.avif?v=1786386836`,
-        sortOrder: 1, isActive: true,
-        seo: { metaTitle: 'Custom Suits for Men | Stitchx Plus', metaDescription: 'Design your custom suit with exact measurements, lapels, and linings.' },
+        sortOrder: 1,
+        isActive: true,
+        seo: {
+          metaTitle: 'Custom Suits for Men | Stitchx Plus',
+          metaDescription: 'Design your custom suit with exact measurements, lapels, and linings.',
+        },
       },
       {
         name: 'Custom Blazers & Sport Coats',
         slug: 'custom-blazers',
-        description: 'Tailored sport coats and blazers crafted for effortless versatility, business casual refinement, and weekend elegance.',
+        description:
+          'Tailored sport coats and blazers crafted for effortless versatility, business casual refinement, and weekend elegance.',
         image: `${BL_CDN}/SUM101-01_hero-_The_Foundation_Blue_on_Blue_Windowpane_Suit.avif?v=1786386118`,
-        sortOrder: 2, isActive: true,
-        seo: { metaTitle: 'Custom Blazers & Sport Coats | Stitchx Plus', metaDescription: 'Bespoke blazers designed to fit your posture and lifestyle.' },
+        sortOrder: 2,
+        isActive: true,
+        seo: {
+          metaTitle: 'Custom Blazers & Sport Coats | Stitchx Plus',
+          metaDescription: 'Bespoke blazers designed to fit your posture and lifestyle.',
+        },
       },
       {
         name: 'Tuxedos & Formalwear',
         slug: 'tuxedos',
-        description: 'Black tie attire, dinner jackets, and tuxedos designed for weddings, galas, and life\'s grandest celebrations.',
+        description:
+          "Black tie attire, dinner jackets, and tuxedos designed for weddings, galas, and life's grandest celebrations.",
         image: `${BL_CDN}/VP401-01hero3-TheReserveCharcoalChalkStripeSuit.avif?v=1786489105`,
-        sortOrder: 3, isActive: true,
-        seo: { metaTitle: 'Bespoke Tuxedos & Black Tie Attire | Stitchx Plus', metaDescription: 'Handcrafted tuxedos with satin peak lapels and custom linings.' },
+        sortOrder: 3,
+        isActive: true,
+        seo: {
+          metaTitle: 'Bespoke Tuxedos & Black Tie Attire | Stitchx Plus',
+          metaDescription: 'Handcrafted tuxedos with satin peak lapels and custom linings.',
+        },
       },
       {
         name: 'Custom Dress Shirts',
         slug: 'custom-shirts',
-        description: 'Bespoke dress shirts cut to your exact body measurements in 100% long-staple Egyptian and Italian cottons.',
+        description:
+          'Bespoke dress shirts cut to your exact body measurements in 100% long-staple Egyptian and Italian cottons.',
         image: `${BL_CDN}/SUM101-01_close_3-_The_Foundation_Blue_on_Blue_Windowpane_Suit.avif?v=1786386118`,
-        sortOrder: 4, isActive: true,
-        seo: { metaTitle: 'Custom Dress Shirts | Stitchx Plus', metaDescription: 'Tailored dress shirts with custom collars, cuffs, and monograms.' },
+        sortOrder: 4,
+        isActive: true,
+        seo: {
+          metaTitle: 'Custom Dress Shirts | Stitchx Plus',
+          metaDescription: 'Tailored dress shirts with custom collars, cuffs, and monograms.',
+        },
       },
       {
         name: 'Custom Trousers & Dress Pants',
         slug: 'custom-trousers',
-        description: 'Hand-finished tailored trousers, dress pants, and casual flannels with custom waistbands, pleats, and side adjusters.',
+        description:
+          'Hand-finished tailored trousers, dress pants, and casual flannels with custom waistbands, pleats, and side adjusters.',
         image: `${BL_CDN}/RP401-05hero_1_-TheReserveTanSuit.avif?v=1786494254`,
-        sortOrder: 5, isActive: true,
-        seo: { metaTitle: 'Custom Dress Pants & Trousers | Stitchx Plus', metaDescription: 'Bespoke dress pants cut to your ideal rise and leg drop.' },
+        sortOrder: 5,
+        isActive: true,
+        seo: {
+          metaTitle: 'Custom Dress Pants & Trousers | Stitchx Plus',
+          metaDescription: 'Bespoke dress pants cut to your ideal rise and leg drop.',
+        },
       },
       {
         name: 'Outerwear & Overcoats',
         slug: 'outerwear',
-        description: 'Luxurious wool, cashmere, and trench coats built for warmth, weather protection, and tailored sophistication.',
+        description:
+          'Luxurious wool, cashmere, and trench coats built for warmth, weather protection, and tailored sophistication.',
         image: `${BL_CDN}/RP401-07_HERO_2-_The_Reserve_Hunter_Green_Suit.avif?v=1786493388`,
-        sortOrder: 6, isActive: true,
-        seo: { metaTitle: 'Custom Overcoats & Winter Coats | Stitchx Plus', metaDescription: 'Heavyweight cashmere and wool coats tailored to fit over your suit.' },
+        sortOrder: 6,
+        isActive: true,
+        seo: {
+          metaTitle: 'Custom Overcoats & Winter Coats | Stitchx Plus',
+          metaDescription: 'Heavyweight cashmere and wool coats tailored to fit over your suit.',
+        },
       },
     ]);
     const catMap = new Map<string, string>();
@@ -163,9 +214,14 @@ export async function runBlackLapelSeed() {
         name: 'Vitale Barberis Canonico Super 130s Merino',
         code: 'VBC-130-NAVY',
         composition: '100% Super 130s Australian Merino Wool',
-        weight: 280, weave: 'Twill', origin: 'Biella, Italy',
-        color: 'Navy Blue', pattern: 'Solid Twill', season: 'All-Season',
-        priceAdjustment: 0, priceMultiplier: 1.0,
+        weight: 280,
+        weave: 'Twill',
+        origin: 'Biella, Italy',
+        color: 'Navy Blue',
+        pattern: 'Solid Twill',
+        season: 'All-Season',
+        priceAdjustment: 0,
+        priceMultiplier: 1.0,
         swatchImage: `${BL_CDN}/SUM101-03MACRO-TheFoundationBlackHerringboneSuit.avif?v=1786386836`,
         isAvailable: true,
       },
@@ -173,9 +229,14 @@ export async function runBlackLapelSeed() {
         name: 'Reda 1865 Italian Flannel',
         code: 'REDA-FLN-CHARCOAL',
         composition: '100% Fine Merino Wool Flannel',
-        weight: 320, weave: 'Flannel', origin: 'Biella, Italy',
-        color: 'Charcoal Grey', pattern: 'Mélange Flannel', season: 'Fall/Winter',
-        priceAdjustment: 150, priceMultiplier: 1.15,
+        weight: 320,
+        weave: 'Flannel',
+        origin: 'Biella, Italy',
+        color: 'Charcoal Grey',
+        pattern: 'Mélange Flannel',
+        season: 'Fall/Winter',
+        priceAdjustment: 150,
+        priceMultiplier: 1.15,
         swatchImage: `${BL_CDN}/VP401-01micro-TheReserveCharcoalChalkStripeSuit.avif?v=1786489105`,
         isAvailable: true,
       },
@@ -183,9 +244,14 @@ export async function runBlackLapelSeed() {
         name: 'Super 150s Wool Glen Plaid',
         code: 'S150-GLEN-BLUE',
         composition: '100% Super 150s Merino Wool',
-        weight: 250, weave: 'Glen Plaid', origin: 'Biella, Italy',
-        color: 'Midnight Blue', pattern: 'Glen Plaid', season: 'Spring/Summer',
-        priceAdjustment: 350, priceMultiplier: 1.3,
+        weight: 250,
+        weave: 'Glen Plaid',
+        origin: 'Biella, Italy',
+        color: 'Midnight Blue',
+        pattern: 'Glen Plaid',
+        season: 'Spring/Summer',
+        priceAdjustment: 350,
+        priceMultiplier: 1.3,
         swatchImage: `${BL_CDN}/SUM101-01_macro-_The_Foundation_Blue_on_Blue_Windowpane_Suit.avif?v=1786386118`,
         isAvailable: true,
       },
@@ -193,9 +259,14 @@ export async function runBlackLapelSeed() {
         name: 'Reserve Tan Tropical Wool',
         code: 'RES-TAN-TROP',
         composition: '100% Tropical Wool',
-        weight: 200, weave: 'Plain Weave', origin: 'Italy',
-        color: 'Tan', pattern: 'Solid', season: 'Spring/Summer',
-        priceAdjustment: 100, priceMultiplier: 1.1,
+        weight: 200,
+        weave: 'Plain Weave',
+        origin: 'Italy',
+        color: 'Tan',
+        pattern: 'Solid',
+        season: 'Spring/Summer',
+        priceAdjustment: 100,
+        priceMultiplier: 1.1,
         swatchImage: `${BL_CDN}/RP401-05SWATCH-TheReserveTanSuit.avif?v=1786494254`,
         isAvailable: true,
       },
@@ -203,9 +274,14 @@ export async function runBlackLapelSeed() {
         name: 'Reserve Sharkskin Wool',
         code: 'RES-SHARK-GREY',
         composition: '100% Worsted Wool Sharkskin',
-        weight: 270, weave: 'Sharkskin', origin: 'Italy',
-        color: 'Grey', pattern: 'Sharkskin', season: 'All-Season',
-        priceAdjustment: 200, priceMultiplier: 1.2,
+        weight: 270,
+        weave: 'Sharkskin',
+        origin: 'Italy',
+        color: 'Grey',
+        pattern: 'Sharkskin',
+        season: 'All-Season',
+        priceAdjustment: 200,
+        priceMultiplier: 1.2,
         swatchImage: `${BL_CDN}/SWATCH-TheReserveGraySharkskinSuit.avif?v=1786488654`,
         isAvailable: true,
       },
@@ -213,9 +289,14 @@ export async function runBlackLapelSeed() {
         name: 'Reserve Brick Red Wool Blend',
         code: 'RES-BRICK-RED',
         composition: '100% Wool Blend',
-        weight: 260, weave: 'Twill', origin: 'Italy',
-        color: 'Brick Red', pattern: 'Solid', season: 'Fall/Winter',
-        priceAdjustment: 180, priceMultiplier: 1.18,
+        weight: 260,
+        weave: 'Twill',
+        origin: 'Italy',
+        color: 'Brick Red',
+        pattern: 'Solid',
+        season: 'Fall/Winter',
+        priceAdjustment: 180,
+        priceMultiplier: 1.18,
         swatchImage: `${BL_CDN}/RP401-06SWATCH-TheReserveBrickRedSuit.avif?v=1786493946`,
         isAvailable: true,
       },
@@ -228,7 +309,8 @@ export async function runBlackLapelSeed() {
       {
         group: 'Jacket Lapel Style',
         groupCode: 'lapel',
-        isRequired: true, sortOrder: 1,
+        isRequired: true,
+        sortOrder: 1,
         compatibleProductTypes: ['SUIT', 'BLAZER', 'TUXEDO'],
         isActive: true,
         options: [
@@ -258,7 +340,8 @@ export async function runBlackLapelSeed() {
       {
         group: 'Jacket Closure & Buttons',
         groupCode: 'buttoning',
-        isRequired: true, sortOrder: 2,
+        isRequired: true,
+        sortOrder: 2,
         compatibleProductTypes: ['SUIT', 'BLAZER', 'TUXEDO'],
         isActive: true,
         options: [
@@ -288,7 +371,8 @@ export async function runBlackLapelSeed() {
       {
         group: 'Jacket Vent Style',
         groupCode: 'vents',
-        isRequired: true, sortOrder: 3,
+        isRequired: true,
+        sortOrder: 3,
         compatibleProductTypes: ['SUIT', 'BLAZER', 'TUXEDO'],
         isActive: true,
         options: [
@@ -318,7 +402,8 @@ export async function runBlackLapelSeed() {
       {
         group: 'Jacket Lining Pattern',
         groupCode: 'lining',
-        isRequired: true, sortOrder: 4,
+        isRequired: true,
+        sortOrder: 4,
         compatibleProductTypes: ['SUIT', 'BLAZER', 'TUXEDO'],
         isActive: true,
         options: [
@@ -348,7 +433,8 @@ export async function runBlackLapelSeed() {
       {
         group: 'Trouser Pleat Style',
         groupCode: 'pleats',
-        isRequired: true, sortOrder: 5,
+        isRequired: true,
+        sortOrder: 5,
         compatibleProductTypes: ['SUIT', 'TROUSER'],
         isActive: true,
         options: [
@@ -378,7 +464,8 @@ export async function runBlackLapelSeed() {
       {
         group: 'Monogram & Personalization',
         groupCode: 'monogram',
-        isRequired: false, sortOrder: 6,
+        isRequired: false,
+        sortOrder: 6,
         compatibleProductTypes: ['SUIT', 'BLAZER', 'TUXEDO', 'SHIRT'],
         isActive: true,
         options: [
@@ -429,15 +516,32 @@ export async function runBlackLapelSeed() {
 
       // Category mapping
       let catSlug = 'custom-suits';
-      if (typeLower.includes('blazer') || titleLower.includes('blazer') || titleLower.includes('sport coat')) {
+      if (
+        typeLower.includes('blazer') ||
+        titleLower.includes('blazer') ||
+        titleLower.includes('sport coat')
+      ) {
         catSlug = 'custom-blazers';
-      } else if (typeLower.includes('tuxedo') || titleLower.includes('tuxedo') || titleLower.includes('dinner jacket')) {
+      } else if (
+        typeLower.includes('tuxedo') ||
+        titleLower.includes('tuxedo') ||
+        titleLower.includes('dinner jacket')
+      ) {
         catSlug = 'tuxedos';
       } else if (typeLower.includes('shirt') || titleLower.includes('shirt')) {
         catSlug = 'custom-shirts';
-      } else if (typeLower.includes('pants') || typeLower.includes('trouser') || titleLower.includes('pants') || titleLower.includes('trousers')) {
+      } else if (
+        typeLower.includes('pants') ||
+        typeLower.includes('trouser') ||
+        titleLower.includes('pants') ||
+        titleLower.includes('trousers')
+      ) {
         catSlug = 'custom-trousers';
-      } else if (typeLower.includes('coat') || titleLower.includes('overcoat') || titleLower.includes('trench')) {
+      } else if (
+        typeLower.includes('coat') ||
+        titleLower.includes('overcoat') ||
+        titleLower.includes('trench')
+      ) {
         catSlug = 'outerwear';
       }
       const catId = catMap.get(catSlug) || catMap.get('custom-suits')!;
@@ -447,31 +551,51 @@ export async function runBlackLapelSeed() {
       if (titleLower.includes('flannel') || titleLower.includes('chalk stripe')) fabIdx = 1;
       else if (titleLower.includes('plaid') || titleLower.includes('windowpane')) fabIdx = 2;
       else if (titleLower.includes('tan') || titleLower.includes('linen')) fabIdx = 3;
-      else if (titleLower.includes('grey') || titleLower.includes('gray') || titleLower.includes('sharkskin')) fabIdx = 4;
-      else if (titleLower.includes('red') || titleLower.includes('brick') || titleLower.includes('hunter')) fabIdx = 5;
+      else if (
+        titleLower.includes('grey') ||
+        titleLower.includes('gray') ||
+        titleLower.includes('sharkskin')
+      )
+        fabIdx = 4;
+      else if (
+        titleLower.includes('red') ||
+        titleLower.includes('brick') ||
+        titleLower.includes('hunter')
+      )
+        fabIdx = 5;
       const fabId = createdFabrics[fabIdx]._id.toString();
 
       // Images — use real Black Lapel images only
-      const images = p.images && p.images.length > 0
-        ? p.images.map((img, idx) => ({
-            url: img.src,
-            altText: img.alt || `${p.title} – view ${idx + 1}`,
-            isPrimary: idx === 0,
-          }))
-        : [{
-            url: `${BL_CDN}/SUM101-03HERO-TheFoundationBlackHerringboneSuit_1.avif?v=1786386836`,
-            altText: p.title,
-            isPrimary: true,
-          }];
+      const images =
+        p.images && p.images.length > 0
+          ? p.images.map((img, idx) => ({
+              url: img.src,
+              altText: img.alt || `${p.title} – view ${idx + 1}`,
+              isPrimary: idx === 0,
+            }))
+          : [
+              {
+                url: `${BL_CDN}/SUM101-03HERO-TheFoundationBlackHerringboneSuit_1.avif?v=1786386836`,
+                altText: p.title,
+                isPrimary: true,
+              },
+            ];
 
       const { shortDesc, fullDesc } = cleanHtmlDescription(p.body_html);
 
       // Color extraction
       let colors: string[] = ['Navy', 'Black', 'Charcoal'];
       if (titleLower.includes('black')) colors = ['Black'];
-      else if (titleLower.includes('navy') || titleLower.includes('blue')) colors = ['Navy', 'Blue'];
-      else if (titleLower.includes('grey') || titleLower.includes('gray') || titleLower.includes('charcoal')) colors = ['Charcoal', 'Grey'];
-      else if (titleLower.includes('tan') || titleLower.includes('beige')) colors = ['Tan', 'Beige'];
+      else if (titleLower.includes('navy') || titleLower.includes('blue'))
+        colors = ['Navy', 'Blue'];
+      else if (
+        titleLower.includes('grey') ||
+        titleLower.includes('gray') ||
+        titleLower.includes('charcoal')
+      )
+        colors = ['Charcoal', 'Grey'];
+      else if (titleLower.includes('tan') || titleLower.includes('beige'))
+        colors = ['Tan', 'Beige'];
       else if (titleLower.includes('green')) colors = ['Hunter Green'];
       else if (titleLower.includes('red') || titleLower.includes('brick')) colors = ['Brick Red'];
       else if (titleLower.includes('pink')) colors = ['Pink'];
@@ -480,7 +604,12 @@ export async function runBlackLapelSeed() {
 
       productDocs.push({
         name: p.title,
-        slug: p.handle || p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''),
+        slug:
+          p.handle ||
+          p.title
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)+/g, ''),
         sku: p.variants[0].sku || `BL-${p.id}`,
         category: catId,
         fabricRef: fabId,
@@ -510,8 +639,24 @@ export async function runBlackLapelSeed() {
 
     // 6. Coupons
     await CouponModel.create([
-      { code: 'BLACKLAPEL15', discountType: 'percentage', discountValue: 15, minPurchaseAmount: 500, expiresAt: new Date(Date.now() + 90 * 86400000), isActive: true, usageCount: 42 },
-      { code: 'STITCHX100', discountType: 'fixed', discountValue: 100, minPurchaseAmount: 800, expiresAt: new Date(Date.now() + 60 * 86400000), isActive: true, usageCount: 18 },
+      {
+        code: 'BLACKLAPEL15',
+        discountType: 'percentage',
+        discountValue: 15,
+        minPurchaseAmount: 500,
+        expiresAt: new Date(Date.now() + 90 * 86400000),
+        isActive: true,
+        usageCount: 42,
+      },
+      {
+        code: 'STITCHX100',
+        discountType: 'fixed',
+        discountValue: 100,
+        minPurchaseAmount: 800,
+        expiresAt: new Date(Date.now() + 60 * 86400000),
+        isActive: true,
+        usageCount: 18,
+      },
     ]);
 
     console.log('=============================================================');
@@ -522,7 +667,6 @@ export async function runBlackLapelSeed() {
     console.log(`   Customization Groups: ${createdCustomizations.length}`);
     console.log(`   Products: ${insertedProducts.length}`);
     console.log('=============================================================\n');
-
   } catch (error) {
     console.error('\n❌ Fatal seeding error:', error);
     process.exit(1);

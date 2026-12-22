@@ -4,7 +4,11 @@ import { sendSuccess } from '../utils/response.js';
 
 const categoryService = new CategoryService();
 
-export async function getCategories(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getCategories(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const includeInactive = req.query.includeInactive === 'true';
     const categories = await categoryService.getAllCategories(includeInactive);
@@ -14,7 +18,11 @@ export async function getCategories(req: Request, res: Response, next: NextFunct
   }
 }
 
-export async function getCategoryBySlug(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function getCategoryBySlug(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { slug } = req.params;
     const category = await categoryService.getCategoryBySlug(slug);
@@ -24,7 +32,11 @@ export async function getCategoryBySlug(req: Request, res: Response, next: NextF
   }
 }
 
-export async function createCategory(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function createCategory(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const category = await categoryService.createCategory(req.body);
     sendSuccess(res, category, 'Category created successfully', 201);
@@ -33,7 +45,11 @@ export async function createCategory(req: Request, res: Response, next: NextFunc
   }
 }
 
-export async function updateCategory(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function updateCategory(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { id } = req.params;
     const category = await categoryService.updateCategory(id, req.body);
@@ -43,7 +59,11 @@ export async function updateCategory(req: Request, res: Response, next: NextFunc
   }
 }
 
-export async function deleteCategory(req: Request, res: Response, next: NextFunction): Promise<void> {
+export async function deleteCategory(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const { id } = req.params;
     await categoryService.deleteCategory(id);

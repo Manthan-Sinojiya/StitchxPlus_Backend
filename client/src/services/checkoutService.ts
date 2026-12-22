@@ -8,7 +8,10 @@ import {
 } from '@stitchx/shared';
 
 export const checkoutService = {
-  validateCheckout: async (payload?: { shippingState?: string; customerGstin?: string }): Promise<CheckoutValidateResult> => {
+  validateCheckout: async (payload?: {
+    shippingState?: string;
+    customerGstin?: string;
+  }): Promise<CheckoutValidateResult> => {
     const response = await apiClient.post<CheckoutValidateResult>('/v1/checkout/validate', payload);
     if (!response.success || !response.data) {
       throw new Error(response.error?.message || 'Failed to validate checkout');
@@ -17,7 +20,10 @@ export const checkoutService = {
   },
 
   createPayment: async (input: CreatePaymentInput): Promise<CreatePaymentResult> => {
-    const response = await apiClient.post<CreatePaymentResult>('/v1/checkout/create-payment', input);
+    const response = await apiClient.post<CreatePaymentResult>(
+      '/v1/checkout/create-payment',
+      input,
+    );
     if (!response.success || !response.data) {
       throw new Error(response.error?.message || 'Failed to create payment intent');
     }

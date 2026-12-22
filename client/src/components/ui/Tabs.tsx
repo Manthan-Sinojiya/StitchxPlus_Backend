@@ -38,7 +38,10 @@ export function Tabs({ items, defaultTabId, onChange, className }: TabsProps) {
     <div className={cn('w-full space-y-6', className)}>
       {/* Tab Navigation Headers */}
       <div className="relative w-full border-b border-charcoal-200/80">
-        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth" role="tablist">
+        <div
+          className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth"
+          role="tablist"
+        >
           {items.map((tab) => {
             const isActive = tab.id === activeTabId;
             return (

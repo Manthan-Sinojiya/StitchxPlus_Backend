@@ -12,10 +12,9 @@ export class PaymentController {
   webhook = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const rawBody = (req as any).rawBody || req.body;
-      const signatureHeader =
-        (req.headers['stripe-signature'] ||
-          req.headers['x-signature'] ||
-          req.headers['signature']) as string;
+      const signatureHeader = (req.headers['stripe-signature'] ||
+        req.headers['x-signature'] ||
+        req.headers['signature']) as string;
 
       const result = await this.orderService.processPaymentWebhook(rawBody, signatureHeader);
       sendSuccess(res, result, 'Payment webhook processed successfully');

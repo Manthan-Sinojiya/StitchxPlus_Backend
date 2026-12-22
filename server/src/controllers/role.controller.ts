@@ -28,7 +28,10 @@ export class RoleController {
         throw new AppError('Role name and slug are required', 400);
       }
 
-      const normalizedSlug = slug.toLowerCase().trim().replace(/[^a-z0-9_]/g, '_');
+      const normalizedSlug = slug
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9_]/g, '_');
       const existing = await RoleModel.findOne({ slug: normalizedSlug });
       if (existing) {
         throw new AppError(`A role with slug '${normalizedSlug}' already exists`, 400);
@@ -107,7 +110,11 @@ export class RoleController {
   /**
    * Assign role and custom tab permissions to a user
    */
-  public updateUserRole = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public updateUserRole = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const { id } = req.params;
       const { role, customPermissions } = req.body;

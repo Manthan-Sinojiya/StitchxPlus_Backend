@@ -8,11 +8,7 @@ interface InvoiceModalProps {
   orderIdOrNumber: string;
 }
 
-export const InvoiceModal: React.FC<InvoiceModalProps> = ({
-  isOpen,
-  onClose,
-  orderIdOrNumber,
-}) => {
+export const InvoiceModal: React.FC<InvoiceModalProps> = ({ isOpen, onClose, orderIdOrNumber }) => {
   const [invoice, setInvoice] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,9 +49,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gray-50 print:hidden">
           <div className="flex items-center space-x-2">
             <FileText className="w-5 h-5 text-accent-gold" />
-            <h2 className="text-lg font-serif font-bold text-navy-900">
-              Tax Invoice & Breakdown
-            </h2>
+            <h2 className="text-lg font-serif font-bold text-navy-900">Tax Invoice & Breakdown</h2>
             {invoice?.invoice?.invoiceNumber && (
               <span className="text-xs font-mono bg-gray-200 px-2 py-0.5 rounded text-gray-700">
                 {invoice.invoice.invoiceNumber}
@@ -111,12 +105,22 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
                     {invoice.company?.tagline || 'Bespoke Sartorial & Tailoring House'}
                   </p>
                   <p className="text-xs text-gray-600 mt-2 max-w-sm">
-                    {invoice.company?.street}, {invoice.company?.city}, {invoice.company?.state} - {invoice.company?.pincode}, {invoice.company?.country}
+                    {invoice.company?.street}, {invoice.company?.city}, {invoice.company?.state} -{' '}
+                    {invoice.company?.pincode}, {invoice.company?.country}
                   </p>
                   <div className="text-xs text-gray-700 mt-1.5 space-y-0.5">
-                    <p><span className="font-semibold text-navy-900">GSTIN:</span> {invoice.company?.gstin || '24AAACS1234F1Z5'}</p>
-                    <p><span className="font-semibold text-navy-900">PAN:</span> {invoice.company?.pan || 'AAACS1234F'}</p>
-                    <p><span className="font-semibold text-navy-900">Email:</span> {invoice.company?.email || 'billing@stitchxplus.com'}</p>
+                    <p>
+                      <span className="font-semibold text-navy-900">GSTIN:</span>{' '}
+                      {invoice.company?.gstin || '24AAACS1234F1Z5'}
+                    </p>
+                    <p>
+                      <span className="font-semibold text-navy-900">PAN:</span>{' '}
+                      {invoice.company?.pan || 'AAACS1234F'}
+                    </p>
+                    <p>
+                      <span className="font-semibold text-navy-900">Email:</span>{' '}
+                      {invoice.company?.email || 'billing@stitchxplus.com'}
+                    </p>
                   </div>
                 </div>
 
@@ -126,17 +130,25 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
                   </span>
                   <div className="pt-2">
                     <p className="text-xs text-gray-500 uppercase font-semibold">Invoice No</p>
-                    <p className="text-sm font-mono font-bold text-navy-900">{invoice.invoice?.invoiceNumber}</p>
+                    <p className="text-sm font-mono font-bold text-navy-900">
+                      {invoice.invoice?.invoiceNumber}
+                    </p>
                   </div>
                   <div>
                     <p className="text-xs text-gray-500 uppercase font-semibold">Invoice Date</p>
                     <p className="text-xs text-navy-900">
-                      {new Date(invoice.invoice?.invoiceDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                      {new Date(invoice.invoice?.invoiceDate).toLocaleDateString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
                     </p>
                   </div>
                   <div>
                     <p className="text-xs text-gray-500 uppercase font-semibold">Order Reference</p>
-                    <p className="text-xs font-mono text-navy-900">#{invoice.invoice?.orderNumber}</p>
+                    <p className="text-xs font-mono text-navy-900">
+                      #{invoice.invoice?.orderNumber}
+                    </p>
                   </div>
                   <div>
                     <p className="text-xs text-gray-500 uppercase font-semibold">Payment Status</p>
@@ -157,14 +169,23 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
                   <p className="font-bold text-navy-900 text-sm">{invoice.customer?.name}</p>
                   <p className="text-xs text-gray-600 mt-1">
                     {invoice.customer?.billingAddress?.street}
-                    {invoice.customer?.billingAddress?.apartment && `, ${invoice.customer?.billingAddress?.apartment}`}
+                    {invoice.customer?.billingAddress?.apartment &&
+                      `, ${invoice.customer?.billingAddress?.apartment}`}
                   </p>
                   <p className="text-xs text-gray-600">
-                    {invoice.customer?.billingAddress?.city}, {invoice.customer?.billingAddress?.state} - {invoice.customer?.billingAddress?.zipCode}
+                    {invoice.customer?.billingAddress?.city},{' '}
+                    {invoice.customer?.billingAddress?.state} -{' '}
+                    {invoice.customer?.billingAddress?.zipCode}
                   </p>
-                  <p className="text-xs text-gray-600">{invoice.customer?.billingAddress?.country}</p>
-                  <p className="text-xs text-gray-600 mt-1"><strong>Phone:</strong> {invoice.customer?.phone || 'N/A'}</p>
-                  <p className="text-xs text-gray-600"><strong>Email:</strong> {invoice.customer?.email}</p>
+                  <p className="text-xs text-gray-600">
+                    {invoice.customer?.billingAddress?.country}
+                  </p>
+                  <p className="text-xs text-gray-600 mt-1">
+                    <strong>Phone:</strong> {invoice.customer?.phone || 'N/A'}
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    <strong>Email:</strong> {invoice.customer?.email}
+                  </p>
                   {invoice.customer?.gstin && (
                     <p className="text-xs font-semibold text-navy-900 mt-1 bg-amber-50 px-2 py-0.5 rounded inline-block border border-amber-200">
                       Buyer GSTIN: {invoice.customer.gstin}
@@ -177,18 +198,31 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
                     Shipped To
                   </h3>
                   <p className="font-bold text-navy-900 text-sm">
-                    {invoice.customer?.shippingAddress?.firstName} {invoice.customer?.shippingAddress?.lastName}
+                    {invoice.customer?.shippingAddress?.firstName}{' '}
+                    {invoice.customer?.shippingAddress?.lastName}
                   </p>
                   <p className="text-xs text-gray-600 mt-1">
                     {invoice.customer?.shippingAddress?.street}
-                    {invoice.customer?.shippingAddress?.apartment && `, ${invoice.customer?.shippingAddress?.apartment}`}
+                    {invoice.customer?.shippingAddress?.apartment &&
+                      `, ${invoice.customer?.shippingAddress?.apartment}`}
                   </p>
                   <p className="text-xs text-gray-600">
-                    {invoice.customer?.shippingAddress?.city}, {invoice.customer?.shippingAddress?.state} - {invoice.customer?.shippingAddress?.zipCode}
+                    {invoice.customer?.shippingAddress?.city},{' '}
+                    {invoice.customer?.shippingAddress?.state} -{' '}
+                    {invoice.customer?.shippingAddress?.zipCode}
                   </p>
-                  <p className="text-xs text-gray-600">{invoice.customer?.shippingAddress?.country}</p>
-                  <p className="text-xs text-gray-600 mt-1"><strong>Place of Supply:</strong> {invoice.customer?.shippingAddress?.state}</p>
-                  <p className="text-xs text-gray-600"><strong>Tax Classification:</strong> {invoice.taxType === 'INTRA_STATE' ? 'Intrastate (CGST + SGST)' : 'Interstate (IGST)'}</p>
+                  <p className="text-xs text-gray-600">
+                    {invoice.customer?.shippingAddress?.country}
+                  </p>
+                  <p className="text-xs text-gray-600 mt-1">
+                    <strong>Place of Supply:</strong> {invoice.customer?.shippingAddress?.state}
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    <strong>Tax Classification:</strong>{' '}
+                    {invoice.taxType === 'INTRA_STATE'
+                      ? 'Intrastate (CGST + SGST)'
+                      : 'Interstate (IGST)'}
+                  </p>
                 </div>
               </div>
 
@@ -218,25 +252,43 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
                   <tbody className="divide-y divide-gray-200 bg-white">
                     {invoice.items?.map((item: any) => (
                       <tr key={item.itemNumber} className="hover:bg-gray-50/80 transition-colors">
-                        <td className="p-3 text-center text-gray-400 font-mono">{item.itemNumber}</td>
+                        <td className="p-3 text-center text-gray-400 font-mono">
+                          {item.itemNumber}
+                        </td>
                         <td className="p-3">
                           <p className="font-semibold text-navy-900">{item.name}</p>
-                          {item.details && <p className="text-[11px] text-gray-500 mt-0.5">{item.details}</p>}
+                          {item.details && (
+                            <p className="text-[11px] text-gray-500 mt-0.5">{item.details}</p>
+                          )}
                         </td>
                         <td className="p-3 text-center font-mono text-gray-600">{item.hsnCode}</td>
-                        <td className="p-3 text-center font-semibold text-navy-900">{item.quantity}</td>
-                        <td className="p-3 text-right text-gray-700">₹{item.unitPrice.toFixed(2)}</td>
-                        <td className="p-3 text-right font-medium text-navy-900">₹{item.taxableAmount.toFixed(2)}</td>
+                        <td className="p-3 text-center font-semibold text-navy-900">
+                          {item.quantity}
+                        </td>
+                        <td className="p-3 text-right text-gray-700">
+                          ₹{item.unitPrice.toFixed(2)}
+                        </td>
+                        <td className="p-3 text-right font-medium text-navy-900">
+                          ₹{item.taxableAmount.toFixed(2)}
+                        </td>
                         <td className="p-3 text-center text-gray-600">{item.gstRate}%</td>
                         {invoice.taxType === 'INTRA_STATE' ? (
                           <>
-                            <td className="p-3 text-right text-gray-700">₹{item.cgstAmount.toFixed(2)}</td>
-                            <td className="p-3 text-right text-gray-700">₹{item.sgstAmount.toFixed(2)}</td>
+                            <td className="p-3 text-right text-gray-700">
+                              ₹{item.cgstAmount.toFixed(2)}
+                            </td>
+                            <td className="p-3 text-right text-gray-700">
+                              ₹{item.sgstAmount.toFixed(2)}
+                            </td>
                           </>
                         ) : (
-                          <td className="p-3 text-right text-gray-700">₹{item.igstAmount.toFixed(2)}</td>
+                          <td className="p-3 text-right text-gray-700">
+                            ₹{item.igstAmount.toFixed(2)}
+                          </td>
                         )}
-                        <td className="p-3 text-right font-bold text-navy-900">₹{item.totalAmount.toFixed(2)}</td>
+                        <td className="p-3 text-right font-bold text-navy-900">
+                          ₹{item.totalAmount.toFixed(2)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -250,62 +302,81 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
                     Declarations & Terms:
                   </p>
                   <p>
-                    1. We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.
+                    1. We declare that this invoice shows the actual price of the goods described
+                    and that all particulars are true and correct.
                   </p>
                   <p>
-                    2. Certified that the garments described above are custom tailored to precision specifications.
+                    2. Certified that the garments described above are custom tailored to precision
+                    specifications.
                   </p>
                   <p>
-                    3. Electronic invoice generated under the Central Goods and Services Tax (CGST) Act, 2017.
+                    3. Electronic invoice generated under the Central Goods and Services Tax (CGST)
+                    Act, 2017.
                   </p>
                 </div>
 
                 <div className="w-full sm:w-80 bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-2 text-xs">
                   <div className="flex justify-between text-gray-600">
                     <span>Taxable Amount:</span>
-                    <span className="font-medium font-mono text-navy-900">₹{invoice.summary?.taxableAmount?.toFixed(2)}</span>
+                    <span className="font-medium font-mono text-navy-900">
+                      ₹{invoice.summary?.taxableAmount?.toFixed(2)}
+                    </span>
                   </div>
 
                   {invoice.taxType === 'INTRA_STATE' ? (
                     <>
                       <div className="flex justify-between text-gray-600">
                         <span>CGST Total:</span>
-                        <span className="font-medium font-mono text-navy-900">₹{invoice.summary?.cgstAmount?.toFixed(2)}</span>
+                        <span className="font-medium font-mono text-navy-900">
+                          ₹{invoice.summary?.cgstAmount?.toFixed(2)}
+                        </span>
                       </div>
                       <div className="flex justify-between text-gray-600">
                         <span>SGST Total:</span>
-                        <span className="font-medium font-mono text-navy-900">₹{invoice.summary?.sgstAmount?.toFixed(2)}</span>
+                        <span className="font-medium font-mono text-navy-900">
+                          ₹{invoice.summary?.sgstAmount?.toFixed(2)}
+                        </span>
                       </div>
                     </>
                   ) : (
                     <div className="flex justify-between text-gray-600">
                       <span>IGST Total:</span>
-                      <span className="font-medium font-mono text-navy-900">₹{invoice.summary?.igstAmount?.toFixed(2)}</span>
+                      <span className="font-medium font-mono text-navy-900">
+                        ₹{invoice.summary?.igstAmount?.toFixed(2)}
+                      </span>
                     </div>
                   )}
 
                   <div className="flex justify-between text-gray-600 font-semibold border-t border-gray-200 pt-1.5">
                     <span>Total GST Included:</span>
-                    <span className="font-mono text-navy-900">₹{invoice.summary?.totalGstAmount?.toFixed(2)}</span>
+                    <span className="font-mono text-navy-900">
+                      ₹{invoice.summary?.totalGstAmount?.toFixed(2)}
+                    </span>
                   </div>
 
                   {invoice.summary?.shipping > 0 && (
                     <div className="flex justify-between text-gray-600">
                       <span>Shipping / Logistics:</span>
-                      <span className="font-medium font-mono text-navy-900">₹{invoice.summary?.shipping?.toFixed(2)}</span>
+                      <span className="font-medium font-mono text-navy-900">
+                        ₹{invoice.summary?.shipping?.toFixed(2)}
+                      </span>
                     </div>
                   )}
 
                   {invoice.summary?.discount > 0 && (
                     <div className="flex justify-between text-green-700">
                       <span>Discount Applied:</span>
-                      <span className="font-medium font-mono">-₹{invoice.summary?.discount?.toFixed(2)}</span>
+                      <span className="font-medium font-mono">
+                        -₹{invoice.summary?.discount?.toFixed(2)}
+                      </span>
                     </div>
                   )}
 
                   <div className="flex justify-between text-sm font-bold text-navy-950 border-t-2 border-navy-900 pt-2">
                     <span>Grand Total:</span>
-                    <span className="font-mono text-base text-accent-gold">₹{invoice.summary?.grandTotal?.toFixed(2)}</span>
+                    <span className="font-mono text-base text-accent-gold">
+                      ₹{invoice.summary?.grandTotal?.toFixed(2)}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -318,9 +389,13 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
                 <div className="text-right">
                   <p className="text-xs font-bold uppercase text-navy-900">For Stitchx Plus LLC</p>
                   <div className="h-10 flex items-center justify-end">
-                    <span className="font-serif italic text-accent-gold text-lg tracking-wider">Stitchx Plus</span>
+                    <span className="font-serif italic text-accent-gold text-lg tracking-wider">
+                      Stitchx Plus
+                    </span>
                   </div>
-                  <p className="text-[10px] text-gray-500 uppercase tracking-widest">Authorized Signatory</p>
+                  <p className="text-[10px] text-gray-500 uppercase tracking-widest">
+                    Authorized Signatory
+                  </p>
                 </div>
               </div>
             </div>

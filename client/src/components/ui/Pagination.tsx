@@ -44,7 +44,10 @@ export function Pagination({ currentPage, totalPages, onPageChange, className }:
       {getPageNumbers().map((page, index) => {
         if (typeof page === 'string') {
           return (
-            <span key={`ellipsis-${index}`} className="px-3 py-1.5 text-slate-400 text-xs font-semibold">
+            <span
+              key={`ellipsis-${index}`}
+              className="px-3 py-1.5 text-slate-400 text-xs font-semibold"
+            >
               ...
             </span>
           );
@@ -78,4 +81,3 @@ export function Pagination({ currentPage, totalPages, onPageChange, className }:
     </nav>
   );
 }
-

@@ -2,9 +2,9 @@ name: Stitchx Plus CI/CD Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, master ]
 
 jobs:
   test-and-build:
@@ -32,24 +32,20 @@ jobs:
 
       - name: Run Client Typecheck & Production Build
         run: |
-          cd client
-          npm install
-          npm run typecheck
-          npm run build
+          npm run typecheck --workspace=client
+          npm run build --workspace=client
 
       - name: Run Server Typecheck & Unit/Integration Tests
         env:
           NODE_ENV: test
           PORT: 5000
           MONGODB_URI: mongodb://localhost:27017/stitchx_test
-          JWT_SECRET: test_jwt_access_secret_32_bytes_long_key_1234
-          REFRESH_TOKEN_SECRET: test_jwt_refresh_secret_32_bytes_long_key_5678
+          JWT_ACCESS_SECRET: test_jwt_access_secret_32_bytes_long_key_1234
+          JWT_REFRESH_SECRET: test_jwt_refresh_secret_32_bytes_long_key_5678
           CLIENT_ORIGIN: http://localhost:5173
         run: |
-          cd server
-          npm install
-          npm run typecheck
-          npm run test
+          npm run typecheck --workspace=server
+          npm run test --workspace=server
 
   deploy:
     name: Production Deployment Trigger

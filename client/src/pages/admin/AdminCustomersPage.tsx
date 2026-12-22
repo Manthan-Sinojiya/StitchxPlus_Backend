@@ -95,7 +95,11 @@ export function AdminCustomersPage() {
         selectedRole,
         selectedCustomPermissions,
       );
-      toast('success', 'Role Updated', `Role for ${roleModalUser.name} updated to ${selectedRole}.`);
+      toast(
+        'success',
+        'Role Updated',
+        `Role for ${roleModalUser.name} updated to ${selectedRole}.`,
+      );
       setRoleModalUser(null);
       fetchCustomers();
     } catch (err: any) {
@@ -110,7 +114,9 @@ export function AdminCustomersPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-serif font-bold text-slate-900">Customer Account Directory</h2>
+          <h2 className="text-2xl font-serif font-bold text-slate-900">
+            Customer Account Directory
+          </h2>
           <p className="text-xs text-slate-500">
             View registered clients, order counts, and lifetime bespoke commission values.
           </p>
@@ -165,17 +171,21 @@ export function AdminCustomersPage() {
                       </td>
                       <td className="py-3.5 px-4 text-slate-700 font-mono">{c.email}</td>
                       <td className="py-3.5 px-4">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          (c.role || '').toUpperCase() === 'ADMIN'
-                            ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                            : (c.role || '').toUpperCase() === 'STAFF'
-                              ? 'bg-blue-50 text-blue-800 border border-blue-200'
-                              : 'bg-slate-100 text-slate-700'
-                        }`}>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                            (c.role || '').toUpperCase() === 'ADMIN'
+                              ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                              : (c.role || '').toUpperCase() === 'STAFF'
+                                ? 'bg-blue-50 text-blue-800 border border-blue-200'
+                                : 'bg-slate-100 text-slate-700'
+                          }`}
+                        >
                           {c.role || 'CUSTOMER'}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 font-bold text-slate-900">{c.orderCount || 0} Orders</td>
+                      <td className="py-3.5 px-4 font-bold text-slate-900">
+                        {c.orderCount || 0} Orders
+                      </td>
                       <td className="py-3.5 px-4 font-bold text-amber-800">
                         ${(c.totalSpent || 0).toFixed(2)} USD
                       </td>
@@ -218,7 +228,8 @@ export function AdminCustomersPage() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white border border-slate-200/80 rounded-2xl text-xs text-slate-600 mt-4 shadow-2xs">
               <span className="font-medium">
                 Showing {Math.min((currentPage - 1) * itemsPerPage + 1, customers.length)} to{' '}
-                {Math.min(currentPage * itemsPerPage, customers.length)} of {customers.length} clients
+                {Math.min(currentPage * itemsPerPage, customers.length)} of {customers.length}{' '}
+                clients
               </span>
               <Pagination
                 currentPage={currentPage}
@@ -246,15 +257,21 @@ export function AdminCustomersPage() {
             {/* Overview */}
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-2 sm:grid-cols-3 gap-4">
               <div>
-                <span className="text-[10px] text-slate-500 font-bold uppercase block">Email Address</span>
-                <span className="font-semibold text-slate-900">{customerDetail?.customer?.email}</span>
+                <span className="text-[10px] text-slate-500 font-bold uppercase block">
+                  Email Address
+                </span>
+                <span className="font-semibold text-slate-900">
+                  {customerDetail?.customer?.email}
+                </span>
               </div>
               <div>
                 <span className="text-[10px] text-slate-500 font-bold uppercase block">Role</span>
                 <span className="font-bold text-amber-800">{customerDetail?.customer?.role}</span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-bold uppercase block">Total Orders</span>
+                <span className="text-[10px] text-slate-500 font-bold uppercase block">
+                  Total Orders
+                </span>
                 <span className="font-bold text-slate-900">
                   {customerDetail?.orders?.length || 0} Commissions
                 </span>
@@ -280,12 +297,16 @@ export function AdminCustomersPage() {
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
                         {o.status}
                       </span>
-                      <span className="font-bold text-slate-900">${o.totalAmount?.toFixed(2)} USD</span>
+                      <span className="font-bold text-slate-900">
+                        ${o.totalAmount?.toFixed(2)} USD
+                      </span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-slate-400 py-4 text-center">No orders recorded for this client yet.</p>
+                <p className="text-slate-400 py-4 text-center">
+                  No orders recorded for this client yet.
+                </p>
               )}
             </div>
           </div>
@@ -305,7 +326,8 @@ export function AdminCustomersPage() {
             <div>
               <p className="font-semibold">Modify User Role & Tab Authorization</p>
               <p className="text-[11px] text-amber-800 mt-0.5">
-                Grant or restrict admin dashboard tab access for this user. Select a standard role or configure custom tab overrides.
+                Grant or restrict admin dashboard tab access for this user. Select a standard role
+                or configure custom tab overrides.
               </p>
             </div>
           </div>
@@ -341,7 +363,7 @@ export function AdminCustomersPage() {
                 <span className="text-[10px] text-slate-400 font-mono">OPTIONAL OVERRIDES</span>
               </div>
               <p className="text-[11px] text-slate-500">
-                Check specific tabs to grant extra permissions beyond the user's primary role.
+                Check specific tabs to grant extra permissions beyond the user&apos;s primary role.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 max-h-48 overflow-y-auto">
@@ -361,7 +383,9 @@ export function AdminCustomersPage() {
                         checked={isChecked}
                         onChange={() => {
                           if (isChecked) {
-                            setSelectedCustomPermissions(selectedCustomPermissions.filter((k) => k !== perm.key));
+                            setSelectedCustomPermissions(
+                              selectedCustomPermissions.filter((k) => k !== perm.key),
+                            );
                           } else {
                             setSelectedCustomPermissions([...selectedCustomPermissions, perm.key]);
                           }

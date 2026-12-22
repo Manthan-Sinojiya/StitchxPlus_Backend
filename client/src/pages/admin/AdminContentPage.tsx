@@ -62,8 +62,16 @@ export function AdminContentPage() {
 
   // States
   const [navItems, setNavItems] = useState<CMSNavItem[]>([]);
-  const [footerData, setFooterData] = useState<CMSFooterData>({ columns: [], socialLinks: {}, contact: {} });
-  const [announcement, setAnnouncement] = useState<CMSAnnouncement>({ text: '', link: '', isActive: false });
+  const [footerData, setFooterData] = useState<CMSFooterData>({
+    columns: [],
+    socialLinks: {},
+    contact: {},
+  });
+  const [announcement, setAnnouncement] = useState<CMSAnnouncement>({
+    text: '',
+    link: '',
+    isActive: false,
+  });
   const [homeData, setHomeData] = useState<CMSHomeData>({
     hero: { headline: '', subtext: '', ctaText: '', ctaLink: '' },
     newsletter: { headline: '', subtext: '' },
@@ -76,7 +84,9 @@ export function AdminContentPage() {
   // New States for Reorderable Showcase Tabs, Layout, FAQ, Testimonials & Curated Section
   const [showcaseSections, setShowcaseSections] = useState<CustomSection[]>([]);
   const [homeLayoutSections, setHomeLayoutSections] = useState<HomeLayoutSection[]>([]);
-  const [curatedCollection, setCuratedCollection] = useState<CMSCuratedCollectionSection>(DEFAULT_CURATED_COLLECTION);
+  const [curatedCollection, setCuratedCollection] = useState<CMSCuratedCollectionSection>(
+    DEFAULT_CURATED_COLLECTION,
+  );
   const [faqItems, setFaqItems] = useState<CMSFAQItem[]>([]);
   const [testimonialsItems, setTestimonialsItems] = useState<CMSTestimonial[]>([]);
   const [sizeGuideData, setSizeGuideData] = useState<CMSSizeGuideData>(DEFAULT_SIZE_GUIDE_DATA);
@@ -127,8 +137,12 @@ export function AdminContentPage() {
     try {
       const [n, f, a, h, p, prods, secs, layout, curated, faqs, tests, sg] = await Promise.all([
         contentService.getBlockContent('nav').catch(() => []),
-        contentService.getBlockContent('footer').catch(() => ({ columns: [], socialLinks: {}, contact: {} })),
-        contentService.getBlockContent('announcement').catch(() => ({ text: '', link: '', isActive: false })),
+        contentService
+          .getBlockContent('footer')
+          .catch(() => ({ columns: [], socialLinks: {}, contact: {} })),
+        contentService
+          .getBlockContent('announcement')
+          .catch(() => ({ text: '', link: '', isActive: false })),
         contentService.getBlockContent('home').catch(() => ({ hero: {}, newsletter: {} })),
         contentService.getAdminPages().catch(() => []),
         adminService.getProducts({ limit: 1000 }).catch(() => []),
@@ -145,7 +159,7 @@ export function AdminContentPage() {
       setAnnouncement(a || { text: '', link: '', isActive: false });
       setHomeData(h || { hero: { headline: '', subtext: '' } });
       setPages(Array.isArray(p) ? p : []);
-      const fetchedProducts = Array.isArray(prods) ? prods : (prods?.products || prods?.data || []);
+      const fetchedProducts = Array.isArray(prods) ? prods : prods?.products || prods?.data || [];
       setAllProducts(fetchedProducts);
       setShowcaseSections(Array.isArray(secs) ? secs : []);
       setHomeLayoutSections(Array.isArray(layout) ? layout : []);
@@ -257,7 +271,11 @@ export function AdminContentPage() {
   const handleSaveCuratedCollection = async () => {
     try {
       await contentService.saveCuratedCollectionContent(curatedCollection);
-      toast('success', 'Curated Collection Saved', 'Curated section content & images updated live.');
+      toast(
+        'success',
+        'Curated Collection Saved',
+        'Curated section content & images updated live.',
+      );
     } catch (_err) {
       toast('error', 'Save Error', 'Failed to save curated collection content');
     }
@@ -291,7 +309,11 @@ export function AdminContentPage() {
     updated[idx].isActive = updated[idx].isActive === false ? true : false;
     setShowcaseSections(updated);
     await contentService.saveCustomSections(updated);
-    toast('info', 'Status Toggled', `"${updated[idx].name}" is now ${updated[idx].isActive ? 'Visible' : 'Hidden'}.`);
+    toast(
+      'info',
+      'Status Toggled',
+      `"${updated[idx].name}" is now ${updated[idx].isActive ? 'Visible' : 'Hidden'}.`,
+    );
   };
 
   const handleSaveShowcaseSection = async (e: React.FormEvent) => {
@@ -333,7 +355,11 @@ export function AdminContentPage() {
 
     setShowcaseSections(updated);
     await contentService.saveCustomSections(updated);
-    toast('success', 'Section Saved', `Showcase section "${sectionForm.name}" updated successfully.`);
+    toast(
+      'success',
+      'Section Saved',
+      `Showcase section "${sectionForm.name}" updated successfully.`,
+    );
     setIsSectionModalOpen(false);
     setEditingSection(null);
   };
@@ -373,7 +399,11 @@ export function AdminContentPage() {
     updated[idx].isActive = updated[idx].isActive === false ? true : false;
     setHomeLayoutSections(updated);
     await contentService.saveHomeLayout(updated);
-    toast('info', 'Section Visibility', `"${updated[idx].title}" is now ${updated[idx].isActive ? 'Visible' : 'Hidden'} on Homepage.`);
+    toast(
+      'info',
+      'Section Visibility',
+      `"${updated[idx].title}" is now ${updated[idx].isActive ? 'Visible' : 'Hidden'} on Homepage.`,
+    );
   };
 
   const handleSaveLayoutSection = async (e: React.FormEvent) => {
@@ -491,9 +521,7 @@ export function AdminContentPage() {
     updated[navIdx].columns!.push({
       id: `col_${Date.now()}`,
       title: 'NEW HEADING',
-      links: [
-        { id: `sub_${Date.now()}`, label: 'New Link', link: '/collections', badge: 'Trend' },
-      ],
+      links: [{ id: `sub_${Date.now()}`, label: 'New Link', link: '/collections', badge: 'Trend' }],
     });
     setNavItems(updated);
   };
@@ -542,7 +570,10 @@ export function AdminContentPage() {
   const addFooterColumn = () => {
     setFooterData({
       ...footerData,
-      columns: [...(footerData.columns || []), { title: 'New Column', links: [{ text: 'Link 1', url: '/' }] }],
+      columns: [
+        ...(footerData.columns || []),
+        { title: 'New Column', links: [{ text: 'Link 1', url: '/' }] },
+      ],
     });
   };
 
@@ -702,7 +733,8 @@ export function AdminContentPage() {
                       Dynamic Homepage Layout & Section Sequence
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Reorder, toggle visibility, or add custom sections to the live Homepage layout.
+                      Reorder, toggle visibility, or add custom sections to the live Homepage
+                      layout.
                     </p>
                   </div>
                   <Button
@@ -753,7 +785,9 @@ export function AdminContentPage() {
                           >
                             <ArrowUp className="w-4 h-4" />
                           </button>
-                          <span className="text-[11px] font-mono font-bold text-slate-400">#{idx + 1}</span>
+                          <span className="text-[11px] font-mono font-bold text-slate-400">
+                            #{idx + 1}
+                          </span>
                           <button
                             type="button"
                             disabled={idx === homeLayoutSections.length - 1}
@@ -822,7 +856,14 @@ export function AdminContentPage() {
                           <Edit2 className="w-4 h-4" />
                         </button>
 
-                        {!['hero', 'showcase_tabs', 'categories', 'faq', 'testimonials', 'newsletter'].includes(sec.type) && (
+                        {![
+                          'hero',
+                          'showcase_tabs',
+                          'categories',
+                          'faq',
+                          'testimonials',
+                          'newsletter',
+                        ].includes(sec.type) && (
                           <button
                             type="button"
                             onClick={() => handleDeleteLayoutSection(sec.id, sec.title)}
@@ -855,7 +896,8 @@ export function AdminContentPage() {
                       Curated Collections Section Configurator
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Manage section title, subtitle, bottom button, and dynamic items with photo gallery switching on hover/click.
+                      Manage section title, subtitle, bottom button, and dynamic items with photo
+                      gallery switching on hover/click.
                     </p>
                   </div>
                   <Button
@@ -1022,19 +1064,30 @@ export function AdminContentPage() {
                               onChange={(e) => {
                                 const prodId = e.target.value;
                                 if (!prodId) return;
-                                const prod = allProducts.find((p) => (p.id || (p as any)._id) === prodId);
+                                const prod = allProducts.find(
+                                  (p) => (p.id || (p as any)._id) === prodId,
+                                );
                                 if (prod) {
                                   const updated = [...curatedCollection.items];
-                                  const imgUrl = typeof prod.images?.[0] === 'string' ? prod.images[0] : (prod.images?.[0] as any)?.url || '';
+                                  const imgUrl =
+                                    typeof prod.images?.[0] === 'string'
+                                      ? prod.images[0]
+                                      : (prod.images?.[0] as any)?.url || '';
                                   updated[idx] = {
                                     ...updated[idx],
                                     title: prod.name,
-                                    description: prod.description || `Explore our bespoke ${prod.name} crafted for tailored perfection.`,
+                                    description:
+                                      prod.description ||
+                                      `Explore our bespoke ${prod.name} crafted for tailored perfection.`,
                                     image: imgUrl || updated[idx].image,
                                     link: `/collections?category=${(prod.category as any)?.slug || 'all'}`,
                                   };
                                   setCuratedCollection({ ...curatedCollection, items: updated });
-                                  toast('info', 'Autofilled from Product', `Loaded details from "${prod.name}"`);
+                                  toast(
+                                    'info',
+                                    'Autofilled from Product',
+                                    `Loaded details from "${prod.name}"`,
+                                  );
                                 }
                               }}
                               className="text-xs bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-hidden font-medium cursor-pointer w-full sm:w-auto"
@@ -1149,7 +1202,8 @@ export function AdminContentPage() {
                       Product Showcase Tabs Reordering & Category Management
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Reorder tab sequence (New Arrivals, Best Sellers, Diwali Sale, etc.) on the Homepage product showcase.
+                      Reorder tab sequence (New Arrivals, Best Sellers, Diwali Sale, etc.) on the
+                      Homepage product showcase.
                     </p>
                   </div>
                   <Button
@@ -1195,7 +1249,9 @@ export function AdminContentPage() {
                           >
                             <ArrowUp className="w-4 h-4" />
                           </button>
-                          <span className="text-[11px] font-mono font-bold text-slate-400">#{idx + 1}</span>
+                          <span className="text-[11px] font-mono font-bold text-slate-400">
+                            #{idx + 1}
+                          </span>
                           <button
                             type="button"
                             disabled={idx === showcaseSections.length - 1}
@@ -1299,10 +1355,16 @@ export function AdminContentPage() {
                       Header Navigation & Sub-Menu Dropdown Configurator
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Configure top-level menu items and nested sub-menu dropdowns with hover state rendering.
+                      Configure top-level menu items and nested sub-menu dropdowns with hover state
+                      rendering.
                     </p>
                   </div>
-                  <Button variant="gold" size="sm" onClick={handleSaveNav} leftIcon={<Save className="w-4 h-4" />}>
+                  <Button
+                    variant="gold"
+                    size="sm"
+                    onClick={handleSaveNav}
+                    leftIcon={<Save className="w-4 h-4" />}
+                  >
                     Save Navigation
                   </Button>
                 </div>
@@ -1315,7 +1377,9 @@ export function AdminContentPage() {
                     >
                       <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
                         <div className="flex items-center gap-3">
-                          <span className="text-xs font-mono font-bold text-slate-400">#{idx + 1}</span>
+                          <span className="text-xs font-mono font-bold text-slate-400">
+                            #{idx + 1}
+                          </span>
                           <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                             Main Menu Link
                           </span>
@@ -1363,14 +1427,26 @@ export function AdminContentPage() {
                             onChange={(e) => {
                               const updated = [...(navItems || [])];
                               updated[idx].isMegaMenu = e.target.checked;
-                              if (e.target.checked && (!updated[idx].columns || updated[idx].columns!.length === 0)) {
+                              if (
+                                e.target.checked &&
+                                (!updated[idx].columns || updated[idx].columns!.length === 0)
+                              ) {
                                 updated[idx].columns = [
                                   {
                                     id: `col_1`,
                                     title: 'SHOP FEATURE',
                                     links: [
-                                      { id: 'sub_1', label: 'Pagination Link', link: '/collections', badge: 'Trend' },
-                                      { id: 'sub_2', label: 'Filter Sidebar', link: '/collections' },
+                                      {
+                                        id: 'sub_1',
+                                        label: 'Pagination Link',
+                                        link: '/collections',
+                                        badge: 'Trend',
+                                      },
+                                      {
+                                        id: 'sub_2',
+                                        label: 'Filter Sidebar',
+                                        link: '/collections',
+                                      },
                                     ],
                                   },
                                   {
@@ -1393,7 +1469,10 @@ export function AdminContentPage() {
                             }}
                             className="w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500"
                           />
-                          <label htmlFor={`mega_check_${idx}`} className="text-xs font-bold text-slate-800 cursor-pointer">
+                          <label
+                            htmlFor={`mega_check_${idx}`}
+                            className="text-xs font-bold text-slate-800 cursor-pointer"
+                          >
                             Enable Multi-Column Mega Menu
                           </label>
                         </div>
@@ -1432,7 +1511,10 @@ export function AdminContentPage() {
                             </div>
                             <ImageUploader
                               label="Featured Promo Banner Image"
-                              value={{ url: item.megaImage || '', altText: item.megaImageTitle || '' }}
+                              value={{
+                                url: item.megaImage || '',
+                                altText: item.megaImageTitle || '',
+                              }}
                               onChange={({ url }) => {
                                 const updated = [...navItems];
                                 updated[idx].megaImage = url;
@@ -1463,7 +1545,10 @@ export function AdminContentPage() {
                             {item.columns && item.columns.length > 0 ? (
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {item.columns.map((col, cIdx) => (
-                                  <div key={col.id || cIdx} className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-4">
+                                  <div
+                                    key={col.id || cIdx}
+                                    className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-4"
+                                  >
                                     <div className="flex items-center justify-between gap-2">
                                       <Input
                                         label={`Column #${cIdx + 1} Heading Title`}
@@ -1489,7 +1574,7 @@ export function AdminContentPage() {
                                     <div className="space-y-3">
                                       <div className="flex items-center justify-between">
                                         <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wide">
-                                          Sub-Links under "{col.title}"
+                                          Sub-Links under &quot;{col.title}&quot;
                                         </span>
                                         <button
                                           type="button"
@@ -1503,14 +1588,18 @@ export function AdminContentPage() {
                                       {col.links && col.links.length > 0 ? (
                                         <div className="space-y-2">
                                           {col.links.map((sub, lIdx) => (
-                                            <div key={sub.id || lIdx} className="p-2.5 bg-white rounded-lg border border-slate-200 space-y-2">
+                                            <div
+                                              key={sub.id || lIdx}
+                                              className="p-2.5 bg-white rounded-lg border border-slate-200 space-y-2"
+                                            >
                                               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                                 <Input
                                                   placeholder="Link Label"
                                                   value={sub.label}
                                                   onChange={(e) => {
                                                     const updated = [...navItems];
-                                                    updated[idx].columns![cIdx].links[lIdx].label = e.target.value;
+                                                    updated[idx].columns![cIdx].links[lIdx].label =
+                                                      e.target.value;
                                                     setNavItems(updated);
                                                   }}
                                                 />
@@ -1519,7 +1608,8 @@ export function AdminContentPage() {
                                                   value={sub.link}
                                                   onChange={(e) => {
                                                     const updated = [...navItems];
-                                                    updated[idx].columns![cIdx].links[lIdx].link = e.target.value;
+                                                    updated[idx].columns![cIdx].links[lIdx].link =
+                                                      e.target.value;
                                                     setNavItems(updated);
                                                   }}
                                                 />
@@ -1529,13 +1619,17 @@ export function AdminContentPage() {
                                                     value={sub.badge || ''}
                                                     onChange={(e) => {
                                                       const updated = [...navItems];
-                                                      updated[idx].columns![cIdx].links[lIdx].badge = e.target.value;
+                                                      updated[idx].columns![cIdx].links[
+                                                        lIdx
+                                                      ].badge = e.target.value;
                                                       setNavItems(updated);
                                                     }}
                                                   />
                                                   <button
                                                     type="button"
-                                                    onClick={() => removeMegaColumnLink(idx, cIdx, lIdx)}
+                                                    onClick={() =>
+                                                      removeMegaColumnLink(idx, cIdx, lIdx)
+                                                    }
                                                     className="p-1.5 text-slate-400 hover:text-rose-600 shrink-0"
                                                   >
                                                     <Trash2 className="w-4 h-4" />
@@ -1546,7 +1640,9 @@ export function AdminContentPage() {
                                           ))}
                                         </div>
                                       ) : (
-                                        <p className="text-[11px] text-slate-400 italic">No links in this column yet.</p>
+                                        <p className="text-[11px] text-slate-400 italic">
+                                          No links in this column yet.
+                                        </p>
                                       )}
                                     </div>
                                   </div>
@@ -1554,7 +1650,8 @@ export function AdminContentPage() {
                               </div>
                             ) : (
                               <p className="text-xs text-slate-500 italic text-center py-4">
-                                No columns created yet. Click "+ Add Column Heading" to create column headings and sub-links.
+                                No columns created yet. Click &quot;+ Add Column Heading&quot; to
+                                create column headings and sub-links.
                               </p>
                             )}
                           </div>
@@ -1581,7 +1678,10 @@ export function AdminContentPage() {
                           {item.children && item.children.length > 0 ? (
                             <div className="space-y-2 pl-3 border-l-2 border-amber-500">
                               {item.children.map((sub, sIdx) => (
-                                <div key={sub.id || sIdx} className="flex items-center gap-3 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                <div
+                                  key={sub.id || sIdx}
+                                  className="flex items-center gap-3 bg-slate-50 p-2 rounded-lg border border-slate-200"
+                                >
                                   <Input
                                     placeholder="Sub-Menu Label"
                                     value={sub.label}
@@ -1611,13 +1711,19 @@ export function AdminContentPage() {
                               ))}
                             </div>
                           ) : (
-                            <p className="text-[11px] text-slate-400 italic">No sub-menu dropdown items configured for this link.</p>
+                            <p className="text-[11px] text-slate-400 italic">
+                              No sub-menu dropdown items configured for this link.
+                            </p>
                           )}
                         </div>
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" onClick={addNavItem} leftIcon={<Plus className="w-4 h-4" />}>
+                  <Button
+                    variant="outline"
+                    onClick={addNavItem}
+                    leftIcon={<Plus className="w-4 h-4" />}
+                  >
                     Add Top-Level Menu Link
                   </Button>
                 </div>
@@ -1643,7 +1749,12 @@ export function AdminContentPage() {
                       Configure high-res hero imagery, headlines, and call-to-action buttons.
                     </p>
                   </div>
-                  <Button variant="gold" size="sm" onClick={handleSaveHome} leftIcon={<Save className="w-4 h-4" />}>
+                  <Button
+                    variant="gold"
+                    size="sm"
+                    onClick={handleSaveHome}
+                    leftIcon={<Save className="w-4 h-4" />}
+                  >
                     Save Hero Content
                   </Button>
                 </div>
@@ -1693,7 +1804,10 @@ export function AdminContentPage() {
 
                   <ImageUploader
                     label="Homepage Main Hero Background Image"
-                    value={{ url: homeData?.hero?.image || '', altText: homeData?.hero?.altText || '' }}
+                    value={{
+                      url: homeData?.hero?.image || '',
+                      altText: homeData?.hero?.altText || '',
+                    }}
                     onChange={({ url, altText }) =>
                       setHomeData({
                         ...homeData,
@@ -1721,16 +1835,26 @@ export function AdminContentPage() {
                       <Globe className="w-5 h-5 text-amber-600" />
                       Footer Columns & Contact Information
                     </h3>
-                    <p className="text-xs text-slate-500">Manage footer link hierarchy, social handles, and contact details.</p>
+                    <p className="text-xs text-slate-500">
+                      Manage footer link hierarchy, social handles, and contact details.
+                    </p>
                   </div>
-                  <Button variant="gold" size="sm" onClick={handleSaveFooter} leftIcon={<Save className="w-4 h-4" />}>
+                  <Button
+                    variant="gold"
+                    size="sm"
+                    onClick={handleSaveFooter}
+                    leftIcon={<Save className="w-4 h-4" />}
+                  >
                     Save Footer Configuration
                   </Button>
                 </div>
 
                 <div className="space-y-6">
                   {(footerData.columns || []).map((col, cIdx) => (
-                    <div key={cIdx} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+                    <div
+                      key={cIdx}
+                      className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3"
+                    >
                       <div className="flex justify-between items-center">
                         <Input
                           label={`Column #${cIdx + 1} Title`}
@@ -1780,13 +1904,22 @@ export function AdminContentPage() {
                             </button>
                           </div>
                         ))}
-                        <Button type="button" variant="ghost" size="sm" onClick={() => addFooterLink(cIdx)}>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => addFooterLink(cIdx)}
+                        >
                           + Add Link to Column
                         </Button>
                       </div>
                     </div>
                   ))}
-                  <Button variant="outline" onClick={addFooterColumn} leftIcon={<Plus className="w-4 h-4" />}>
+                  <Button
+                    variant="outline"
+                    onClick={addFooterColumn}
+                    leftIcon={<Plus className="w-4 h-4" />}
+                  >
                     Add Footer Column
                   </Button>
                 </div>
@@ -1808,9 +1941,16 @@ export function AdminContentPage() {
                       <Bell className="w-5 h-5 text-amber-600" />
                       Top Announcement Bar
                     </h3>
-                    <p className="text-xs text-slate-500">Toggle live ticker message across storefront header.</p>
+                    <p className="text-xs text-slate-500">
+                      Toggle live ticker message across storefront header.
+                    </p>
                   </div>
-                  <Button variant="gold" size="sm" onClick={handleSaveAnnouncement} leftIcon={<Save className="w-4 h-4" />}>
+                  <Button
+                    variant="gold"
+                    size="sm"
+                    onClick={handleSaveAnnouncement}
+                    leftIcon={<Save className="w-4 h-4" />}
+                  >
                     Save Announcement
                   </Button>
                 </div>
@@ -1820,10 +1960,14 @@ export function AdminContentPage() {
                     <input
                       type="checkbox"
                       checked={announcement.isActive}
-                      onChange={(e) => setAnnouncement({ ...announcement, isActive: e.target.checked })}
+                      onChange={(e) =>
+                        setAnnouncement({ ...announcement, isActive: e.target.checked })
+                      }
                       className="w-4 h-4 text-amber-600 rounded"
                     />
-                    <span className="font-bold text-xs text-slate-900">Show Announcement Bar on Header</span>
+                    <span className="font-bold text-xs text-slate-900">
+                      Show Announcement Bar on Header
+                    </span>
                   </label>
 
                   <Input
@@ -1876,7 +2020,10 @@ export function AdminContentPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {paginatedCmsPages.map((page) => (
-                    <div key={page._id} className="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2">
+                    <div
+                      key={page._id}
+                      className="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2"
+                    >
                       <div className="flex justify-between items-start">
                         <div>
                           <h4 className="font-bold text-sm text-slate-900">{page.title}</h4>
@@ -1951,10 +2098,20 @@ export function AdminContentPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Button variant="outline" size="sm" onClick={addFaqItem} leftIcon={<Plus className="w-4 h-4" />}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={addFaqItem}
+                      leftIcon={<Plus className="w-4 h-4" />}
+                    >
                       Add Question
                     </Button>
-                    <Button variant="gold" size="sm" onClick={handleSaveFaqs} leftIcon={<Save className="w-4 h-4" />}>
+                    <Button
+                      variant="gold"
+                      size="sm"
+                      onClick={handleSaveFaqs}
+                      leftIcon={<Save className="w-4 h-4" />}
+                    >
                       Save FAQ Items
                     </Button>
                   </div>
@@ -2032,7 +2189,7 @@ export function AdminContentPage() {
                   ))}
                   {faqItems.length === 0 && (
                     <div className="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-xs text-slate-500">
-                      No FAQ questions found. Click "Add Question" to create one.
+                      No FAQ questions found. Click &quot;Add Question&quot; to create one.
                     </div>
                   )}
                 </div>
@@ -2059,10 +2216,20 @@ export function AdminContentPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Button variant="outline" size="sm" onClick={addTestimonialItem} leftIcon={<Plus className="w-4 h-4" />}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={addTestimonialItem}
+                      leftIcon={<Plus className="w-4 h-4" />}
+                    >
                       Add Testimonial
                     </Button>
-                    <Button variant="gold" size="sm" onClick={handleSaveTestimonials} leftIcon={<Save className="w-4 h-4" />}>
+                    <Button
+                      variant="gold"
+                      size="sm"
+                      onClick={handleSaveTestimonials}
+                      leftIcon={<Save className="w-4 h-4" />}
+                    >
                       Save Testimonials
                     </Button>
                   </div>
@@ -2170,7 +2337,7 @@ export function AdminContentPage() {
                   ))}
                   {testimonialsItems.length === 0 && (
                     <div className="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-xs text-slate-500">
-                      No testimonials found. Click "Add Testimonial" to create one.
+                      No testimonials found. Click &quot;Add Testimonial&quot; to create one.
                     </div>
                   )}
                 </div>
@@ -2193,7 +2360,9 @@ export function AdminContentPage() {
                       Size & Measurement Advisory Configurator
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Manage garment categories (Suits, Shirts, Trousers), update standard measurements, and upload visual measurement diagram images (e.g. Chest size, Waist size).
+                      Manage garment categories (Suits, Shirts, Trousers), update standard
+                      measurements, and upload visual measurement diagram images (e.g. Chest size,
+                      Waist size).
                     </p>
                   </div>
                   <Button
@@ -2213,7 +2382,9 @@ export function AdminContentPage() {
                     </label>
                     <Input
                       value={sizeGuideData.title || ''}
-                      onChange={(e) => setSizeGuideData({ ...sizeGuideData, title: e.target.value })}
+                      onChange={(e) =>
+                        setSizeGuideData({ ...sizeGuideData, title: e.target.value })
+                      }
                       placeholder="e.g. Bespoke Size & Measurement Advisory"
                     />
                   </div>
@@ -2223,7 +2394,9 @@ export function AdminContentPage() {
                     </label>
                     <Input
                       value={sizeGuideData.subtitle || ''}
-                      onChange={(e) => setSizeGuideData({ ...sizeGuideData, subtitle: e.target.value })}
+                      onChange={(e) =>
+                        setSizeGuideData({ ...sizeGuideData, subtitle: e.target.value })
+                      }
                       placeholder="e.g. Master-tailored garment measurements with visual guidance."
                     />
                   </div>
@@ -2233,7 +2406,9 @@ export function AdminContentPage() {
                     </label>
                     <select
                       value={sizeGuideData.defaultUnit || 'in'}
-                      onChange={(e) => setSizeGuideData({ ...sizeGuideData, defaultUnit: e.target.value as any })}
+                      onChange={(e) =>
+                        setSizeGuideData({ ...sizeGuideData, defaultUnit: e.target.value as any })
+                      }
                       className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-slate-900 font-semibold focus:outline-hidden focus:border-amber-500"
                     >
                       <option value="in">Inches (in)</option>
@@ -2246,7 +2421,9 @@ export function AdminContentPage() {
                 <div className="space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">Garment Category:</span>
+                      <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Garment Category:
+                      </span>
                       {sizeGuideData.categories.map((cat, catIdx) => (
                         <button
                           key={cat.id || cat.slug || catIdx}
@@ -2301,318 +2478,353 @@ export function AdminContentPage() {
                   </div>
 
                   {/* Active Category Configurator */}
-                  {sizeGuideData.categories[selectedSizeCatIdx] && (() => {
-                    const currentCat = sizeGuideData.categories[selectedSizeCatIdx];
+                  {sizeGuideData.categories[selectedSizeCatIdx] &&
+                    (() => {
+                      const currentCat = sizeGuideData.categories[selectedSizeCatIdx];
 
-                    const updateCurrentCat = (partialCat: Partial<CMSSizeChartCategory>) => {
-                      const updatedCats = [...sizeGuideData.categories];
-                      updatedCats[selectedSizeCatIdx] = {
-                        ...updatedCats[selectedSizeCatIdx],
-                        ...partialCat,
+                      const updateCurrentCat = (partialCat: Partial<CMSSizeChartCategory>) => {
+                        const updatedCats = [...sizeGuideData.categories];
+                        updatedCats[selectedSizeCatIdx] = {
+                          ...updatedCats[selectedSizeCatIdx],
+                          ...partialCat,
+                        };
+                        setSizeGuideData({ ...sizeGuideData, categories: updatedCats });
                       };
-                      setSizeGuideData({ ...sizeGuideData, categories: updatedCats });
-                    };
 
-                    return (
-                      <div className="space-y-6 bg-slate-50/70 border border-slate-200 p-6 rounded-2xl">
-                        {/* Category Metadata Header */}
-                        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-                          <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase bg-amber-100 text-amber-900 border border-amber-300">
-                              Active: {currentCat.name}
-                            </span>
-                            <span className="font-mono text-xs text-slate-500">slug: {currentCat.slug}</span>
-                          </div>
-
-                          {sizeGuideData.categories.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const updatedCats = sizeGuideData.categories.filter((_, idx) => idx !== selectedSizeCatIdx);
-                                setSizeGuideData({ ...sizeGuideData, categories: updatedCats });
-                                setSelectedSizeCatIdx(Math.max(0, selectedSizeCatIdx - 1));
-                                toast('info', 'Category Removed', `Deleted category "${currentCat.name}"`);
-                              }}
-                              className="text-xs text-red-600 hover:text-red-800 hover:bg-red-50 px-3 py-1.5 rounded-lg border border-red-200 flex items-center gap-1 transition-all"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" /> Delete Category
-                            </button>
-                          )}
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                              Category Display Name *
-                            </label>
-                            <Input
-                              value={currentCat.name}
-                              onChange={(e) => updateCurrentCat({ name: e.target.value })}
-                              placeholder="e.g. Suits & Blazers"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                              System Slug *
-                            </label>
-                            <Input
-                              value={currentCat.slug}
-                              onChange={(e) =>
-                                updateCurrentCat({
-                                  slug: e.target.value.toLowerCase().replace(/[^a-z0-9_-]+/g, '-'),
-                                })
-                              }
-                              placeholder="e.g. suits"
-                            />
-                          </div>
-
-                          <div className="md:col-span-2">
-                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                              Category Description & Sizing Guidance
-                            </label>
-                            <Input
-                              value={currentCat.description || ''}
-                              onChange={(e) => updateCurrentCat({ description: e.target.value })}
-                              placeholder="e.g. Standard sizing for Italian Wool Jackets, Tuxedos, and Blazers."
-                            />
-                          </div>
-
-                          {/* Category Overall Banner Image Uploader */}
-                          <div className="md:col-span-2 space-y-2">
-                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                              Category Banner / Cover Image
-                            </label>
-                            <ImageUploader
-                              value={currentCat.bannerImage || ''}
-                              onChange={(val) =>
-                                updateCurrentCat({ bannerImage: typeof val === 'string' ? val : val.url })
-                              }
-                              folder="size_guide"
-                            />
-                          </div>
-                        </div>
-
-                        {/* --- SIZE CHART TABLE DATA EDITOR --- */}
-                        <div className="space-y-4 pt-4 border-t border-slate-200">
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                              <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                                <Layers className="w-4 h-4 text-amber-600" /> Size Chart Table Data ({currentCat.rows.length} Sizes)
-                              </h4>
-                              <p className="text-xs text-slate-500">
-                                Edit values for sizes, chest, shoulder, waist, sleeve, length, etc.
-                              </p>
+                      return (
+                        <div className="space-y-6 bg-slate-50/70 border border-slate-200 p-6 rounded-2xl">
+                          {/* Category Metadata Header */}
+                          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                            <div className="flex items-center gap-2">
+                              <span className="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase bg-amber-100 text-amber-900 border border-amber-300">
+                                Active: {currentCat.name}
+                              </span>
+                              <span className="font-mono text-xs text-slate-500">
+                                slug: {currentCat.slug}
+                              </span>
                             </div>
 
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                const newRow: Record<string, any> = {};
-                                currentCat.columns.forEach((col) => {
-                                  newRow[col.key] = col.key === 'size' ? 'New Size' : 40.0;
-                                });
-                                updateCurrentCat({ rows: [...currentCat.rows, newRow] });
-                              }}
-                              className="text-xs font-bold flex items-center gap-1.5"
-                            >
-                              <Plus className="w-3.5 h-3.5" /> Add Size Row
-                            </Button>
-                          </div>
-
-                          {/* Render Editable Table */}
-                          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs table-responsive">
-                            <table className="w-full min-w-[550px] text-left text-xs font-sans">
-                              <thead className="bg-slate-900 text-amber-300 font-serif text-[11px] uppercase tracking-wider">
-                                <tr>
-                                  {currentCat.columns.map((col, colIdx) => (
-                                    <th key={col.key || colIdx} className="p-3 font-bold border-b border-slate-800">
-                                      <input
-                                        type="text"
-                                        value={col.label}
-                                        onChange={(e) => {
-                                          const updatedCols = [...currentCat.columns];
-                                          updatedCols[colIdx].label = e.target.value;
-                                          updateCurrentCat({ columns: updatedCols });
-                                        }}
-                                        className="bg-slate-800 text-amber-200 text-xs px-2 py-1 rounded-md font-serif border border-slate-700 w-full focus:outline-hidden focus:border-amber-400"
-                                      />
-                                    </th>
-                                  ))}
-                                  <th className="p-3 font-bold border-b border-slate-800 w-16 text-center">Action</th>
-                                </tr>
-                              </thead>
-                              <tbody className="divide-y divide-slate-100 text-slate-800">
-                                {currentCat.rows.map((row, rowIdx) => (
-                                  <tr key={rowIdx} className="hover:bg-slate-50/80 transition-colors">
-                                    {currentCat.columns.map((col) => (
-                                      <td key={col.key} className="p-2.5">
-                                        <input
-                                          type={col.key === 'size' ? 'text' : 'text'}
-                                          value={row[col.key] ?? ''}
-                                          onChange={(e) => {
-                                            const updatedRows = [...currentCat.rows];
-                                            const rawVal = e.target.value;
-                                            const numVal = parseFloat(rawVal);
-                                            updatedRows[rowIdx] = {
-                                              ...updatedRows[rowIdx],
-                                              [col.key]: !isNaN(numVal) && col.key !== 'size' ? numVal : rawVal,
-                                            };
-                                            updateCurrentCat({ rows: updatedRows });
-                                          }}
-                                          className="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-1 focus:ring-amber-500 font-mono text-slate-900 bg-white"
-                                          placeholder={`Enter ${col.label}...`}
-                                        />
-                                      </td>
-                                    ))}
-                                    <td className="p-2.5 text-center">
-                                      <button
-                                        type="button"
-                                        onClick={() => {
-                                          const updatedRows = currentCat.rows.filter((_, idx) => idx !== rowIdx);
-                                          updateCurrentCat({ rows: updatedRows });
-                                        }}
-                                        className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
-                                        title="Delete Row"
-                                      >
-                                        <Trash2 className="w-3.5 h-3.5" />
-                                      </button>
-                                    </td>
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-
-                        {/* --- VISUAL MEASUREMENT METRIC DIAGRAMS & INSTRUCTIONS EDITOR --- */}
-                        <div className="space-y-4 pt-4 border-t border-slate-200">
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                              <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                                <Sparkles className="w-4 h-4 text-amber-600" /> Measurement Metric Guides & Diagram Images ({currentCat.metrics.length})
-                              </h4>
-                              <p className="text-xs text-slate-500">
-                                Upload or link specific measurement diagram images for Chest Size, Waist Size, Shoulder Width, Sleeve Length, etc.
-                              </p>
-                            </div>
-
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                const newMetric: CMSMeasurementMetric = {
-                                  id: `m-${Date.now()}`,
-                                  key: 'chest',
-                                  label: 'Chest Size & Circumference',
-                                  description: 'Measure around the fullest part of your chest...',
-                                  image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
-                                };
-                                updateCurrentCat({ metrics: [...currentCat.metrics, newMetric] });
-                              }}
-                              className="text-xs font-bold flex items-center gap-1.5"
-                            >
-                              <Plus className="w-3.5 h-3.5" /> Add Metric Guide
-                            </Button>
+                            {sizeGuideData.categories.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const updatedCats = sizeGuideData.categories.filter(
+                                    (_, idx) => idx !== selectedSizeCatIdx,
+                                  );
+                                  setSizeGuideData({ ...sizeGuideData, categories: updatedCats });
+                                  setSelectedSizeCatIdx(Math.max(0, selectedSizeCatIdx - 1));
+                                  toast(
+                                    'info',
+                                    'Category Removed',
+                                    `Deleted category "${currentCat.name}"`,
+                                  );
+                                }}
+                                className="text-xs text-red-600 hover:text-red-800 hover:bg-red-50 px-3 py-1.5 rounded-lg border border-red-200 flex items-center gap-1 transition-all"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" /> Delete Category
+                              </button>
+                            )}
                           </div>
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {currentCat.metrics.map((metric, mIdx) => (
-                              <div
-                                key={metric.id || mIdx}
-                                className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4 relative"
-                              >
-                                <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200">
-                                    Metric #{mIdx + 1}: {metric.label}
-                                  </span>
+                            <div>
+                              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                Category Display Name *
+                              </label>
+                              <Input
+                                value={currentCat.name}
+                                onChange={(e) => updateCurrentCat({ name: e.target.value })}
+                                placeholder="e.g. Suits & Blazers"
+                              />
+                            </div>
 
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      const updatedMetrics = currentCat.metrics.filter((_, idx) => idx !== mIdx);
-                                      updateCurrentCat({ metrics: updatedMetrics });
-                                    }}
-                                    className="text-xs text-red-600 hover:bg-red-50 p-1 rounded-md transition-colors"
-                                    title="Remove Metric"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
+                            <div>
+                              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                System Slug *
+                              </label>
+                              <Input
+                                value={currentCat.slug}
+                                onChange={(e) =>
+                                  updateCurrentCat({
+                                    slug: e.target.value
+                                      .toLowerCase()
+                                      .replace(/[^a-z0-9_-]+/g, '-'),
+                                  })
+                                }
+                                placeholder="e.g. suits"
+                              />
+                            </div>
 
-                                <div className="grid grid-cols-1 gap-3">
-                                  <div className="grid grid-cols-2 gap-3">
-                                    <div>
-                                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                                        Parameter Key
-                                      </label>
-                                      <Input
-                                        value={metric.key}
-                                        onChange={(e) => {
-                                          const updatedMetrics = [...currentCat.metrics];
-                                          updatedMetrics[mIdx].key = e.target.value;
-                                          updateCurrentCat({ metrics: updatedMetrics });
-                                        }}
-                                        placeholder="e.g. chest"
-                                      />
-                                    </div>
-                                    <div>
-                                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                                        Guide Label
-                                      </label>
-                                      <Input
-                                        value={metric.label}
-                                        onChange={(e) => {
-                                          const updatedMetrics = [...currentCat.metrics];
-                                          updatedMetrics[mIdx].label = e.target.value;
-                                          updateCurrentCat({ metrics: updatedMetrics });
-                                        }}
-                                        placeholder="e.g. Chest Size"
-                                      />
-                                    </div>
-                                  </div>
+                            <div className="md:col-span-2">
+                              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                Category Description & Sizing Guidance
+                              </label>
+                              <Input
+                                value={currentCat.description || ''}
+                                onChange={(e) => updateCurrentCat({ description: e.target.value })}
+                                placeholder="e.g. Standard sizing for Italian Wool Jackets, Tuxedos, and Blazers."
+                              />
+                            </div>
 
-                                  <div>
-                                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                                      Step-by-Step Instructions
-                                    </label>
-                                    <textarea
-                                      rows={2}
-                                      value={metric.description}
-                                      onChange={(e) => {
-                                        const updatedMetrics = [...currentCat.metrics];
-                                        updatedMetrics[mIdx].description = e.target.value;
-                                        updateCurrentCat({ metrics: updatedMetrics });
-                                      }}
-                                      className="w-full text-xs p-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:ring-1 focus:ring-amber-500 font-sans text-slate-800"
-                                      placeholder="Describe how to measure this specific parameter..."
-                                    />
-                                  </div>
+                            {/* Category Overall Banner Image Uploader */}
+                            <div className="md:col-span-2 space-y-2">
+                              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                                Category Banner / Cover Image
+                              </label>
+                              <ImageUploader
+                                value={currentCat.bannerImage || ''}
+                                onChange={(val) =>
+                                  updateCurrentCat({
+                                    bannerImage: typeof val === 'string' ? val : val.url,
+                                  })
+                                }
+                                folder="size_guide"
+                              />
+                            </div>
+                          </div>
 
-                                  {/* Metric Diagram Image Upload */}
-                                  <div className="space-y-1">
-                                    <label className="block text-[11px] font-bold text-slate-700">
-                                      Diagram Image for {metric.label} (Chest size, Waist size diagram, etc.)
-                                    </label>
-                                    <ImageUploader
-                                      value={metric.image || ''}
-                                      onChange={(val) => {
-                                        const updatedMetrics = [...currentCat.metrics];
-                                        updatedMetrics[mIdx].image = typeof val === 'string' ? val : val.url;
-                                        updateCurrentCat({ metrics: updatedMetrics });
-                                      }}
-                                      folder="size_guide"
-                                    />
-                                  </div>
-                                </div>
+                          {/* --- SIZE CHART TABLE DATA EDITOR --- */}
+                          <div className="space-y-4 pt-4 border-t border-slate-200">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                              <div>
+                                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                  <Layers className="w-4 h-4 text-amber-600" /> Size Chart Table
+                                  Data ({currentCat.rows.length} Sizes)
+                                </h4>
+                                <p className="text-xs text-slate-500">
+                                  Edit values for sizes, chest, shoulder, waist, sleeve, length,
+                                  etc.
+                                </p>
                               </div>
-                            ))}
+
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  const newRow: Record<string, any> = {};
+                                  currentCat.columns.forEach((col) => {
+                                    newRow[col.key] = col.key === 'size' ? 'New Size' : 40.0;
+                                  });
+                                  updateCurrentCat({ rows: [...currentCat.rows, newRow] });
+                                }}
+                                className="text-xs font-bold flex items-center gap-1.5"
+                              >
+                                <Plus className="w-3.5 h-3.5" /> Add Size Row
+                              </Button>
+                            </div>
+
+                            {/* Render Editable Table */}
+                            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs table-responsive">
+                              <table className="w-full min-w-[550px] text-left text-xs font-sans">
+                                <thead className="bg-slate-900 text-amber-300 font-serif text-[11px] uppercase tracking-wider">
+                                  <tr>
+                                    {currentCat.columns.map((col, colIdx) => (
+                                      <th
+                                        key={col.key || colIdx}
+                                        className="p-3 font-bold border-b border-slate-800"
+                                      >
+                                        <input
+                                          type="text"
+                                          value={col.label}
+                                          onChange={(e) => {
+                                            const updatedCols = [...currentCat.columns];
+                                            updatedCols[colIdx].label = e.target.value;
+                                            updateCurrentCat({ columns: updatedCols });
+                                          }}
+                                          className="bg-slate-800 text-amber-200 text-xs px-2 py-1 rounded-md font-serif border border-slate-700 w-full focus:outline-hidden focus:border-amber-400"
+                                        />
+                                      </th>
+                                    ))}
+                                    <th className="p-3 font-bold border-b border-slate-800 w-16 text-center">
+                                      Action
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100 text-slate-800">
+                                  {currentCat.rows.map((row, rowIdx) => (
+                                    <tr
+                                      key={rowIdx}
+                                      className="hover:bg-slate-50/80 transition-colors"
+                                    >
+                                      {currentCat.columns.map((col) => (
+                                        <td key={col.key} className="p-2.5">
+                                          <input
+                                            type={col.key === 'size' ? 'text' : 'text'}
+                                            value={row[col.key] ?? ''}
+                                            onChange={(e) => {
+                                              const updatedRows = [...currentCat.rows];
+                                              const rawVal = e.target.value;
+                                              const numVal = parseFloat(rawVal);
+                                              updatedRows[rowIdx] = {
+                                                ...updatedRows[rowIdx],
+                                                [col.key]:
+                                                  !isNaN(numVal) && col.key !== 'size'
+                                                    ? numVal
+                                                    : rawVal,
+                                              };
+                                              updateCurrentCat({ rows: updatedRows });
+                                            }}
+                                            className="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-1 focus:ring-amber-500 font-mono text-slate-900 bg-white"
+                                            placeholder={`Enter ${col.label}...`}
+                                          />
+                                        </td>
+                                      ))}
+                                      <td className="p-2.5 text-center">
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            const updatedRows = currentCat.rows.filter(
+                                              (_, idx) => idx !== rowIdx,
+                                            );
+                                            updateCurrentCat({ rows: updatedRows });
+                                          }}
+                                          className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
+                                          title="Delete Row"
+                                        >
+                                          <Trash2 className="w-3.5 h-3.5" />
+                                        </button>
+                                      </td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+
+                          {/* --- VISUAL MEASUREMENT METRIC DIAGRAMS & INSTRUCTIONS EDITOR --- */}
+                          <div className="space-y-4 pt-4 border-t border-slate-200">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                              <div>
+                                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                  <Sparkles className="w-4 h-4 text-amber-600" /> Measurement Metric
+                                  Guides & Diagram Images ({currentCat.metrics.length})
+                                </h4>
+                                <p className="text-xs text-slate-500">
+                                  Upload or link specific measurement diagram images for Chest Size,
+                                  Waist Size, Shoulder Width, Sleeve Length, etc.
+                                </p>
+                              </div>
+
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  const newMetric: CMSMeasurementMetric = {
+                                    id: `m-${Date.now()}`,
+                                    key: 'chest',
+                                    label: 'Chest Size & Circumference',
+                                    description: 'Measure around the fullest part of your chest...',
+                                    image:
+                                      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
+                                  };
+                                  updateCurrentCat({ metrics: [...currentCat.metrics, newMetric] });
+                                }}
+                                className="text-xs font-bold flex items-center gap-1.5"
+                              >
+                                <Plus className="w-3.5 h-3.5" /> Add Metric Guide
+                              </Button>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              {currentCat.metrics.map((metric, mIdx) => (
+                                <div
+                                  key={metric.id || mIdx}
+                                  className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4 relative"
+                                >
+                                  <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200">
+                                      Metric #{mIdx + 1}: {metric.label}
+                                    </span>
+
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const updatedMetrics = currentCat.metrics.filter(
+                                          (_, idx) => idx !== mIdx,
+                                        );
+                                        updateCurrentCat({ metrics: updatedMetrics });
+                                      }}
+                                      className="text-xs text-red-600 hover:bg-red-50 p-1 rounded-md transition-colors"
+                                      title="Remove Metric"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+
+                                  <div className="grid grid-cols-1 gap-3">
+                                    <div className="grid grid-cols-2 gap-3">
+                                      <div>
+                                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                          Parameter Key
+                                        </label>
+                                        <Input
+                                          value={metric.key}
+                                          onChange={(e) => {
+                                            const updatedMetrics = [...currentCat.metrics];
+                                            updatedMetrics[mIdx].key = e.target.value;
+                                            updateCurrentCat({ metrics: updatedMetrics });
+                                          }}
+                                          placeholder="e.g. chest"
+                                        />
+                                      </div>
+                                      <div>
+                                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                          Guide Label
+                                        </label>
+                                        <Input
+                                          value={metric.label}
+                                          onChange={(e) => {
+                                            const updatedMetrics = [...currentCat.metrics];
+                                            updatedMetrics[mIdx].label = e.target.value;
+                                            updateCurrentCat({ metrics: updatedMetrics });
+                                          }}
+                                          placeholder="e.g. Chest Size"
+                                        />
+                                      </div>
+                                    </div>
+
+                                    <div>
+                                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                        Step-by-Step Instructions
+                                      </label>
+                                      <textarea
+                                        rows={2}
+                                        value={metric.description}
+                                        onChange={(e) => {
+                                          const updatedMetrics = [...currentCat.metrics];
+                                          updatedMetrics[mIdx].description = e.target.value;
+                                          updateCurrentCat({ metrics: updatedMetrics });
+                                        }}
+                                        className="w-full text-xs p-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:ring-1 focus:ring-amber-500 font-sans text-slate-800"
+                                        placeholder="Describe how to measure this specific parameter..."
+                                      />
+                                    </div>
+
+                                    {/* Metric Diagram Image Upload */}
+                                    <div className="space-y-1">
+                                      <label className="block text-[11px] font-bold text-slate-700">
+                                        Diagram Image for {metric.label} (Chest size, Waist size
+                                        diagram, etc.)
+                                      </label>
+                                      <ImageUploader
+                                        value={metric.image || ''}
+                                        onChange={(val) => {
+                                          const updatedMetrics = [...currentCat.metrics];
+                                          updatedMetrics[mIdx].image =
+                                            typeof val === 'string' ? val : val.url;
+                                          updateCurrentCat({ metrics: updatedMetrics });
+                                        }}
+                                        folder="size_guide"
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })()}
+                      );
+                    })()}
                 </div>
 
                 <div className="pt-4 border-t border-slate-200 flex justify-end">
@@ -2701,10 +2913,20 @@ export function AdminContentPage() {
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
-                <Button type="button" variant="ghost" size="sm" onClick={() => setIsSectionModalOpen(false)}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsSectionModalOpen(false)}
+                >
                   Cancel
                 </Button>
-                <Button type="submit" variant="gold" size="sm" leftIcon={<Save className="w-4 h-4" />}>
+                <Button
+                  type="submit"
+                  variant="gold"
+                  size="sm"
+                  leftIcon={<Save className="w-4 h-4" />}
+                >
                   {editingSection ? 'Update Section' : 'Create Section'}
                 </Button>
               </div>
@@ -2720,7 +2942,9 @@ export function AdminContentPage() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-serif font-bold text-lg text-slate-900 flex items-center gap-2">
                 <LayoutGrid className="w-5 h-5 text-amber-600" />
-                {editingLayoutSection ? 'Edit Homepage Layout Section' : 'Add New Homepage Layout Section'}
+                {editingLayoutSection
+                  ? 'Edit Homepage Layout Section'
+                  : 'Add New Homepage Layout Section'}
               </h3>
               <button
                 type="button"
@@ -2832,10 +3056,20 @@ export function AdminContentPage() {
               )}
 
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
-                <Button type="button" variant="ghost" size="sm" onClick={() => setIsLayoutModalOpen(false)}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsLayoutModalOpen(false)}
+                >
                   Cancel
                 </Button>
-                <Button type="submit" variant="gold" size="sm" leftIcon={<Save className="w-4 h-4" />}>
+                <Button
+                  type="submit"
+                  variant="gold"
+                  size="sm"
+                  leftIcon={<Save className="w-4 h-4" />}
+                >
                   {editingLayoutSection ? 'Update Section' : 'Add Section'}
                 </Button>
               </div>
@@ -2848,7 +3082,9 @@ export function AdminContentPage() {
       <Modal
         isOpen={isPageModalOpen}
         onClose={() => setIsPageModalOpen(false)}
-        title={editingPage?._id ? 'Edit CMS Page & Attached Products' : 'Create New CMS Custom Page'}
+        title={
+          editingPage?._id ? 'Edit CMS Page & Attached Products' : 'Create New CMS Custom Page'
+        }
         maxWidth="2xl"
       >
         <div className="space-y-4 pt-2">
@@ -2897,7 +3133,8 @@ export function AdminContentPage() {
                   Attached Products Showcase ({editingPage?.selectedProducts?.length || 0} Selected)
                 </label>
                 <span className="text-[11px] text-slate-500">
-                  Optional: Attach catalog products to display as a featured buyable grid at the bottom of this page.
+                  Optional: Attach catalog products to display as a featured buyable grid at the
+                  bottom of this page.
                 </span>
               </div>
             </div>
@@ -2907,7 +3144,7 @@ export function AdminContentPage() {
               <div className="flex flex-wrap gap-1.5 p-2 bg-white rounded-xl border border-slate-200">
                 {editingPage.selectedProducts.map((pId) => {
                   const prod = allProducts.find(
-                    (p) => (p.id || (p as any)._id) === pId || p.slug === pId
+                    (p) => (p.id || (p as any)._id) === pId || p.slug === pId,
                   );
                   return (
                     <span
@@ -2918,7 +3155,9 @@ export function AdminContentPage() {
                       <button
                         type="button"
                         onClick={() => {
-                          const updated = (editingPage.selectedProducts || []).filter((id) => id !== pId);
+                          const updated = (editingPage.selectedProducts || []).filter(
+                            (id) => id !== pId,
+                          );
                           setEditingPage({ ...editingPage, selectedProducts: updated });
                         }}
                         className="text-amber-600 hover:text-amber-900 font-bold ml-0.5 cursor-pointer"
@@ -2948,9 +3187,10 @@ export function AdminContentPage() {
                 const matches = allProducts.filter((prod) => {
                   if (!query) return true;
                   const nameMatch = prod.name?.toLowerCase().includes(query);
-                  const catMatch = typeof prod.category === 'string'
-                    ? prod.category.toLowerCase().includes(query)
-                    : (prod.category as any)?.name?.toLowerCase().includes(query);
+                  const catMatch =
+                    typeof prod.category === 'string'
+                      ? prod.category.toLowerCase().includes(query)
+                      : (prod.category as any)?.name?.toLowerCase().includes(query);
                   const skuMatch = prod.sku?.toLowerCase().includes(query);
                   const slugMatch = prod.slug?.toLowerCase().includes(query);
                   return nameMatch || catMatch || skuMatch || slugMatch;
@@ -2959,7 +3199,9 @@ export function AdminContentPage() {
                 if (matches.length === 0) {
                   return (
                     <p className="text-center py-4 text-xs text-slate-400 font-medium">
-                      {allProducts.length === 0 ? 'Loading catalog products...' : 'No matching products found'}
+                      {allProducts.length === 0
+                        ? 'Loading catalog products...'
+                        : 'No matching products found'}
                     </p>
                   );
                 }
@@ -2967,7 +3209,7 @@ export function AdminContentPage() {
                 return matches.map((prod) => {
                   const pId = prod.id || (prod as any)._id || prod.slug;
                   const isChecked = editingPage?.selectedProducts?.some(
-                    (id) => id === prod.id || id === (prod as any)._id || id === prod.slug
+                    (id) => id === prod.id || id === (prod as any)._id || id === prod.slug,
                   );
 
                   return (
@@ -2988,7 +3230,8 @@ export function AdminContentPage() {
                             const updated = e.target.checked
                               ? [...current, pId]
                               : current.filter(
-                                  (id) => id !== prod.id && id !== (prod as any)._id && id !== prod.slug
+                                  (id) =>
+                                    id !== prod.id && id !== (prod as any)._id && id !== prod.slug,
                                 );
                             setEditingPage({ ...editingPage, selectedProducts: updated });
                           }}
@@ -2996,14 +3239,20 @@ export function AdminContentPage() {
                         />
                         {prod.images?.[0] && (
                           <img
-                            src={typeof prod.images[0] === 'string' ? prod.images[0] : (prod.images[0] as any)?.url}
+                            src={
+                              typeof prod.images[0] === 'string'
+                                ? prod.images[0]
+                                : (prod.images[0] as any)?.url
+                            }
                             alt={prod.name}
                             className="w-7 h-7 rounded-md object-cover border border-slate-200"
                           />
                         )}
                         <span className="text-slate-900">{prod.name}</span>
                       </div>
-                      <span className="font-mono text-[11px] text-slate-500">${prod.basePrice}</span>
+                      <span className="font-mono text-[11px] text-slate-500">
+                        ${prod.basePrice}
+                      </span>
                     </label>
                   );
                 });

@@ -49,7 +49,12 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     { label: 'Products', path: '/admin/products', icon: ShoppingBag, permission: 'products' },
     { label: 'Categories', path: '/admin/categories', icon: Folder, permission: 'categories' },
     { label: 'Fabrics Library', path: '/admin/fabrics', icon: Scissors, permission: 'fabrics' },
-    { label: 'Customization Options', path: '/admin/customizations', icon: Sliders, permission: 'customizations' },
+    {
+      label: 'Customization Options',
+      path: '/admin/customizations',
+      icon: Sliders,
+      permission: 'customizations',
+    },
     { label: 'Orders', path: '/admin/orders', icon: ClipboardList, permission: 'orders' },
     { label: 'Customers', path: '/admin/customers', icon: Users, permission: 'customers' },
     { label: 'Email Center', path: '/admin/emails', icon: Mail, permission: 'emails' },

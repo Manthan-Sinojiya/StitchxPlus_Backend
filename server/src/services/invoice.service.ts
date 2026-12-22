@@ -127,7 +127,8 @@ export class InvoiceService {
 
     const shippingState = (order.shippingAddress?.state || '').trim().toUpperCase();
     const isInterState = shippingState.length > 0 && !['GUJARAT', 'GJ'].includes(shippingState);
-    const taxType: 'INTRA_STATE' | 'INTER_STATE' = order.taxType || (isInterState ? 'INTER_STATE' : 'INTRA_STATE');
+    const taxType: 'INTRA_STATE' | 'INTER_STATE' =
+      order.taxType || (isInterState ? 'INTER_STATE' : 'INTRA_STATE');
 
     const formattedItems = (order.items || []).map((item, index) => {
       const gstRate = (item.product as any)?.gstRate ?? 18;
@@ -143,18 +144,19 @@ export class InvoiceService {
           gst = Math.round((item.totalPrice - taxable) * 100) / 100;
         } else {
           taxable = item.totalPrice;
-          gst = Math.round((taxable * (gstRate / 100)) * 100) / 100;
+          gst = Math.round(taxable * (gstRate / 100) * 100) / 100;
         }
       }
 
       const cgst = taxType === 'INTRA_STATE' ? Math.round(((gst || 0) / 2) * 100) / 100 : 0;
       const sgst = taxType === 'INTRA_STATE' ? Math.round(((gst || 0) - cgst) * 100) / 100 : 0;
-      const igst = taxType === 'INTER_STATE' ? (gst || 0) : 0;
+      const igst = taxType === 'INTER_STATE' ? gst || 0 : 0;
 
       const detailsParts: string[] = [];
       if (item.selectedSize) detailsParts.push(`Size: ${item.selectedSize}`);
       if (item.selectedColor?.name) detailsParts.push(`Color: ${item.selectedColor.name}`);
-      if (item.customization && Object.keys(item.customization).length > 0) detailsParts.push('Custom Tailored');
+      if (item.customization && Object.keys(item.customization).length > 0)
+        detailsParts.push('Custom Tailored');
 
       return {
         itemNumber: index + 1,
@@ -173,10 +175,14 @@ export class InvoiceService {
     });
 
     const subtotal = order.subtotal || formattedItems.reduce((acc, it) => acc + it.totalAmount, 0);
-    const taxableAmount = order.taxableAmount || formattedItems.reduce((acc, it) => acc + it.taxableAmount, 0);
-    const totalGstAmount = order.totalGstAmount || formattedItems.reduce((acc, it) => acc + (it.cgstAmount + it.sgstAmount + it.igstAmount), 0);
+    const taxableAmount =
+      order.taxableAmount || formattedItems.reduce((acc, it) => acc + it.taxableAmount, 0);
+    const totalGstAmount =
+      order.totalGstAmount ||
+      formattedItems.reduce((acc, it) => acc + (it.cgstAmount + it.sgstAmount + it.igstAmount), 0);
     const cgstAmount = taxType === 'INTRA_STATE' ? Math.round((totalGstAmount / 2) * 100) / 100 : 0;
-    const sgstAmount = taxType === 'INTRA_STATE' ? Math.round((totalGstAmount - cgstAmount) * 100) / 100 : 0;
+    const sgstAmount =
+      taxType === 'INTRA_STATE' ? Math.round((totalGstAmount - cgstAmount) * 100) / 100 : 0;
     const igstAmount = taxType === 'INTER_STATE' ? totalGstAmount : 0;
 
     return {

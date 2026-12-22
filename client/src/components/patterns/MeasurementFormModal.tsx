@@ -127,7 +127,8 @@ export function MeasurementFormModal({
   };
 
   const measurementTooltips: Record<string, string> = {
-    chest: 'Measure around the fullest part of your chest under your arms, keeping tape parallel to ground.',
+    chest:
+      'Measure around the fullest part of your chest under your arms, keeping tape parallel to ground.',
     waist: 'Measure around your natural waistline, typically around the belly button height.',
     shoulder: 'Measure across the back from the edge of shoulder point to shoulder point.',
     sleeve: 'Measure from center back of neck across shoulder to wrist with arm slightly bent.',
@@ -196,16 +197,19 @@ export function MeasurementFormModal({
                   {measurementTooltips[field] && (
                     <button
                       type="button"
-                      onClick={() =>
-                        setActiveTooltip(activeTooltip === field ? null : field)
-                      }
+                      onClick={() => setActiveTooltip(activeTooltip === field ? null : field)}
                       className="text-navy-400 hover:text-gold-600 mb-1"
                     >
                       <Info className="w-3.5 h-3.5" />
                     </button>
                   )}
                 </div>
-                <Input type="number" step="0.25" {...register(field)} error={errors[field]?.message} />
+                <Input
+                  type="number"
+                  step="0.25"
+                  {...register(field)}
+                  error={errors[field]?.message}
+                />
                 {activeTooltip === field && (
                   <div className="absolute z-10 top-full mt-1 left-0 right-0 bg-navy-900 text-white text-[10px] p-2 rounded-lg shadow-xl">
                     {measurementTooltips[field]}
@@ -241,16 +245,19 @@ export function MeasurementFormModal({
                   {measurementTooltips[field] && (
                     <button
                       type="button"
-                      onClick={() =>
-                        setActiveTooltip(activeTooltip === field ? null : field)
-                      }
+                      onClick={() => setActiveTooltip(activeTooltip === field ? null : field)}
                       className="text-navy-400 hover:text-gold-600 mb-1"
                     >
                       <Info className="w-3.5 h-3.5" />
                     </button>
                   )}
                 </div>
-                <Input type="number" step="0.25" {...register(field)} error={errors[field]?.message} />
+                <Input
+                  type="number"
+                  step="0.25"
+                  {...register(field)}
+                  error={errors[field]?.message}
+                />
                 {activeTooltip === field && (
                   <div className="absolute z-10 top-full mt-1 left-0 right-0 bg-navy-900 text-white text-[10px] p-2 rounded-lg shadow-xl">
                     {measurementTooltips[field]}

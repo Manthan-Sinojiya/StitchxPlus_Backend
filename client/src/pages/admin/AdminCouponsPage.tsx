@@ -143,7 +143,8 @@ export function AdminCouponsPage() {
             Promotional Coupon & Discount Engine
           </h2>
           <p className="text-xs text-slate-500">
-            Configure percentage or fixed discounts, start/expiry dates, usage caps, and spend thresholds.
+            Configure percentage or fixed discounts, start/expiry dates, usage caps, and spend
+            thresholds.
           </p>
         </div>
         <button
@@ -207,9 +208,13 @@ export function AdminCouponsPage() {
                             : `$${c.discountValue} OFF`}
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="text-slate-900 font-semibold block">${c.minOrderValue || 0} USD</span>
+                          <span className="text-slate-900 font-semibold block">
+                            ${c.minOrderValue || 0} USD
+                          </span>
                           {c.maxDiscountAmount ? (
-                            <span className="text-[11px] text-slate-500">Max Cap: ${c.maxDiscountAmount}</span>
+                            <span className="text-[11px] text-slate-500">
+                              Max Cap: ${c.maxDiscountAmount}
+                            </span>
                           ) : null}
                         </td>
                         <td className="py-3.5 px-4 text-slate-700">
@@ -261,7 +266,8 @@ export function AdminCouponsPage() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white border border-slate-200/80 rounded-2xl text-xs text-slate-600 mt-4 shadow-2xs">
               <span className="font-medium">
                 Showing {Math.min((currentPage - 1) * itemsPerPage + 1, filteredCoupons.length)} to{' '}
-                {Math.min(currentPage * itemsPerPage, filteredCoupons.length)} of {filteredCoupons.length} coupons
+                {Math.min(currentPage * itemsPerPage, filteredCoupons.length)} of{' '}
+                {filteredCoupons.length} coupons
               </span>
               <Pagination
                 currentPage={currentPage}
@@ -280,7 +286,10 @@ export function AdminCouponsPage() {
         title={editingCoupon ? 'Edit Coupon Code' : 'Create New Coupon'}
         maxWidth="lg"
       >
-        <form onSubmit={handleSave} className="space-y-4 font-sans max-h-[80vh] overflow-y-auto pr-1">
+        <form
+          onSubmit={handleSave}
+          className="space-y-4 font-sans max-h-[80vh] overflow-y-auto pr-1"
+        >
           {/* Header Context Banner */}
           <div className="p-3.5 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-200/80 rounded-2xl flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -289,7 +298,9 @@ export function AdminCouponsPage() {
               </div>
               <div>
                 <h4 className="text-xs font-bold text-slate-900">Promotional Voucher Generator</h4>
-                <p className="text-[11px] text-slate-500">Define discount rules, caps, and redemption limits.</p>
+                <p className="text-[11px] text-slate-500">
+                  Define discount rules, caps, and redemption limits.
+                </p>
               </div>
             </div>
             <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white border border-slate-200 text-slate-700 font-mono">

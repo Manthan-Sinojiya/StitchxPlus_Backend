@@ -41,7 +41,10 @@ export function SEOHead({
     };
 
     // Clean raw HTML tags for plain-text meta attributes
-    const cleanDesc = (product?.shortDescription || description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const cleanDesc = (product?.shortDescription || description || '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
 
     // Meta Description & Theme
     setMetaTag('description', cleanDesc);
@@ -72,7 +75,9 @@ export function SEOHead({
     canonicalLink.setAttribute('href', currentUrl);
 
     // 1. Product JSON-LD Structured Data
-    let productSchemaScript = document.getElementById('jsonld-product-schema') as HTMLScriptElement | null;
+    let productSchemaScript = document.getElementById(
+      'jsonld-product-schema',
+    ) as HTMLScriptElement | null;
     if (product) {
       if (!productSchemaScript) {
         productSchemaScript = document.createElement('script');
@@ -130,7 +135,9 @@ export function SEOHead({
     }
 
     // 2. Breadcrumb JSON-LD Structured Data
-    let breadcrumbSchemaScript = document.getElementById('jsonld-breadcrumb-schema') as HTMLScriptElement | null;
+    let breadcrumbSchemaScript = document.getElementById(
+      'jsonld-breadcrumb-schema',
+    ) as HTMLScriptElement | null;
     if (breadcrumbs && breadcrumbs.length > 0) {
       if (!breadcrumbSchemaScript) {
         breadcrumbSchemaScript = document.createElement('script');

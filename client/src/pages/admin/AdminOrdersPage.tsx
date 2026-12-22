@@ -30,7 +30,11 @@ export function AdminOrdersPage() {
   const fetchOrders = async (searchTerm = debouncedSearch) => {
     try {
       setLoading(true);
-      const res = await adminService.getOrders({ status: statusFilter, search: searchTerm, limit: 50 });
+      const res = await adminService.getOrders({
+        status: statusFilter,
+        search: searchTerm,
+        limit: 50,
+      });
       setOrders(res.orders || []);
     } catch (_err) {
       toast('error', 'Error', 'Failed to load order pipeline.');
@@ -65,7 +69,11 @@ export function AdminOrdersPage() {
         newStatus,
         trackingNumber,
       );
-      toast('success', 'Order Status Updated', `Order #${updated.orderNumber} status changed to ${newStatus}.`);
+      toast(
+        'success',
+        'Order Status Updated',
+        `Order #${updated.orderNumber} status changed to ${newStatus}.`,
+      );
       setSelectedOrder(updated);
       fetchOrders();
     } catch (_err) {
@@ -74,8 +82,6 @@ export function AdminOrdersPage() {
       setUpdatingStatus(false);
     }
   };
-
-
 
   const totalPages = Math.ceil((orders || []).length / itemsPerPage) || 1;
   const paginatedOrders = (orders || []).slice(
@@ -93,7 +99,8 @@ export function AdminOrdersPage() {
             Tailoring Order Pipeline & Fulfillment
           </h2>
           <p className="text-xs text-slate-500">
-            Track bespoke suit commissions, update production statuses, and add logistics tracking numbers.
+            Track bespoke suit commissions, update production statuses, and add logistics tracking
+            numbers.
           </p>
         </div>
       </div>
@@ -158,15 +165,21 @@ export function AdminOrdersPage() {
                     const id = o._id || o.id;
                     return (
                       <tr key={id} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="py-3.5 px-4 font-mono font-bold text-slate-900">{o.orderNumber}</td>
+                        <td className="py-3.5 px-4 font-mono font-bold text-slate-900">
+                          {o.orderNumber}
+                        </td>
                         <td className="py-3.5 px-4 font-semibold text-slate-900">
                           {o.shippingAddress?.firstName} {o.shippingAddress?.lastName}
-                          <span className="block text-[11px] text-slate-500 font-normal">{o.shippingAddress?.email}</span>
+                          <span className="block text-[11px] text-slate-500 font-normal">
+                            {o.shippingAddress?.email}
+                          </span>
                         </td>
                         <td className="py-3.5 px-4 text-slate-700 font-medium">
                           {o.items?.map((it: any) => it.product?.name).join(', ') || 'Custom Suit'}
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-slate-900">${o.totalAmount?.toFixed(2)} USD</td>
+                        <td className="py-3.5 px-4 font-bold text-slate-900">
+                          ${o.totalAmount?.toFixed(2)} USD
+                        </td>
                         <td className="py-3.5 px-4">
                           <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
                             {o.status}
@@ -271,7 +284,12 @@ export function AdminOrdersPage() {
                 >
                   Generate Tax Invoice
                 </Button>
-                <Button variant="gold" size="sm" isLoading={updatingStatus} onClick={handleUpdateStatus}>
+                <Button
+                  variant="gold"
+                  size="sm"
+                  isLoading={updatingStatus}
+                  onClick={handleUpdateStatus}
+                >
                   Update Order Status & Dispatch Email
                 </Button>
               </div>
@@ -282,7 +300,8 @@ export function AdminOrdersPage() {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                 <h5 className="font-bold text-slate-900">Shipping Address</h5>
                 <p>
-                  {selectedOrder.shippingAddress?.firstName} {selectedOrder.shippingAddress?.lastName}
+                  {selectedOrder.shippingAddress?.firstName}{' '}
+                  {selectedOrder.shippingAddress?.lastName}
                 </p>
                 <p>
                   {selectedOrder.shippingAddress?.street} {selectedOrder.shippingAddress?.apartment}
@@ -297,27 +316,38 @@ export function AdminOrdersPage() {
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                 <h5 className="font-bold text-slate-900">Payment & Summary</h5>
                 <p>
-                  Payment Provider: <strong className="text-amber-800">{selectedOrder.paymentMethod || 'Stripe'}</strong>
+                  Payment Provider:{' '}
+                  <strong className="text-amber-800">
+                    {selectedOrder.paymentMethod || 'Stripe'}
+                  </strong>
                 </p>
                 <p>
-                  Payment Status: <strong className="text-emerald-700">{selectedOrder.paymentStatus}</strong>
+                  Payment Status:{' '}
+                  <strong className="text-emerald-700">{selectedOrder.paymentStatus}</strong>
                 </p>
                 <p>
-                  Total Paid: <strong className="text-slate-900">${selectedOrder.totalAmount?.toFixed(2)} USD</strong>
+                  Total Paid:{' '}
+                  <strong className="text-slate-900">
+                    ${selectedOrder.totalAmount?.toFixed(2)} USD
+                  </strong>
                 </p>
               </div>
             </div>
 
             {/* Order Items Breakdown */}
             <div className="space-y-2">
-              <h5 className="font-bold text-slate-900 text-sm font-serif">Commissions & Line Items Breakdown</h5>
+              <h5 className="font-bold text-slate-900 text-sm font-serif">
+                Commissions & Line Items Breakdown
+              </h5>
               <div className="border border-slate-200 rounded-2xl overflow-hidden divide-y divide-slate-200">
                 {selectedOrder.items?.map((item: any, idx: number) => {
                   const prodName = item.product?.name || item.name || 'Bespoke Garment';
                   const isCustom = !!item.customization || !!item.measurementProfile;
                   const unitPx = item.unitPrice || item.price || item.priceAtAddition || 0;
                   const totalPx = item.totalPrice || unitPx * (item.quantity || 1);
-                  const colorName = item.selectedColor?.name || (typeof item.selectedColor === 'string' ? item.selectedColor : null);
+                  const colorName =
+                    item.selectedColor?.name ||
+                    (typeof item.selectedColor === 'string' ? item.selectedColor : null);
 
                   return (
                     <div key={idx} className="p-4 bg-white space-y-3">
@@ -343,7 +373,9 @@ export function AdminOrdersPage() {
                           </p>
                         </div>
 
-                        <span className="font-bold font-mono text-slate-900 text-sm">${totalPx.toFixed(2)} USD</span>
+                        <span className="font-bold font-mono text-slate-900 text-sm">
+                          ${totalPx.toFixed(2)} USD
+                        </span>
                       </div>
 
                       {/* Bespoke Customization Options Breakdown */}
@@ -352,26 +384,40 @@ export function AdminOrdersPage() {
                           <strong className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">
                             ✂️ Admin Customization Selections:
                           </strong>
-                          {item.customization.optionAdjustments && item.customization.optionAdjustments.length > 0 ? (
+                          {item.customization.optionAdjustments &&
+                          item.customization.optionAdjustments.length > 0 ? (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                              {item.customization.optionAdjustments.map((opt: any, oIdx: number) => (
-                                <div key={oIdx} className="bg-white p-2 rounded-lg border border-amber-200/80 flex items-center justify-between text-[11px]">
-                                  <span>
-                                    <strong className="text-amber-900">{opt.group}:</strong> {opt.optionName}
-                                  </span>
-                                  <span className="font-mono text-amber-700 font-semibold">
-                                    {opt.priceAdjustment > 0 ? `+$${opt.priceAdjustment}` : 'Incl.'}
-                                  </span>
-                                </div>
-                              ))}
+                              {item.customization.optionAdjustments.map(
+                                (opt: any, oIdx: number) => (
+                                  <div
+                                    key={oIdx}
+                                    className="bg-white p-2 rounded-lg border border-amber-200/80 flex items-center justify-between text-[11px]"
+                                  >
+                                    <span>
+                                      <strong className="text-amber-900">{opt.group}:</strong>{' '}
+                                      {opt.optionName}
+                                    </span>
+                                    <span className="font-mono text-amber-700 font-semibold">
+                                      {opt.priceAdjustment > 0
+                                        ? `+$${opt.priceAdjustment}`
+                                        : 'Incl.'}
+                                    </span>
+                                  </div>
+                                ),
+                              )}
                             </div>
                           ) : item.customization.selectedOptions ? (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                              {Object.entries(item.customization.selectedOptions).map(([grp, val]: [string, any], oIdx: number) => (
-                                <div key={oIdx} className="bg-white p-2 rounded-lg border border-amber-200/80 text-[11px]">
-                                  <strong className="text-amber-900">{grp}:</strong> {val}
-                                </div>
-                              ))}
+                              {Object.entries(item.customization.selectedOptions).map(
+                                ([grp, val]: [string, any], oIdx: number) => (
+                                  <div
+                                    key={oIdx}
+                                    className="bg-white p-2 rounded-lg border border-amber-200/80 text-[11px]"
+                                  >
+                                    <strong className="text-amber-900">{grp}:</strong> {val}
+                                  </div>
+                                ),
+                              )}
                             </div>
                           ) : null}
                         </div>
@@ -381,47 +427,79 @@ export function AdminOrdersPage() {
                       {item.measurementProfile && (
                         <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-1.5 text-xs text-emerald-950">
                           <strong className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">
-                            📏 Customer Measurement Profile ({item.measurementProfile.name || 'Fit Profile'}):
+                            📏 Customer Measurement Profile (
+                            {item.measurementProfile.name || 'Fit Profile'}):
                           </strong>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
                             {item.measurementProfile.chest && (
                               <div className="p-1.5 bg-white rounded border border-emerald-200">
-                                Chest: <strong>{item.measurementProfile.chest} {item.measurementProfile.unit || 'in'}</strong>
+                                Chest:{' '}
+                                <strong>
+                                  {item.measurementProfile.chest}{' '}
+                                  {item.measurementProfile.unit || 'in'}
+                                </strong>
                               </div>
                             )}
                             {item.measurementProfile.waist && (
                               <div className="p-1.5 bg-white rounded border border-emerald-200">
-                                Waist: <strong>{item.measurementProfile.waist} {item.measurementProfile.unit || 'in'}</strong>
+                                Waist:{' '}
+                                <strong>
+                                  {item.measurementProfile.waist}{' '}
+                                  {item.measurementProfile.unit || 'in'}
+                                </strong>
                               </div>
                             )}
                             {item.measurementProfile.shoulder && (
                               <div className="p-1.5 bg-white rounded border border-emerald-200">
-                                Shoulder: <strong>{item.measurementProfile.shoulder} {item.measurementProfile.unit || 'in'}</strong>
+                                Shoulder:{' '}
+                                <strong>
+                                  {item.measurementProfile.shoulder}{' '}
+                                  {item.measurementProfile.unit || 'in'}
+                                </strong>
                               </div>
                             )}
                             {item.measurementProfile.sleeve && (
                               <div className="p-1.5 bg-white rounded border border-emerald-200">
-                                Sleeve: <strong>{item.measurementProfile.sleeve} {item.measurementProfile.unit || 'in'}</strong>
+                                Sleeve:{' '}
+                                <strong>
+                                  {item.measurementProfile.sleeve}{' '}
+                                  {item.measurementProfile.unit || 'in'}
+                                </strong>
                               </div>
                             )}
                             {item.measurementProfile.jacketLength && (
                               <div className="p-1.5 bg-white rounded border border-emerald-200">
-                                Length: <strong>{item.measurementProfile.jacketLength} {item.measurementProfile.unit || 'in'}</strong>
+                                Length:{' '}
+                                <strong>
+                                  {item.measurementProfile.jacketLength}{' '}
+                                  {item.measurementProfile.unit || 'in'}
+                                </strong>
                               </div>
                             )}
                             {item.measurementProfile.trouserWaist && (
                               <div className="p-1.5 bg-white rounded border border-emerald-200">
-                                Pants Waist: <strong>{item.measurementProfile.trouserWaist} {item.measurementProfile.unit || 'in'}</strong>
+                                Pants Waist:{' '}
+                                <strong>
+                                  {item.measurementProfile.trouserWaist}{' '}
+                                  {item.measurementProfile.unit || 'in'}
+                                </strong>
                               </div>
                             )}
                             {item.measurementProfile.inseam && (
                               <div className="p-1.5 bg-white rounded border border-emerald-200">
-                                Inseam: <strong>{item.measurementProfile.inseam} {item.measurementProfile.unit || 'in'}</strong>
+                                Inseam:{' '}
+                                <strong>
+                                  {item.measurementProfile.inseam}{' '}
+                                  {item.measurementProfile.unit || 'in'}
+                                </strong>
                               </div>
                             )}
                             {item.measurementProfile.fitPreference && (
                               <div className="p-1.5 bg-white rounded border border-emerald-200">
-                                Fit: <strong>{item.measurementProfile.fitPreference.toUpperCase()}</strong>
+                                Fit:{' '}
+                                <strong>
+                                  {item.measurementProfile.fitPreference.toUpperCase()}
+                                </strong>
                               </div>
                             )}
                           </div>

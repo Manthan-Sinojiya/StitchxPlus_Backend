@@ -17,7 +17,14 @@ export class CustomizationService {
   }
 
   async getCustomizationForProduct(productIdOrSlug: string): Promise<{
-    product: { id: string; name: string; slug: string; basePrice: number; fitType?: string; images?: any[] } | null;
+    product: {
+      id: string;
+      name: string;
+      slug: string;
+      basePrice: number;
+      fitType?: string;
+      images?: any[];
+    } | null;
     groups: CustomizationOptionGroup[];
   }> {
     await this.customizationRepository.seedDefaultOptionsIfEmpty();
@@ -117,7 +124,9 @@ export class CustomizationService {
     if (productIdOrSlug && productIdOrSlug !== 'default') {
       const product =
         (await this.productRepository.findBySlug(productIdOrSlug)) ||
-        (mongoose.isValidObjectId(productIdOrSlug) ? await this.productRepository.findById(productIdOrSlug) : null);
+        (mongoose.isValidObjectId(productIdOrSlug)
+          ? await this.productRepository.findById(productIdOrSlug)
+          : null);
       if (product) {
         basePrice = product.basePrice;
       } else if (basePriceOverride && basePriceOverride > 0) {

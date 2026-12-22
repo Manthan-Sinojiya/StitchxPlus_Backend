@@ -4,7 +4,12 @@ import { ArrowRight, Star, Tag as TagIcon, ChevronLeft, ChevronRight, Quote } fr
 import { Badge, Accordion, Pagination } from '../components/ui';
 import { ProductCard } from '../components/common/ProductCard';
 import { SEOHead } from '../components/seo/SEOHead';
-import { contentService, CMSHomeData, CMSFAQItem, CMSTestimonial } from '../services/contentService';
+import {
+  contentService,
+  CMSHomeData,
+  CMSFAQItem,
+  CMSTestimonial,
+} from '../services/contentService';
 import { productService } from '../services/productService';
 import { categoryService } from '../services/categoryService';
 import { Product, Category, CustomSection, HomeLayoutSection } from '@stitchx/shared';
@@ -15,7 +20,8 @@ const HERO_SLIDES = [
   {
     subtitle: 'DISCOVER THE ART OF MODERN DRESSING',
     title: 'Find Your Signature Style',
-    subtext: 'Experience bespoke custom menswear, 3D digital suit customization, and Italian wool fabrics tailored precisely to your silhouette.',
+    subtext:
+      'Experience bespoke custom menswear, 3D digital suit customization, and Italian wool fabrics tailored precisely to your silhouette.',
     ctaText: 'Shop Collection',
     ctaLink: '/collections',
     image: '/images/hero/suit1.jpg',
@@ -33,14 +39,14 @@ const HERO_SLIDES = [
   {
     subtitle: 'THE TUXEDO ATELIER',
     title: 'Black Tie Luxury Collection',
-    subtext: 'Elevate your formal wardrobe with velvet lapels, satin trimmings, and anatomical precision fit.',
+    subtext:
+      'Elevate your formal wardrobe with velvet lapels, satin trimmings, and anatomical precision fit.',
     ctaText: 'Explore Eveningwear',
     ctaLink: '/collections?category=tuxedos',
     image: '/images/hero/suit3.jpg',
     altText: 'Stitchx Plus Bespoke Evening Tuxedo Satin Lapel',
   },
 ];
-
 
 export function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -90,43 +96,47 @@ export function HomePage() {
       productService.getProducts({ limit: 40 }).catch(() => ({ success: false, data: null })),
       contentService.getCustomSections().catch(() => []),
       contentService.getHomeLayout().catch(() => []),
-    ]).then(([homeRes, faqRes, testRes, catRes, prodRes, secRes, layoutRes]) => {
-      if (homeRes) setHomeData(homeRes);
-      if (Array.isArray(faqRes)) setFaqItems(faqRes);
-      if (Array.isArray(testRes)) setTestimonialsItems(testRes);
+    ])
+      .then(([homeRes, faqRes, testRes, catRes, prodRes, secRes, layoutRes]) => {
+        if (homeRes) setHomeData(homeRes);
+        if (Array.isArray(faqRes)) setFaqItems(faqRes);
+        if (Array.isArray(testRes)) setTestimonialsItems(testRes);
 
-      if (catRes && catRes.success && Array.isArray(catRes.data)) {
-        setAllCategories(catRes.data);
-        const rootCats = catRes.data.filter((c: any) => !c.parentCategory || c.isTopLevel || c.type === 'department');
-        setCategories(rootCats);
-      }
-
-      if (prodRes && prodRes.success && prodRes.data) {
-        const list = Array.isArray(prodRes.data.products)
-          ? prodRes.data.products
-          : Array.isArray(prodRes.data)
-            ? (prodRes.data as any)
-            : [];
-        if (list.length > 0) {
-          setAllProducts(list);
-          setFetchedProducts(list);
+        if (catRes && catRes.success && Array.isArray(catRes.data)) {
+          setAllCategories(catRes.data);
+          const rootCats = catRes.data.filter(
+            (c: any) => !c.parentCategory || c.isTopLevel || c.type === 'department',
+          );
+          setCategories(rootCats);
         }
-      }
 
-      if (Array.isArray(secRes) && secRes.length > 0) {
-        setCustomSections(secRes);
-        const activeSecs = secRes.filter((s) => s.isActive !== false);
-        if (activeSecs.length > 0) {
-          setActiveTab(activeSecs[0].code);
+        if (prodRes && prodRes.success && prodRes.data) {
+          const list = Array.isArray(prodRes.data.products)
+            ? prodRes.data.products
+            : Array.isArray(prodRes.data)
+              ? (prodRes.data as any)
+              : [];
+          if (list.length > 0) {
+            setAllProducts(list);
+            setFetchedProducts(list);
+          }
         }
-      }
 
-      if (Array.isArray(layoutRes)) {
-        setHomeLayoutSections(layoutRes);
-      }
-    }).finally(() => {
-      setLoadingData(false);
-    });
+        if (Array.isArray(secRes) && secRes.length > 0) {
+          setCustomSections(secRes);
+          const activeSecs = secRes.filter((s) => s.isActive !== false);
+          if (activeSecs.length > 0) {
+            setActiveTab(activeSecs[0].code);
+          }
+        }
+
+        if (Array.isArray(layoutRes)) {
+          setHomeLayoutSections(layoutRes);
+        }
+      })
+      .finally(() => {
+        setLoadingData(false);
+      });
   };
 
   useEffect(() => {
@@ -144,16 +154,25 @@ export function HomePage() {
             }
           }
         })
-        .catch(() => { });
+        .catch(() => {});
     };
     const handleLayoutUpdate = () => {
-      contentService.getHomeLayout().then((layout) => setHomeLayoutSections(layout || [])).catch(() => { });
+      contentService
+        .getHomeLayout()
+        .then((layout) => setHomeLayoutSections(layout || []))
+        .catch(() => {});
     };
     const handleFaqUpdate = () => {
-      contentService.getFaqContent().then((items) => setFaqItems(items || [])).catch(() => { });
+      contentService
+        .getFaqContent()
+        .then((items) => setFaqItems(items || []))
+        .catch(() => {});
     };
     const handleTestimonialsUpdate = () => {
-      contentService.getTestimonialsContent().then((items) => setTestimonialsItems(items || [])).catch(() => { });
+      contentService
+        .getTestimonialsContent()
+        .then((items) => setTestimonialsItems(items || []))
+        .catch(() => {});
     };
 
     window.addEventListener('custom-sections-updated', handleSectionsUpdate);
@@ -170,83 +189,111 @@ export function HomePage() {
   }, []);
 
   // Helper to compute exact product count for a root category/department
-  const getCategoryProductCount = useCallback((rootCat: Category): number => {
-    if (typeof (rootCat as any).productCount === 'number') {
-      return (rootCat as any).productCount;
-    }
-    if (!allProducts || allProducts.length === 0) return 0;
-    const rootId = String((rootCat as any)._id || rootCat.id || '').toLowerCase();
-    const rootSlug = (rootCat.slug || '').toLowerCase();
-
-    // Collect all subcategory IDs & slugs under this root category
-    const matchingCatIds = new Set<string>();
-    const matchingCatSlugs = new Set<string>();
-    if (rootId) matchingCatIds.add(rootId);
-    if (rootSlug) matchingCatSlugs.add(rootSlug);
-
-    allCategories.forEach((c: any) => {
-      const catId = String(c._id || c.id || '').toLowerCase();
-      const catSlug = (c.slug || '').toLowerCase();
-      const parentId = String(
-        typeof c.parentCategory === 'object' && c.parentCategory
-          ? c.parentCategory._id || c.parentCategory.id
-          : c.parentCategory || '',
-      ).toLowerCase();
-      const parentSlug = (
-        typeof c.parentCategory === 'object' && c.parentCategory ? c.parentCategory.slug : ''
-      ).toLowerCase();
-
-      if ((parentId && parentId === rootId) || (parentSlug && parentSlug === rootSlug)) {
-        if (catId) matchingCatIds.add(catId);
-        if (catSlug) matchingCatSlugs.add(catSlug);
+  const getCategoryProductCount = useCallback(
+    (rootCat: Category): number => {
+      if (typeof (rootCat as any).productCount === 'number') {
+        return (rootCat as any).productCount;
       }
-    });
+      if (!allProducts || allProducts.length === 0) return 0;
+      const rootId = String((rootCat as any)._id || rootCat.id || '').toLowerCase();
+      const rootSlug = (rootCat.slug || '').toLowerCase();
 
-    return allProducts.filter((p: any) => {
-      const pCatObj = typeof p.category === 'object' && p.category ? p.category : null;
-      const pCatId = String(pCatObj ? pCatObj._id || pCatObj.id : p.category || '').toLowerCase();
-      const pCatSlug = (pCatObj ? pCatObj.slug : p.categorySlug || '').toLowerCase();
-      const pParentCatId = pCatObj
-        ? String(
-          typeof pCatObj.parentCategory === 'object' && pCatObj.parentCategory
-            ? pCatObj.parentCategory._id || pCatObj.parentCategory.id
-            : pCatObj.parentCategory || '',
-        ).toLowerCase()
-        : '';
-      const pParentCatSlug = (
-        pCatObj && typeof pCatObj.parentCategory === 'object' && pCatObj.parentCategory
-          ? pCatObj.parentCategory.slug
-          : ''
-      ).toLowerCase();
+      // Collect all subcategory IDs & slugs under this root category
+      const matchingCatIds = new Set<string>();
+      const matchingCatSlugs = new Set<string>();
+      if (rootId) matchingCatIds.add(rootId);
+      if (rootSlug) matchingCatSlugs.add(rootSlug);
 
-      return (
-        (pCatId && matchingCatIds.has(pCatId)) ||
-        (pCatSlug && matchingCatSlugs.has(pCatSlug)) ||
-        (pParentCatId && matchingCatIds.has(pParentCatId)) ||
-        (pParentCatSlug && matchingCatSlugs.has(pParentCatSlug))
-      );
-    }).length;
-  }, [allProducts, allCategories]);
+      allCategories.forEach((c: any) => {
+        const catId = String(c._id || c.id || '').toLowerCase();
+        const catSlug = (c.slug || '').toLowerCase();
+        const parentId = String(
+          typeof c.parentCategory === 'object' && c.parentCategory
+            ? c.parentCategory._id || c.parentCategory.id
+            : c.parentCategory || '',
+        ).toLowerCase();
+        const parentSlug = (
+          typeof c.parentCategory === 'object' && c.parentCategory ? c.parentCategory.slug : ''
+        ).toLowerCase();
+
+        if ((parentId && parentId === rootId) || (parentSlug && parentSlug === rootSlug)) {
+          if (catId) matchingCatIds.add(catId);
+          if (catSlug) matchingCatSlugs.add(catSlug);
+        }
+      });
+
+      return allProducts.filter((p: any) => {
+        const pCatObj = typeof p.category === 'object' && p.category ? p.category : null;
+        const pCatId = String(pCatObj ? pCatObj._id || pCatObj.id : p.category || '').toLowerCase();
+        const pCatSlug = (pCatObj ? pCatObj.slug : p.categorySlug || '').toLowerCase();
+        const pParentCatId = pCatObj
+          ? String(
+              typeof pCatObj.parentCategory === 'object' && pCatObj.parentCategory
+                ? pCatObj.parentCategory._id || pCatObj.parentCategory.id
+                : pCatObj.parentCategory || '',
+            ).toLowerCase()
+          : '';
+        const pParentCatSlug = (
+          pCatObj && typeof pCatObj.parentCategory === 'object' && pCatObj.parentCategory
+            ? pCatObj.parentCategory.slug
+            : ''
+        ).toLowerCase();
+
+        return (
+          (pCatId && matchingCatIds.has(pCatId)) ||
+          (pCatSlug && matchingCatSlugs.has(pCatSlug)) ||
+          (pParentCatId && matchingCatIds.has(pParentCatId)) ||
+          (pParentCatSlug && matchingCatSlugs.has(pParentCatSlug))
+        );
+      }).length;
+    },
+    [allProducts, allCategories],
+  );
 
   // Filter product cards based on active tab — memoized to avoid re-filtering on every render
   const filteredShowcaseProducts = useMemo(() => {
     return fetchedProducts.filter((p: any) => {
       if (p.status && p.status !== 'active') return false;
 
-      const tags = Array.isArray(p.tags) ? p.tags : (Array.isArray(p.customSections) ? p.customSections : []);
+      const tags = Array.isArray(p.tags)
+        ? p.tags
+        : Array.isArray(p.customSections)
+          ? p.customSections
+          : [];
       const collections = Array.isArray(p.collections) ? p.collections : [];
 
       if (activeTab === 'new') {
-        return p.isNew === true || tags.includes('new') || tags.includes('new-arrivals') || collections.includes('new');
+        return (
+          p.isNew === true ||
+          tags.includes('new') ||
+          tags.includes('new-arrivals') ||
+          collections.includes('new')
+        );
       }
       if (activeTab === 'bestsellers') {
-        return p.isFeatured === true || tags.includes('bestseller') || tags.includes('bestsellers') || collections.includes('bestsellers');
+        return (
+          p.isFeatured === true ||
+          tags.includes('bestseller') ||
+          tags.includes('bestsellers') ||
+          collections.includes('bestsellers')
+        );
       }
       if (activeTab === 'sale') {
-        return p.isOnSale === true || p.isSale === true || (typeof p.compareAtPrice === 'number' && p.compareAtPrice > p.basePrice) || tags.includes('sale') || collections.includes('sale');
+        return (
+          p.isOnSale === true ||
+          p.isSale === true ||
+          (typeof p.compareAtPrice === 'number' && p.compareAtPrice > p.basePrice) ||
+          tags.includes('sale') ||
+          collections.includes('sale')
+        );
       }
       if (activeTab === 'deals') {
-        return p.isDeal === true || tags.includes('deal') || tags.includes('deals') || collections.includes('deals');
+        return (
+          p.isDeal === true ||
+          tags.includes('deal') ||
+          tags.includes('deals') ||
+          collections.includes('deals')
+        );
       }
 
       // Filter by custom section code or tag
@@ -265,7 +312,7 @@ export function HomePage() {
   const totalShowcasePages = Math.ceil(filteredShowcaseProducts.length / showcaseItemsPerPage);
   const displayProducts = filteredShowcaseProducts.slice(
     (showcasePage - 1) * showcaseItemsPerPage,
-    showcasePage * showcaseItemsPerPage
+    showcasePage * showcaseItemsPerPage,
   );
 
   const handleTabChange = (code: string) => {
@@ -280,56 +327,101 @@ export function HomePage() {
   const activeHeroSlides =
     homeData?.slides && homeData.slides.length > 0
       ? homeData.slides.map((s) => ({
-        ...s,
-        image: isLegacyUnsplashImg(s.image) ? '/images/hero/suit1.jpg' : s.image,
-      }))
+          ...s,
+          image: isLegacyUnsplashImg(s.image) ? '/images/hero/suit1.jpg' : s.image,
+        }))
       : homeData?.hero?.image && !isLegacyUnsplashImg(homeData.hero.image)
         ? [
-          {
-            subtitle: homeData.hero.headline ? 'STITCHX PLUS BESPOKE' : 'DISCOVER THE ART OF MODERN DRESSING',
-            title: homeData.hero.headline || 'Find Your Signature Style',
-            subtext: homeData.hero.subtext || 'Experience bespoke custom menswear, 3D digital suit customization, and Italian wool fabrics.',
-            ctaText: homeData.hero.ctaText || 'Shop Collection',
-            ctaLink: homeData.hero.ctaLink || '/collections',
-            image: homeData.hero.image,
-            altText: homeData.hero.altText || 'Stitchx Plus Homepage Hero Banner',
-          },
-        ]
+            {
+              subtitle: homeData.hero.headline
+                ? 'STITCHX PLUS BESPOKE'
+                : 'DISCOVER THE ART OF MODERN DRESSING',
+              title: homeData.hero.headline || 'Find Your Signature Style',
+              subtext:
+                homeData.hero.subtext ||
+                'Experience bespoke custom menswear, 3D digital suit customization, and Italian wool fabrics.',
+              ctaText: homeData.hero.ctaText || 'Shop Collection',
+              ctaLink: homeData.hero.ctaLink || '/collections',
+              image: homeData.hero.image,
+              altText: homeData.hero.altText || 'Stitchx Plus Homepage Hero Banner',
+            },
+          ]
         : HERO_SLIDES;
 
   const currentSlide = activeHeroSlides[activeSlide % activeHeroSlides.length] || HERO_SLIDES[0];
 
   // Active showcase tabs configured by admin
-  const activeShowcaseTabs = (customSections.length > 0
-    ? customSections
-    : [
-      { id: 'tab-new', name: 'New Arrivals', code: 'new', isActive: true },
-      { id: 'tab-bestsellers', name: 'Best Sellers', code: 'bestsellers', isActive: true },
-      { id: 'tab-sale', name: 'On Sale', code: 'sale', isActive: true },
-      { id: 'tab-deals', name: 'Special Deals', code: 'deals', isActive: true },
-    ]
+  const activeShowcaseTabs = (
+    customSections.length > 0
+      ? customSections
+      : [
+          { id: 'tab-new', name: 'New Arrivals', code: 'new', isActive: true },
+          { id: 'tab-bestsellers', name: 'Best Sellers', code: 'bestsellers', isActive: true },
+          { id: 'tab-sale', name: 'On Sale', code: 'sale', isActive: true },
+          { id: 'tab-deals', name: 'Special Deals', code: 'deals', isActive: true },
+        ]
   ).filter((s) => s.isActive !== false);
 
   // Active homepage layout sections
-  const activeLayoutSections = homeLayoutSections.length > 0
-    ? homeLayoutSections.filter((sec) => sec.isActive !== false)
-    : [
-      { id: 'sec_hero', type: 'hero', title: 'Hero Banner', isActive: true, sortOrder: 1 },
-      { id: 'sec_showcase', type: 'showcase_tabs', title: 'Product Showcase', isActive: true, sortOrder: 2 },
-      { id: 'sec_categories', type: 'categories', title: 'Categories Grid', isActive: true, sortOrder: 3 },
-      { id: 'sec_curated', type: 'curated_collections' as any, title: 'Curated Collections', isActive: true, sortOrder: 4 },
-      { id: 'sec_blog', type: 'blog' as any, title: 'Atelier Journal', isActive: true, sortOrder: 5 },
-      { id: 'sec_faq', type: 'faq', title: 'FAQ', isActive: true, sortOrder: 6 },
-      { id: 'sec_testimonials', type: 'testimonials', title: 'Testimonials', isActive: true, sortOrder: 7 },
-      { id: 'sec_newsletter', type: 'newsletter', title: 'Newsletter', isActive: true, sortOrder: 8 },
-    ];
+  const activeLayoutSections =
+    homeLayoutSections.length > 0
+      ? homeLayoutSections.filter((sec) => sec.isActive !== false)
+      : [
+          { id: 'sec_hero', type: 'hero', title: 'Hero Banner', isActive: true, sortOrder: 1 },
+          {
+            id: 'sec_showcase',
+            type: 'showcase_tabs',
+            title: 'Product Showcase',
+            isActive: true,
+            sortOrder: 2,
+          },
+          {
+            id: 'sec_categories',
+            type: 'categories',
+            title: 'Categories Grid',
+            isActive: true,
+            sortOrder: 3,
+          },
+          {
+            id: 'sec_curated',
+            type: 'curated_collections' as any,
+            title: 'Curated Collections',
+            isActive: true,
+            sortOrder: 4,
+          },
+          {
+            id: 'sec_blog',
+            type: 'blog' as any,
+            title: 'Atelier Journal',
+            isActive: true,
+            sortOrder: 5,
+          },
+          { id: 'sec_faq', type: 'faq', title: 'FAQ', isActive: true, sortOrder: 6 },
+          {
+            id: 'sec_testimonials',
+            type: 'testimonials',
+            title: 'Testimonials',
+            isActive: true,
+            sortOrder: 7,
+          },
+          {
+            id: 'sec_newsletter',
+            type: 'newsletter',
+            title: 'Newsletter',
+            isActive: true,
+            sortOrder: 8,
+          },
+        ];
 
   // Render individual homepage section by type
   const renderSection = (sectionItem: HomeLayoutSection) => {
     switch (sectionItem.type) {
       case 'hero':
         return (
-          <section key={sectionItem.id} className="relative w-full overflow-hidden bg-slate-950 text-white min-h-[480px] sm:min-h-[560px] md:min-h-[620px] lg:min-h-[680px] 3xl:min-h-[780px] 4k:min-h-[880px] max-h-[1000px] flex flex-col justify-between">
+          <section
+            key={sectionItem.id}
+            className="relative w-full overflow-hidden bg-slate-950 text-white min-h-[480px] sm:min-h-[560px] md:min-h-[620px] lg:min-h-[680px] 3xl:min-h-[780px] 4k:min-h-[880px] max-h-[1000px] flex flex-col justify-between"
+          >
             <div className="absolute inset-0 z-0">
               <img
                 src={currentSlide.image}
@@ -380,10 +472,11 @@ export function HomePage() {
                 <button
                   key={idx}
                   onClick={() => setActiveSlide(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide % activeHeroSlides.length === idx
-                    ? 'w-12 bg-amber-400 shadow-xs'
-                    : 'w-8 bg-white/40 hover:bg-white/70'
-                    }`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    activeSlide % activeHeroSlides.length === idx
+                      ? 'w-12 bg-amber-400 shadow-xs'
+                      : 'w-8 bg-white/40 hover:bg-white/70'
+                  }`}
                   aria-label={`Go to hero slide ${idx + 1}`}
                 />
               ))}
@@ -393,17 +486,21 @@ export function HomePage() {
 
       case 'showcase_tabs':
         return (
-          <section key={sectionItem.id} className="space-y-8 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4">
+          <section
+            key={sectionItem.id}
+            className="space-y-8 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4"
+          >
             {/* Showcase Tabs Bar with Admin Sequence */}
             <div className="flex items-center justify-start sm:justify-center border-b border-neutral-200 gap-4 sm:gap-8 lg:gap-10 pb-1 overflow-x-auto no-scrollbar scrollbar-none">
               {activeShowcaseTabs.map((sec) => (
                 <button
                   key={sec.id || sec.code}
                   onClick={() => handleTabChange(sec.code)}
-                  className={`text-sm sm:text-base lg:text-lg pb-3 transition-colors shrink-0 ${activeTab === sec.code
-                    ? 'font-bold text-neutral-950 border-b-2 border-black -mb-[2px]'
-                    : 'font-normal text-neutral-500 hover:text-neutral-900'
-                    }`}
+                  className={`text-sm sm:text-base lg:text-lg pb-3 transition-colors shrink-0 ${
+                    activeTab === sec.code
+                      ? 'font-bold text-neutral-950 border-b-2 border-black -mb-[2px]'
+                      : 'font-normal text-neutral-500 hover:text-neutral-900'
+                  }`}
                 >
                   {sec.name}
                 </button>
@@ -414,7 +511,10 @@ export function HomePage() {
             {loadingData ? (
               <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 4k:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 3xl:gap-10">
                 {Array.from({ length: 4 }).map((_, idx) => (
-                  <div key={idx} className="space-y-4 rounded-3xl bg-slate-50 p-4 border border-slate-200/60 animate-pulse">
+                  <div
+                    key={idx}
+                    className="space-y-4 rounded-3xl bg-slate-50 p-4 border border-slate-200/60 animate-pulse"
+                  >
                     <div className="aspect-[3/4] w-full rounded-2xl bg-slate-200/80" />
                     <div className="space-y-2.5 pt-1">
                       <div className="h-3 w-1/4 bg-slate-200/80 rounded-full" />
@@ -441,7 +541,11 @@ export function HomePage() {
                 <TagIcon className="w-8 h-8 text-amber-500 mx-auto opacity-70" />
                 <h4 className="text-base font-bold text-slate-800">No Data Found</h4>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  No products available under <strong>{activeShowcaseTabs.find((t) => t.code === activeTab)?.name || activeTab}</strong> at this time.
+                  No products available under{' '}
+                  <strong>
+                    {activeShowcaseTabs.find((t) => t.code === activeTab)?.name || activeTab}
+                  </strong>{' '}
+                  at this time.
                 </p>
               </div>
             )}
@@ -459,10 +563,13 @@ export function HomePage() {
           </section>
         );
 
-      case 'categories':
+      case 'categories': {
         const isScrollableCategories = categories.length > 4;
         return (
-          <section key={sectionItem.id} className="space-y-6 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4">
+          <section
+            key={sectionItem.id}
+            className="space-y-6 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4"
+          >
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-4">
               <div>
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-amber-500/10 text-amber-600 border border-amber-500/20 mb-2">
@@ -474,7 +581,8 @@ export function HomePage() {
               </div>
               <div className="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto">
                 <p className="text-sm text-slate-600 max-w-md hidden sm:block">
-                  Browse our luxury departments and tailored collections. Click any card to explore all products.
+                  Browse our luxury departments and tailored collections. Click any card to explore
+                  all products.
                 </p>
                 {isScrollableCategories && (
                   <div className="flex items-center gap-2 shrink-0">
@@ -503,7 +611,10 @@ export function HomePage() {
             {loadingData ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
                 {Array.from({ length: 4 }).map((_, idx) => (
-                  <div key={idx} className="aspect-[4/5] w-full rounded-3xl bg-slate-200/80 animate-pulse p-4 flex flex-col justify-end border border-slate-200/60">
+                  <div
+                    key={idx}
+                    className="aspect-[4/5] w-full rounded-3xl bg-slate-200/80 animate-pulse p-4 flex flex-col justify-end border border-slate-200/60"
+                  >
                     <div className="h-16 w-full rounded-2xl bg-white/70 backdrop-blur-sm" />
                   </div>
                 ))}
@@ -526,10 +637,11 @@ export function HomePage() {
                     <Link
                       key={cat.id || (cat as any)._id}
                       to={`/collections?category=${cat.slug}`}
-                      className={`group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1.5 cursor-pointer border border-slate-200/80 aspect-[4/5] flex flex-col justify-end bg-slate-950 ${isScrollableCategories
-                        ? 'w-[85%] sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-2*1.5rem)/3)] lg:w-[calc((100%-3*1.5rem)/4)] shrink-0 snap-start'
-                        : ''
-                        }`}
+                      className={`group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1.5 cursor-pointer border border-slate-200/80 aspect-[4/5] flex flex-col justify-end bg-slate-950 ${
+                        isScrollableCategories
+                          ? 'w-[85%] sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-2*1.5rem)/3)] lg:w-[calc((100%-3*1.5rem)/4)] shrink-0 snap-start'
+                          : ''
+                      }`}
                     >
                       {/* Full-bleed Background Image */}
                       <img
@@ -565,13 +677,20 @@ export function HomePage() {
             )}
           </section>
         );
+      }
 
       case 'curated_collections' as any:
         return <CuratedCollectionsSection key={sectionItem.id} />;
 
       case 'blog' as any:
       case 'blogs' as any:
-        return <BlogSection key={sectionItem.id} title={sectionItem.title} subtitle={sectionItem.subtitle} />;
+        return (
+          <BlogSection
+            key={sectionItem.id}
+            title={sectionItem.title}
+            subtitle={sectionItem.subtitle}
+          />
+        );
 
       case 'custom_promo':
         return (
@@ -595,7 +714,9 @@ export function HomePage() {
                   {sectionItem.heading || sectionItem.title}
                 </h2>
                 {sectionItem.subtext && (
-                  <p className="text-sm text-slate-200 leading-relaxed font-sans">{sectionItem.subtext}</p>
+                  <p className="text-sm text-slate-200 leading-relaxed font-sans">
+                    {sectionItem.subtext}
+                  </p>
                 )}
                 {sectionItem.ctaText && (
                   <div className="pt-2">
@@ -623,7 +744,10 @@ export function HomePage() {
 
       case 'faq':
         return (
-          <section key={sectionItem.id} className="space-y-6 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4">
+          <section
+            key={sectionItem.id}
+            className="space-y-6 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 pt-10 pb-4"
+          >
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-4">
               <div>
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-amber-500/10 text-amber-600 border border-amber-500/20 mb-2">
@@ -636,7 +760,8 @@ export function HomePage() {
                 </h2>
               </div>
               <p className="text-sm text-slate-600 max-w-md hidden sm:block">
-                {sectionItem.subtitle || 'Learn more about our digital measurement patterns, Italian wool sourcing, and fitting guarantee.'}
+                {sectionItem.subtitle ||
+                  'Learn more about our digital measurement patterns, Italian wool sourcing, and fitting guarantee.'}
               </p>
             </div>
 
@@ -644,40 +769,44 @@ export function HomePage() {
               items={
                 faqItems && Array.isArray(faqItems) && faqItems.length > 0
                   ? faqItems.map((item) => ({
-                    id: item.id,
-                    title: item.question,
-                    content: item.answer,
-                  }))
+                      id: item.id,
+                      title: item.question,
+                      content: item.answer,
+                    }))
                   : [
-                    {
-                      id: 'faq-1',
-                      title: 'How accurate is the digital pattern measurement system?',
-                      content:
-                        'Our digital fit algorithm asks 6 key physical metrics and calculates over 30 micro-body variables with 99.4% tailor accuracy.',
-                    },
-                    {
-                      id: 'faq-2',
-                      title: 'What fabrics do you source?',
-                      content:
-                        'We exclusively partner with heritage mills in Biella and Como, Italy including Loro Piana, Vitale Barberis Canonico, and Dormeuil.',
-                    },
-                    {
-                      id: 'faq-3',
-                      title: 'What if my suit needs minor adjustments?',
-                      content:
-                        'We cover up to $75 in local tailoring credits or provide a complete free remake if your garment falls outside our Fit Guarantee.',
-                    },
-                  ]
+                      {
+                        id: 'faq-1',
+                        title: 'How accurate is the digital pattern measurement system?',
+                        content:
+                          'Our digital fit algorithm asks 6 key physical metrics and calculates over 30 micro-body variables with 99.4% tailor accuracy.',
+                      },
+                      {
+                        id: 'faq-2',
+                        title: 'What fabrics do you source?',
+                        content:
+                          'We exclusively partner with heritage mills in Biella and Como, Italy including Loro Piana, Vitale Barberis Canonico, and Dormeuil.',
+                      },
+                      {
+                        id: 'faq-3',
+                        title: 'What if my suit needs minor adjustments?',
+                        content:
+                          'We cover up to $75 in local tailoring credits or provide a complete free remake if your garment falls outside our Fit Guarantee.',
+                      },
+                    ]
               }
             />
           </section>
         );
 
       case 'testimonials': {
-        const displayList = testimonialsItems.length > 0 ? testimonialsItems : homeData?.testimonials || [];
+        const displayList =
+          testimonialsItems.length > 0 ? testimonialsItems : homeData?.testimonials || [];
         if (!displayList || displayList.length === 0) return null;
         return (
-          <section key={sectionItem.id} className="py-12 lg:py-16 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 overflow-hidden">
+          <section
+            key={sectionItem.id}
+            className="py-12 lg:py-16 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1920px] 4k:max-w-[2400px] mx-auto px-4 sm:px-6 lg:px-8 3xl:px-12 4k:px-16 overflow-hidden"
+          >
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
               <div className="space-y-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase bg-amber-50 text-amber-800 border border-amber-200/80">
@@ -690,7 +819,8 @@ export function HomePage() {
                     : 'Words From Our Bespoke Clientele'}
                 </h2>
                 <p className="text-sm text-slate-500 max-w-lg">
-                  {sectionItem.subtitle || 'Endorsements from distinguished patrons, executives, and sartorial connoisseurs.'}
+                  {sectionItem.subtitle ||
+                    'Endorsements from distinguished patrons, executives, and sartorial connoisseurs.'}
                 </p>
               </div>
 
@@ -771,8 +901,11 @@ export function HomePage() {
   return (
     <div className="w-full space-y-4">
       <SEOHead
-        title={homeData?.hero?.seoTitle || "Custom Menswear & Bespoke Suits | Stitchx Plus Atelier"}
-        description={homeData?.hero?.seoDescription || "Experience bespoke custom menswear, 3D digital suit customization, Italian wool fabrics, and precision measurements tailored to your silhouette."}
+        title={homeData?.hero?.seoTitle || 'Custom Menswear & Bespoke Suits | Stitchx Plus Atelier'}
+        description={
+          homeData?.hero?.seoDescription ||
+          'Experience bespoke custom menswear, 3D digital suit customization, Italian wool fabrics, and precision measurements tailored to your silhouette.'
+        }
       />
 
       {/* Render all Homepage sections dynamically in sequence configured by Admin */}

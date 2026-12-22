@@ -1,10 +1,11 @@
 import { v2 as cloudinary } from 'cloudinary';
-import { AppError } from '../utils/appError';
+import { env } from '../config/env.js';
+import { AppError } from '../utils/appError.js';
 
 // Configure Cloudinary from environment
-const cloudName = process.env.CLOUDINARY_CLOUD_NAME || 'demo_cloud';
-const apiKey = process.env.CLOUDINARY_API_KEY || '1234567890';
-const apiSecret = process.env.CLOUDINARY_API_SECRET || 'sample_secret';
+const cloudName = env.CLOUDINARY_CLOUD_NAME;
+const apiKey = env.CLOUDINARY_API_KEY;
+const apiSecret = env.CLOUDINARY_API_SECRET;
 
 cloudinary.config({
   cloud_name: cloudName,

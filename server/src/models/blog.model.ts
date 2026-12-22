@@ -39,7 +39,7 @@ const blogSchema = new Schema<IBlogDocument>(
         return ret;
       },
     },
-  }
+  },
 );
 
 blogSchema.index({ slug: 1 });

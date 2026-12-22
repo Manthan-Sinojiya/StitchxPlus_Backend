@@ -57,7 +57,10 @@ export const OrderConfirmationPage: React.FC = () => {
   if (error || !order) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center space-y-6">
-        <SEOHead title="Order Confirmation | Stitchx Plus LLC" description="Bespoke Order Confirmation" />
+        <SEOHead
+          title="Order Confirmation | Stitchx Plus LLC"
+          description="Bespoke Order Confirmation"
+        />
         <h2 className="text-2xl font-bold font-heading text-navy-900">Order Not Found</h2>
         <p className="text-navy-600 text-sm">{error || "We couldn't locate this order."}</p>
         <Link to="/collections">
@@ -98,7 +101,8 @@ export const OrderConfirmationPage: React.FC = () => {
             Thank You For Your Bespoke Order
           </h1>
           <p className="text-navy-200 text-sm max-w-lg mx-auto">
-            Order <strong className="text-gold-400 font-mono">#{order.orderNumber}</strong> has been transmitted to our master tailors.
+            Order <strong className="text-gold-400 font-mono">#{order.orderNumber}</strong> has been
+            transmitted to our master tailors.
           </p>
         </div>
 
@@ -175,7 +179,10 @@ export const OrderConfirmationPage: React.FC = () => {
 
             <div className="space-y-4">
               {order.items.map((item, idx) => (
-                <div key={idx} className="flex gap-4 items-start pb-4 border-b border-navy-50 last:border-0 last:pb-0">
+                <div
+                  key={idx}
+                  className="flex gap-4 items-start pb-4 border-b border-navy-50 last:border-0 last:pb-0"
+                >
                   <div className="w-16 h-20 bg-navy-50 rounded-xl overflow-hidden flex-shrink-0 border border-navy-100">
                     <img
                       src={
@@ -227,7 +234,9 @@ export const OrderConfirmationPage: React.FC = () => {
                   <strong className="font-bold text-navy-900 block">
                     {order.shippingAddress.firstName} {order.shippingAddress.lastName}
                   </strong>
-                  <p>{order.shippingAddress.street}, {order.shippingAddress.apartment}</p>
+                  <p>
+                    {order.shippingAddress.street}, {order.shippingAddress.apartment}
+                  </p>
                   <p>
                     {order.shippingAddress.city}, {order.shippingAddress.state}{' '}
                     {order.shippingAddress.zipCode}, {order.shippingAddress.country}

@@ -64,7 +64,13 @@ export const adminService = {
   },
 
   // Product CRUD
-  getProducts: async (params?: { page?: number; limit?: number; category?: string; status?: string; search?: string }) => {
+  getProducts: async (params?: {
+    page?: number;
+    limit?: number;
+    category?: string;
+    status?: string;
+    search?: string;
+  }) => {
     const query = new URLSearchParams();
     if (params?.page) query.append('page', String(params.page));
     if (params?.limit) query.append('limit', String(params.limit));
@@ -197,7 +203,12 @@ export const adminService = {
   },
 
   // Order Management & Status Workflow
-  getAdminOrders: async (params?: { page?: number; limit?: number; status?: string; search?: string }) => {
+  getAdminOrders: async (params?: {
+    page?: number;
+    limit?: number;
+    status?: string;
+    search?: string;
+  }) => {
     const query = new URLSearchParams();
     if (params?.page) query.append('page', String(params.page));
     if (params?.limit) query.append('limit', String(params.limit));
@@ -209,7 +220,12 @@ export const adminService = {
     return res.data || { orders: [], totalPages: 1 };
   },
 
-  getOrders: async (params?: { page?: number; limit?: number; status?: string; search?: string }) => {
+  getOrders: async (params?: {
+    page?: number;
+    limit?: number;
+    status?: string;
+    search?: string;
+  }) => {
     const query = new URLSearchParams();
     if (params?.page) query.append('page', String(params.page));
     if (params?.limit) query.append('limit', String(params.limit));
@@ -273,8 +289,11 @@ export const adminService = {
 
   // Cloudinary Signed Image Uploads
   getCloudinarySignature: async (folder: string = 'stitchx_uploads') => {
-    const res = await apiClient.get<any>(`/admin/cloudinary-signature?folder=${encodeURIComponent(folder)}`);
-    if (!res.success) throw new Error(res.error?.message || 'Failed to get Cloudinary upload signature');
+    const res = await apiClient.get<any>(
+      `/admin/cloudinary-signature?folder=${encodeURIComponent(folder)}`,
+    );
+    if (!res.success)
+      throw new Error(res.error?.message || 'Failed to get Cloudinary upload signature');
     return res.data;
   },
 
@@ -285,7 +304,13 @@ export const adminService = {
   },
 
   // Email Center
-  sendAdminEmail: async (payload: { to?: string; broadcastTo?: string; subject: string; message: string; templateType?: string }) => {
+  sendAdminEmail: async (payload: {
+    to?: string;
+    broadcastTo?: string;
+    subject: string;
+    message: string;
+    templateType?: string;
+  }) => {
     const res = await apiClient.post<any>('/admin/emails/send', payload);
     if (!res.success) throw new Error(res.error?.message || 'Failed to dispatch email');
     return res.data;
@@ -302,13 +327,21 @@ export const adminService = {
     return res.data || { roles: [], availablePermissions: [] };
   },
 
-  createRole: async (roleData: { name: string; slug: string; description?: string; permissions: string[] }) => {
+  createRole: async (roleData: {
+    name: string;
+    slug: string;
+    description?: string;
+    permissions: string[];
+  }) => {
     const res = await apiClient.post<any>('/admin/roles', roleData);
     if (!res.success) throw new Error(res.error?.message || 'Failed to create role');
     return res.data;
   },
 
-  updateRole: async (id: string, roleData: { name?: string; description?: string; permissions?: string[] }) => {
+  updateRole: async (
+    id: string,
+    roleData: { name?: string; description?: string; permissions?: string[] },
+  ) => {
     const res = await apiClient.put<any>(`/admin/roles/${id}`, roleData);
     if (!res.success) throw new Error(res.error?.message || 'Failed to update role');
     return res.data;
@@ -320,8 +353,15 @@ export const adminService = {
     return res.data;
   },
 
-  updateUserRoleAndPermissions: async (userId: string, role: string, customPermissions?: string[]) => {
-    const res = await apiClient.put<any>(`/admin/users/${userId}/role`, { role, customPermissions });
+  updateUserRoleAndPermissions: async (
+    userId: string,
+    role: string,
+    customPermissions?: string[],
+  ) => {
+    const res = await apiClient.put<any>(`/admin/users/${userId}/role`, {
+      role,
+      customPermissions,
+    });
     if (!res.success) throw new Error(res.error?.message || 'Failed to update user role');
     return res.data;
   },

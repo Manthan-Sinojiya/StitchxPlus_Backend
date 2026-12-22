@@ -2,7 +2,11 @@ import { Request, Response, NextFunction } from 'express';
 import { adminService } from '../services/admin.service.js';
 
 export class AdminController {
-  public getDashboardStats = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public getDashboardStats = async (
+    _req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const stats = await adminService.getDashboardStats();
       res.status(200).json({ success: true, data: stats });
@@ -25,14 +29,24 @@ export class AdminController {
     }
   };
 
-  public updateOrderStatus = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public updateOrderStatus = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const { id } = req.params;
       const { status, trackingNumber } = req.body;
       const adminUser = req.user;
       const ipAddress = req.ip;
 
-      const updatedOrder = await adminService.updateOrderStatus(id, status, trackingNumber, adminUser, ipAddress);
+      const updatedOrder = await adminService.updateOrderStatus(
+        id,
+        status,
+        trackingNumber,
+        adminUser,
+        ipAddress,
+      );
       res.status(200).json({ success: true, data: updatedOrder });
     } catch (error) {
       next(error);
@@ -52,7 +66,11 @@ export class AdminController {
     }
   };
 
-  public getCustomerDetail = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public getCustomerDetail = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const { id } = req.params;
       const result = await adminService.getCustomerDetail(id);
@@ -63,7 +81,11 @@ export class AdminController {
   };
 
   // Customization Options
-  public getCustomizationGroups = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public getCustomizationGroups = async (
+    _req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const groups = await adminService.getCustomizationGroups();
       res.status(200).json({ success: true, data: groups });
@@ -72,7 +94,11 @@ export class AdminController {
     }
   };
 
-  public createCustomizationGroup = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public createCustomizationGroup = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const created = await adminService.createCustomizationGroup(req.body, req.user, req.ip);
       res.status(201).json({ success: true, data: created });
@@ -81,7 +107,11 @@ export class AdminController {
     }
   };
 
-  public updateCustomizationGroup = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public updateCustomizationGroup = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const { id } = req.params;
       const updated = await adminService.updateCustomizationGroup(id, req.body, req.user, req.ip);
@@ -91,7 +121,11 @@ export class AdminController {
     }
   };
 
-  public deleteCustomizationGroup = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public deleteCustomizationGroup = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const { id } = req.params;
       const result = await adminService.deleteCustomizationGroup(id, req.user, req.ip);
@@ -141,7 +175,11 @@ export class AdminController {
   };
 
   // Categories
-  public getCategories = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public getCategories = async (
+    _req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const categories = await adminService.getCategories();
       res.status(200).json({ success: true, data: categories });
@@ -150,7 +188,11 @@ export class AdminController {
     }
   };
 
-  public createCategory = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public createCategory = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const created = await adminService.createCategory(req.body, req.user, req.ip);
       res.status(201).json({ success: true, data: created });
@@ -159,7 +201,11 @@ export class AdminController {
     }
   };
 
-  public updateCategory = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public updateCategory = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const { id } = req.params;
       const updated = await adminService.updateCategory(id, req.body, req.user, req.ip);
@@ -169,7 +215,11 @@ export class AdminController {
     }
   };
 
-  public deleteCategory = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public deleteCategory = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const { id } = req.params;
       const result = await adminService.deleteCategory(id, req.user, req.ip);
@@ -286,7 +336,11 @@ export class AdminController {
   };
 
   // Cloudinary Upload Signature & Delete
-  public getUploadSignature = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public getUploadSignature = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const folder = (req.query.folder as string) || 'stitchx_uploads';
       const { CloudinaryService } = await import('../services/cloudinary.service.js');
@@ -298,7 +352,11 @@ export class AdminController {
     }
   };
 
-  public deleteCloudinaryAsset = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public deleteCloudinaryAsset = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const { public_id } = req.body;
       const { CloudinaryService } = await import('../services/cloudinary.service.js');
@@ -311,7 +369,11 @@ export class AdminController {
   };
 
   // Email Center
-  public sendCustomEmail = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  public sendCustomEmail = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
     try {
       const { to, broadcastTo, subject, message, templateType } = req.body;
       const { emailService } = await import('../services/email.service.js');
@@ -343,7 +405,11 @@ export class AdminController {
         sentBy: (req as any).user?.email || 'admin',
       });
 
-      res.status(200).json({ success: true, data: result, message: `Dispatched to ${result.sent} recipient(s)` });
+      res.status(200).json({
+        success: true,
+        data: result,
+        message: `Dispatched to ${result.sent} recipient(s)`,
+      });
     } catch (error) {
       next(error);
     }

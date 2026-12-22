@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import mongoose from 'mongoose';
+import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../app.js';
 import { generateAccessToken } from '../utils/auth.js';
 import { UserModel, OrderModel, AuditLogModel } from '../models/index.js';
@@ -12,16 +13,18 @@ describe('Admin API Role Security & Audit Trail Tests', () => {
   let customerId: string;
   let adminId: string;
   let testOrderId: string;
+  let mongoServer: MongoMemoryServer;
 
   beforeAll(async () => {
-    // Ensure Mongoose connection is ready
-    if (mongoose.connection.readyState === 0) {
-      const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/stitchx_test';
-      await mongoose.connect(mongoUri);
-    }
+    mongoServer = await MongoMemoryServer.create();
+    await mongoose.connect(mongoServer.getUri());
 
     // Clean up test data
-    await UserModel.deleteMany({ email: { $in: ['testcustomer_admin@example.com', 'admin_sec@example.com', 'staff_sec@example.com'] } });
+    await UserModel.deleteMany({
+      email: {
+        $in: ['testcustomer_admin@example.com', 'admin_sec@example.com', 'staff_sec@example.com'],
+      },
+    });
     await OrderModel.deleteMany({ orderNumber: /^STX-ADMIN-SEC/ });
     await AuditLogModel.deleteMany({ userEmail: 'admin_sec@example.com' });
 
@@ -107,10 +110,15 @@ describe('Admin API Role Security & Audit Trail Tests', () => {
   });
 
   afterAll(async () => {
-    await UserModel.deleteMany({ email: { $in: ['testcustomer_admin@example.com', 'admin_sec@example.com', 'staff_sec@example.com'] } });
+    await UserModel.deleteMany({
+      email: {
+        $in: ['testcustomer_admin@example.com', 'admin_sec@example.com', 'staff_sec@example.com'],
+      },
+    });
     await OrderModel.deleteMany({ orderNumber: /^STX-ADMIN-SEC/ });
     await AuditLogModel.deleteMany({ userEmail: 'admin_sec@example.com' });
-    await mongoose.connection.close();
+    await mongoose.disconnect();
+    await mongoServer.stop();
   });
 
   describe('Unauthenticated & Customer Access Security (401 & 403 Forbidden)', () => {
@@ -198,7 +206,10 @@ describe('Admin API Role Security & Audit Trail Tests', () => {
       expect(res.body.data.trackingNumber).toBe('TRK-998877');
 
       // Verify AuditLog entry was created
-      const auditLog = await AuditLogModel.findOne({ entityId: testOrderId, action: 'ORDER_STATUS_UPDATE' });
+      const auditLog = await AuditLogModel.findOne({
+        entityId: testOrderId,
+        action: 'ORDER_STATUS_UPDATE',
+      });
       expect(auditLog).not.toBeNull();
       expect(auditLog?.userName).toBe('Super Admin');
     });

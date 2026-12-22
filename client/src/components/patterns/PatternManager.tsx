@@ -1,14 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import {
-  Ruler,
-  Plus,
-  Star,
-  Copy,
-  Edit3,
-  Trash2,
-  Sparkles,
-} from 'lucide-react';
+import { Ruler, Plus, Star, Copy, Edit3, Trash2, Sparkles } from 'lucide-react';
 import { Button, Badge, Card, useToast } from '../ui';
 import { MeasurementProfile } from '@stitchx/shared';
 import { patternService } from '../../services/patternService';
@@ -177,27 +169,27 @@ export function PatternManager() {
               <div className="grid grid-cols-3 gap-2 text-xs bg-navy-50/50 p-3 rounded-2xl">
                 <div>
                   <span className="text-navy-400 text-[10px] block">Chest</span>
-                  <span className="font-bold text-navy-900">{p.chest}"</span>
+                  <span className="font-bold text-navy-900">{p.chest}&quot;</span>
                 </div>
                 <div>
                   <span className="text-navy-400 text-[10px] block">Waist</span>
-                  <span className="font-bold text-navy-900">{p.waist}"</span>
+                  <span className="font-bold text-navy-900">{p.waist}&quot;</span>
                 </div>
                 <div>
                   <span className="text-navy-400 text-[10px] block">Inseam</span>
-                  <span className="font-bold text-navy-900">{p.inseam}"</span>
+                  <span className="font-bold text-navy-900">{p.inseam}&quot;</span>
                 </div>
                 <div>
                   <span className="text-navy-400 text-[10px] block">Sleeve</span>
-                  <span className="font-bold text-navy-900">{p.sleeve}"</span>
+                  <span className="font-bold text-navy-900">{p.sleeve}&quot;</span>
                 </div>
                 <div>
                   <span className="text-navy-400 text-[10px] block">Shoulder</span>
-                  <span className="font-bold text-navy-900">{p.shoulder}"</span>
+                  <span className="font-bold text-navy-900">{p.shoulder}&quot;</span>
                 </div>
                 <div>
                   <span className="text-navy-400 text-[10px] block">Jacket Lgth</span>
-                  <span className="font-bold text-navy-900">{p.jacketLength}"</span>
+                  <span className="font-bold text-navy-900">{p.jacketLength}&quot;</span>
                 </div>
               </div>
 

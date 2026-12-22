@@ -65,7 +65,10 @@ export function ProfileSection() {
       setSaving(true);
       const updated = await userService.updateProfile(data);
       if (user) {
-        setAuth({ ...user, name: updated.name, phone: updated.phone }, useAuthStore.getState().accessToken || '');
+        setAuth(
+          { ...user, name: updated.name, phone: updated.phone },
+          useAuthStore.getState().accessToken || '',
+        );
       }
       toast('success', 'Profile Updated', 'Your personal details have been updated successfully.');
       setIsEditing(false);
@@ -97,7 +100,9 @@ export function ProfileSection() {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-lg font-serif font-bold text-navy-900">Personal Details</h3>
-            <p className="text-xs text-navy-600">Manage your profile information and contact details.</p>
+            <p className="text-xs text-navy-600">
+              Manage your profile information and contact details.
+            </p>
           </div>
           {!isEditing && (
             <Button
@@ -112,7 +117,10 @@ export function ProfileSection() {
         </div>
 
         {isEditing ? (
-          <form onSubmit={handleSubmit(onSubmit)} className="p-6 bg-cream-50/50 border border-navy-100 rounded-2xl space-y-4">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="p-6 bg-cream-50/50 border border-navy-100 rounded-2xl space-y-4"
+          >
             <Input
               label="Full Name"
               {...register('name')}
@@ -131,7 +139,13 @@ export function ProfileSection() {
             />
 
             <div className="flex items-center gap-3 pt-2">
-              <Button type="submit" variant="gold" size="sm" isLoading={saving} leftIcon={<Check className="w-4 h-4" />}>
+              <Button
+                type="submit"
+                variant="gold"
+                size="sm"
+                isLoading={saving}
+                leftIcon={<Check className="w-4 h-4" />}
+              >
                 Save Profile
               </Button>
               <Button type="button" variant="ghost" size="sm" onClick={() => setIsEditing(false)}>
@@ -198,7 +212,10 @@ export function ProfileSection() {
         </div>
 
         {isChangingPassword && (
-          <form onSubmit={handleSubmitPassword(onPasswordSubmit)} className="p-6 bg-cream-50/50 border border-navy-100 rounded-2xl space-y-4">
+          <form
+            onSubmit={handleSubmitPassword(onPasswordSubmit)}
+            className="p-6 bg-cream-50/50 border border-navy-100 rounded-2xl space-y-4"
+          >
             <Input
               label="Current Password"
               type="password"
@@ -227,7 +244,13 @@ export function ProfileSection() {
             />
 
             <div className="flex items-center gap-3 pt-2">
-              <Button type="submit" variant="gold" size="sm" isLoading={savingPassword} leftIcon={<Check className="w-4 h-4" />}>
+              <Button
+                type="submit"
+                variant="gold"
+                size="sm"
+                isLoading={savingPassword}
+                leftIcon={<Check className="w-4 h-4" />}
+              >
                 Save New Password
               </Button>
               <Button

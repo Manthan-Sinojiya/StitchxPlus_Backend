@@ -30,14 +30,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] rounded-xl tracking-wide';
 
     const variants = {
-      primary: 'bg-charcoal-900 hover:bg-charcoal-800 text-white shadow-card focus:ring-2 focus:ring-charcoal-900/30',
+      primary:
+        'bg-charcoal-900 hover:bg-charcoal-800 text-white shadow-card focus:ring-2 focus:ring-charcoal-900/30',
       navy: 'bg-charcoal-900 hover:bg-charcoal-800 text-white shadow-card focus:ring-2 focus:ring-charcoal-900/30',
-      accent: 'bg-bronze-500 hover:bg-bronze-600 text-white font-semibold shadow-bronze focus:ring-2 focus:ring-bronze-500/40',
+      accent:
+        'bg-bronze-500 hover:bg-bronze-600 text-white font-semibold shadow-bronze focus:ring-2 focus:ring-bronze-500/40',
       gold: 'bg-bronze-500 hover:bg-bronze-600 text-white font-semibold shadow-bronze focus:ring-2 focus:ring-bronze-500/40',
       outline:
         'border border-charcoal-900/80 text-charcoal-900 hover:bg-charcoal-900 hover:text-white bg-transparent font-medium transition-colors',
       ghost: 'text-charcoal-700 hover:bg-cream-100 hover:text-charcoal-950 bg-transparent',
-      danger: 'bg-rose-600 hover:bg-rose-700 text-white focus:ring-2 focus:ring-rose-500/30 shadow-sm',
+      danger:
+        'bg-rose-600 hover:bg-rose-700 text-white focus:ring-2 focus:ring-rose-500/30 shadow-sm',
     };
 
     const sizes = {

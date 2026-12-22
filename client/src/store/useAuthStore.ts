@@ -55,4 +55,3 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
   setLoading: (isLoading: boolean) => set({ isLoading }),
 }));
-

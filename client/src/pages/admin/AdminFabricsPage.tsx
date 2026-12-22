@@ -1,6 +1,26 @@
 import { useState, useEffect } from 'react';
-import { Plus, Search, Edit2, Trash2, Scissors, Check, X, ArrowLeft, Save, Sparkles, Globe } from 'lucide-react';
-import { Button, Input, Select, ImageUploader, useToast, Loader, Pagination } from '../../components/ui';
+import {
+  Plus,
+  Search,
+  Edit2,
+  Trash2,
+  Scissors,
+  Check,
+  X,
+  ArrowLeft,
+  Save,
+  Sparkles,
+  Globe,
+} from 'lucide-react';
+import {
+  Button,
+  Input,
+  Select,
+  ImageUploader,
+  useToast,
+  Loader,
+  Pagination,
+} from '../../components/ui';
 import { adminService } from '../../services/adminService';
 import { Fabric } from '@stitchx/shared';
 
@@ -168,7 +188,9 @@ export function AdminFabricsPage() {
                 <Scissors className="w-5 h-5 text-amber-600" />
                 {editingFabric ? `Edit Fabric: ${formData.name}` : 'Add Luxury Fabric'}
               </h2>
-              <p className="text-xs text-slate-500">Configure textile composition, origin, weight & swatches</p>
+              <p className="text-xs text-slate-500">
+                Configure textile composition, origin, weight & swatches
+              </p>
             </div>
           </div>
 
@@ -176,14 +198,23 @@ export function AdminFabricsPage() {
             <Button variant="ghost" size="sm" onClick={() => setViewMode('list')}>
               Cancel
             </Button>
-            <Button variant="gold" size="sm" isLoading={submitting} onClick={handleSave} leftIcon={<Save className="w-4 h-4" />}>
+            <Button
+              variant="gold"
+              size="sm"
+              isLoading={submitting}
+              onClick={handleSave}
+              leftIcon={<Save className="w-4 h-4" />}
+            >
               Save Fabric
             </Button>
           </div>
         </div>
 
         {/* Editor Form Card */}
-        <form onSubmit={handleSave} className="bg-white rounded-2xl border border-slate-200/80 p-8 space-y-6 shadow-xs">
+        <form
+          onSubmit={handleSave}
+          className="bg-white rounded-2xl border border-slate-200/80 p-8 space-y-6 shadow-xs"
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Input
               label="Fabric Name *"
@@ -215,7 +246,9 @@ export function AdminFabricsPage() {
               label="Weight (g/m²)"
               type="number"
               value={formData.weight}
-              onChange={(e) => setFormData({ ...formData, weight: parseInt(e.target.value, 10) || 0 })}
+              onChange={(e) =>
+                setFormData({ ...formData, weight: parseInt(e.target.value, 10) || 0 })
+              }
             />
 
             <Input
@@ -259,7 +292,9 @@ export function AdminFabricsPage() {
               label="Price Surcharge ($ USD)"
               type="number"
               value={formData.priceAdjustment}
-              onChange={(e) => setFormData({ ...formData, priceAdjustment: parseFloat(e.target.value) || 0 })}
+              onChange={(e) =>
+                setFormData({ ...formData, priceAdjustment: parseFloat(e.target.value) || 0 })
+              }
             />
           </div>
 
@@ -272,7 +307,9 @@ export function AdminFabricsPage() {
             <ImageUploader
               label="High-Res Textile Swatch Image"
               value={{ url: formData.swatchImage, altText: formData.swatchAlt }}
-              onChange={(res) => setFormData({ ...formData, swatchImage: res.url, swatchAlt: res.altText })}
+              onChange={(res) =>
+                setFormData({ ...formData, swatchImage: res.url, swatchAlt: res.altText })
+              }
               folder="stitchx_fabrics"
             />
           </div>
@@ -299,8 +336,12 @@ export function AdminFabricsPage() {
               className="w-5 h-5 text-amber-600 rounded"
             />
             <div>
-              <span className="font-bold text-xs text-slate-900 block">Fabric Available for Bespoke Orders</span>
-              <span className="text-[11px] text-slate-500">Allow customers to choose this fabric in the 3D Customizer.</span>
+              <span className="font-bold text-xs text-slate-900 block">
+                Fabric Available for Bespoke Orders
+              </span>
+              <span className="text-[11px] text-slate-500">
+                Allow customers to choose this fabric in the 3D Customizer.
+              </span>
             </div>
           </label>
 
@@ -308,7 +349,13 @@ export function AdminFabricsPage() {
             <Button type="button" variant="ghost" size="sm" onClick={() => setViewMode('list')}>
               Cancel
             </Button>
-            <Button type="submit" variant="gold" size="sm" isLoading={submitting} leftIcon={<Save className="w-4 h-4" />}>
+            <Button
+              type="submit"
+              variant="gold"
+              size="sm"
+              isLoading={submitting}
+              leftIcon={<Save className="w-4 h-4" />}
+            >
               Save Fabric
             </Button>
           </div>
@@ -328,7 +375,8 @@ export function AdminFabricsPage() {
             Luxury Fabric & Swatch Repository
           </h2>
           <p className="text-xs text-slate-500">
-            Manage premium textiles from Biella & Huddersfield, weights, compositions & pricing surcharges.
+            Manage premium textiles from Biella & Huddersfield, weights, compositions & pricing
+            surcharges.
           </p>
         </div>
         <button
@@ -382,7 +430,7 @@ export function AdminFabricsPage() {
                     return (
                       <tr key={id} className="hover:bg-slate-50/80 transition-colors">
                         <td className="py-3.5 px-4 flex items-center gap-3">
-                        {f.swatchImage ? (
+                          {f.swatchImage ? (
                             <img
                               src={f.swatchImage}
                               alt={f.name}
@@ -402,11 +450,15 @@ export function AdminFabricsPage() {
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="font-mono font-bold text-slate-900 block">{f.code}</span>
-                          <span className="text-[11px] text-slate-500 font-medium">{f.origin || 'Imported'}</span>
+                          <span className="text-[11px] text-slate-500 font-medium">
+                            {f.origin || 'Imported'}
+                          </span>
                         </td>
                         <td className="py-3.5 px-4 text-slate-800">
                           <span className="font-semibold block">{f.composition}</span>
-                          <span className="text-[11px] text-slate-500 font-mono">{f.weight ? `${f.weight}g/m²` : 'Super 130s'}</span>
+                          <span className="text-[11px] text-slate-500 font-mono">
+                            {f.weight ? `${f.weight}g/m²` : 'Super 130s'}
+                          </span>
                         </td>
                         <td className="py-3.5 px-4 font-bold text-amber-800">
                           {f.priceAdjustment && f.priceAdjustment > 0
@@ -459,7 +511,8 @@ export function AdminFabricsPage() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white border border-slate-200/80 rounded-2xl text-xs text-slate-600 mt-4 shadow-2xs">
               <span className="font-medium">
                 Showing {Math.min((currentPage - 1) * itemsPerPage + 1, filteredFabrics.length)} to{' '}
-                {Math.min(currentPage * itemsPerPage, filteredFabrics.length)} of {filteredFabrics.length} fabrics
+                {Math.min(currentPage * itemsPerPage, filteredFabrics.length)} of{' '}
+                {filteredFabrics.length} fabrics
               </span>
               <Pagination
                 currentPage={currentPage}

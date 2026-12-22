@@ -3,7 +3,12 @@ import { BlogPost } from '@stitchx/shared';
 
 export const blogService = {
   // Get all blogs (public)
-  getBlogs: async (params?: { category?: string; search?: string; tag?: string; isPublished?: boolean }): Promise<BlogPost[]> => {
+  getBlogs: async (params?: {
+    category?: string;
+    search?: string;
+    tag?: string;
+    isPublished?: boolean;
+  }): Promise<BlogPost[]> => {
     const query = new URLSearchParams();
     if (params?.category) query.append('category', params.category);
     if (params?.search) query.append('search', params.search);

@@ -7,8 +7,7 @@ const cartService = new CartService();
 
 function getOwnerIds(req: Request, res: Response): { userId?: string; sessionId: string } {
   const userId = req.user?.userId;
-  let sessionId =
-    (req.headers['x-session-id'] as string) || req.cookies?.sessionId;
+  let sessionId = (req.headers['x-session-id'] as string) || req.cookies?.sessionId;
 
   if (!userId && !sessionId) {
     sessionId = `guest_${randomUUID()}`;
@@ -24,11 +23,7 @@ function getOwnerIds(req: Request, res: Response): { userId?: string; sessionId:
   return { userId, sessionId: sessionId || `guest_${randomUUID()}` };
 }
 
-export async function getCart(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function getCart(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { userId, sessionId } = getOwnerIds(req, res);
     const cart = await cartService.getCart(userId, sessionId);
@@ -38,11 +33,7 @@ export async function getCart(
   }
 }
 
-export async function addItem(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function addItem(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { userId, sessionId } = getOwnerIds(req, res);
     const cart = await cartService.addItem(userId, sessionId, req.body);
@@ -52,11 +43,7 @@ export async function addItem(
   }
 }
 
-export async function updateItem(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function updateItem(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { userId, sessionId } = getOwnerIds(req, res);
     const { id } = req.params;
@@ -67,11 +54,7 @@ export async function updateItem(
   }
 }
 
-export async function removeItem(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function removeItem(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { userId, sessionId } = getOwnerIds(req, res);
     const { id } = req.params;
@@ -82,11 +65,7 @@ export async function removeItem(
   }
 }
 
-export async function applyCoupon(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function applyCoupon(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { userId, sessionId } = getOwnerIds(req, res);
     const { code } = req.body;
@@ -97,11 +76,7 @@ export async function applyCoupon(
   }
 }
 
-export async function removeCoupon(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function removeCoupon(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { userId, sessionId } = getOwnerIds(req, res);
     const cart = await cartService.removeCoupon(userId, sessionId);
@@ -111,15 +86,10 @@ export async function removeCoupon(
   }
 }
 
-export async function mergeCart(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
+export async function mergeCart(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const userId = req.user?.userId;
-    const guestSessionId =
-      (req.headers['x-session-id'] as string) || req.cookies?.sessionId;
+    const guestSessionId = (req.headers['x-session-id'] as string) || req.cookies?.sessionId;
 
     if (!userId) {
       sendSuccess(res, null, 'No logged in user for cart merge');

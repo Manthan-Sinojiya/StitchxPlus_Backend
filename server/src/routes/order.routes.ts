@@ -8,7 +8,13 @@ import { checkoutRateLimiter } from '../middlewares/rateLimiter.js';
 const router = Router();
 const controller = new OrderController();
 
-router.post('/', checkoutRateLimiter, authenticateOptional, validateRequest(createOrderSchema), controller.createOrder);
+router.post(
+  '/',
+  checkoutRateLimiter,
+  authenticateOptional,
+  validateRequest(createOrderSchema),
+  controller.createOrder,
+);
 router.get('/my-orders', authenticate, controller.getUserOrders);
 router.get('/:id/invoice', authenticateOptional, controller.getInvoice);
 router.get('/:id', authenticateOptional, controller.getOrderById);

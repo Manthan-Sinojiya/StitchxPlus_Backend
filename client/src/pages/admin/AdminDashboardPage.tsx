@@ -42,7 +42,9 @@ export function AdminDashboardPage() {
       {/* Header Banner */}
       <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl 3xl:text-2xl font-serif font-bold text-slate-900">Dashboard Intelligence</h2>
+          <h2 className="text-xl 3xl:text-2xl font-serif font-bold text-slate-900">
+            Dashboard Intelligence
+          </h2>
           <p className="text-xs text-slate-500 mt-1">
             Real-time revenue monitoring, custom tailoring orders pipeline, and inventory status.
           </p>
@@ -101,7 +103,9 @@ export function AdminDashboardPage() {
               <Clock className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-2xl font-serif font-bold text-slate-900">{stats?.pendingOrdersCount || 0}</p>
+          <p className="text-2xl font-serif font-bold text-slate-900">
+            {stats?.pendingOrdersCount || 0}
+          </p>
           <span className="text-[11px] text-amber-700 font-semibold">Active Tailoring Queue</span>
         </div>
 
@@ -115,8 +119,12 @@ export function AdminDashboardPage() {
               <AlertTriangle className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-2xl font-serif font-bold text-slate-900">{stats?.lowStockProductsCount || 0}</p>
-          <span className="text-[11px] text-red-600 font-semibold">Inventory Threshold Warnings</span>
+          <p className="text-2xl font-serif font-bold text-slate-900">
+            {stats?.lowStockProductsCount || 0}
+          </p>
+          <span className="text-[11px] text-red-600 font-semibold">
+            Inventory Threshold Warnings
+          </span>
         </div>
       </div>
 
@@ -181,7 +189,9 @@ export function AdminDashboardPage() {
       <div className="p-4 sm:p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-lg font-serif font-bold text-slate-900">Recent Customer Commissions</h3>
+            <h3 className="text-lg font-serif font-bold text-slate-900">
+              Recent Customer Commissions
+            </h3>
             <p className="text-xs text-slate-500">Latest tailor-made orders needing processing.</p>
           </div>
           <Link
@@ -206,7 +216,10 @@ export function AdminDashboardPage() {
             <tbody className="divide-y divide-slate-200/70 bg-white">
               {stats?.recentOrders && stats.recentOrders.length > 0 ? (
                 stats.recentOrders.map((order: any) => (
-                  <tr key={order._id || order.id} className="hover:bg-slate-50/80 transition-colors">
+                  <tr
+                    key={order._id || order.id}
+                    className="hover:bg-slate-50/80 transition-colors"
+                  >
                     <td className="py-3.5 px-4 font-mono font-bold text-slate-900">
                       {order.orderNumber}
                     </td>

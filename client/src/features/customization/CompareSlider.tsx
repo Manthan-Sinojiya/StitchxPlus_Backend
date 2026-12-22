@@ -114,7 +114,9 @@ export const CompareSlider: React.FC<CompareSliderProps> = ({
         {/* 2. Top Layer: Customized Suit Outfit Preview (Left Side Clipped) */}
         <div
           className="absolute inset-0 overflow-hidden transition-all duration-75"
-          style={{ clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)` }}
+          style={{
+            clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)`,
+          }}
         >
           <div className="relative w-full h-full">
             <img

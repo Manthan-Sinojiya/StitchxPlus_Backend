@@ -123,7 +123,10 @@ export const BlogDetailPage: React.FC = () => {
           {/* Article Header */}
           <header className="space-y-5">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge variant="gold" className="px-3.5 py-1 text-xs uppercase tracking-wider font-semibold">
+              <Badge
+                variant="gold"
+                className="px-3.5 py-1 text-xs uppercase tracking-wider font-semibold"
+              >
                 {blog.category || 'Style & Heritage'}
               </Badge>
               <div className="flex items-center gap-1.5 text-xs text-charcoal-500 font-medium">
@@ -135,10 +138,10 @@ export const BlogDetailPage: React.FC = () => {
                 <span>
                   {blog.publishedAt
                     ? new Date(blog.publishedAt).toLocaleDateString('en-US', {
-                      month: 'long',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })
+                        month: 'long',
+                        day: 'numeric',
+                        year: 'numeric',
+                      })
                     : 'Published'}
                 </span>
               </div>
@@ -150,7 +153,7 @@ export const BlogDetailPage: React.FC = () => {
 
             {blog.excerpt && (
               <p className="text-lg sm:text-xl text-charcoal-600 font-serif italic leading-relaxed pt-1">
-                "{blog.excerpt}"
+                &quot;{blog.excerpt}&quot;
               </p>
             )}
 
@@ -160,8 +163,12 @@ export const BlogDetailPage: React.FC = () => {
                 {(blog.author || 'A')[0]}
               </div>
               <div>
-                <p className="text-sm font-bold text-charcoal-950">{blog.author || 'Stitchx Plus Atelier'}</p>
-                <p className="text-xs text-bronze-700 font-medium">Master Bespoke Contributor & Atelier Craftsman</p>
+                <p className="text-sm font-bold text-charcoal-950">
+                  {blog.author || 'Stitchx Plus Atelier'}
+                </p>
+                <p className="text-xs text-bronze-700 font-medium">
+                  Master Bespoke Contributor & Atelier Craftsman
+                </p>
               </div>
             </div>
           </header>
@@ -209,7 +216,8 @@ export const BlogDetailPage: React.FC = () => {
                   Written by {blog.author || 'Stitchx Plus Atelier'}
                 </h4>
                 <p className="text-xs text-charcoal-600 leading-relaxed">
-                  Crafting bespoke menswear narratives and masterclass guides on sartorial precision, Neapolitan pattern engineering, and luxury fabrics.
+                  Crafting bespoke menswear narratives and masterclass guides on sartorial
+                  precision, Neapolitan pattern engineering, and luxury fabrics.
                 </p>
               </div>
             </div>
@@ -222,7 +230,10 @@ export const BlogDetailPage: React.FC = () => {
                 <h3 className="text-2xl font-serif font-bold text-charcoal-950">
                   More Articles from the Atelier
                 </h3>
-                <Link to="/blog" className="text-xs font-bold text-bronze-700 hover:text-bronze-800 flex items-center gap-1">
+                <Link
+                  to="/blog"
+                  className="text-xs font-bold text-bronze-700 hover:text-bronze-800 flex items-center gap-1"
+                >
                   View All Journal Stories &rarr;
                 </Link>
               </div>

@@ -73,7 +73,9 @@ export const authorize = (...allowedRoles: UserRole[]) => {
     }
 
     if (!upperAllowed.includes(userRole)) {
-      return next(new AppError(`Forbidden. Access requires one of: ${allowedRoles.join(', ')}`, 403));
+      return next(
+        new AppError(`Forbidden. Access requires one of: ${allowedRoles.join(', ')}`, 403),
+      );
     }
 
     next();
@@ -104,24 +106,34 @@ export const requirePermission = (permission: string) => {
       }
 
       const normalizedPermission = permission.toLowerCase().replace(/-/g, '_');
-      const userPermissions = (user.customPermissions || []).map((p: string) => p.toLowerCase().replace(/-/g, '_'));
+      const userPermissions = (user.customPermissions || []).map((p: string) =>
+        p.toLowerCase().replace(/-/g, '_'),
+      );
 
       if (userPermissions.includes(normalizedPermission)) {
         return next();
       }
 
-      const roleSlug = (user.role || '').toLowerCase().trim().replace(/[^a-z0-9_]/g, '_');
+      const roleSlug = (user.role || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9_]/g, '_');
       const roleDoc = await RoleModel.findOne({ slug: roleSlug }).exec();
 
       if (roleDoc) {
-        const rolePermissions = (roleDoc.permissions || []).map((p: string) => p.toLowerCase().replace(/-/g, '_'));
+        const rolePermissions = (roleDoc.permissions || []).map((p: string) =>
+          p.toLowerCase().replace(/-/g, '_'),
+        );
         if (rolePermissions.includes(normalizedPermission)) {
           return next();
         }
       }
 
       // Default baseline permissions for standard STAFF role
-      if (userRole === 'STAFF' && ['orders', 'customers', 'emails'].includes(normalizedPermission)) {
+      if (
+        userRole === 'STAFF' &&
+        ['orders', 'customers', 'emails'].includes(normalizedPermission)
+      ) {
         return next();
       }
 
@@ -136,4 +148,3 @@ export const requirePermission = (permission: string) => {
     }
   };
 };
-

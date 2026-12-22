@@ -194,7 +194,10 @@ export async function apiClient<T>(
   }
 }
 
-apiClient.get = async function <T>(endpoint: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
+apiClient.get = async function <T>(
+  endpoint: string,
+  options: RequestInit = {},
+): Promise<ApiResponse<T>> {
   return apiClient<T>(endpoint, { ...options, method: 'GET' });
 };
 

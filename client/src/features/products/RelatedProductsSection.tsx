@@ -27,7 +27,10 @@ export function RelatedProductsSection({ currentProductIdOrSlug }: RelatedProduc
         <div className="h-8 w-64 bg-navy-100 rounded-lg animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="space-y-3 bg-white p-4 rounded-2xl border border-navy-100 shadow-card">
+            <div
+              key={i}
+              className="space-y-3 bg-white p-4 rounded-2xl border border-navy-100 shadow-card"
+            >
               <div className="aspect-[4/5] bg-navy-100 rounded-xl animate-pulse" />
               <div className="h-4 w-3/4 bg-navy-100 rounded animate-pulse" />
               <div className="h-4 w-1/2 bg-navy-100 rounded animate-pulse" />
@@ -85,15 +88,14 @@ export function RelatedProductsSection({ currentProductIdOrSlug }: RelatedProduc
       >
         {relatedProducts.map((prod) => {
           const categoryName =
-            typeof prod.category === 'object' && prod.category
-              ? prod.category.name
-              : 'Suiting';
+            typeof prod.category === 'object' && prod.category ? prod.category.name : 'Suiting';
 
           const primaryImage =
             prod.images && prod.images.length > 0
               ? typeof prod.images[0] === 'string'
                 ? prod.images[0]
-                : (prod.images[0] as any).url || 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80'
+                : (prod.images[0] as any).url ||
+                  'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80'
               : 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80';
 
           return (
@@ -101,7 +103,10 @@ export function RelatedProductsSection({ currentProductIdOrSlug }: RelatedProduc
               key={prod.id || (prod as any)._id}
               className="min-w-[260px] sm:min-w-[280px] max-w-[300px] flex-shrink-0 snap-start bg-white border border-navy-100 rounded-3xl overflow-hidden shadow-card hover:shadow-xl transition-all duration-300 group flex flex-col justify-between"
             >
-              <Link to={`/products/${prod.slug}`} className="block relative aspect-[4/5] bg-navy-900 overflow-hidden">
+              <Link
+                to={`/products/${prod.slug}`}
+                className="block relative aspect-[4/5] bg-navy-900 overflow-hidden"
+              >
                 <img
                   src={primaryImage}
                   alt={prod.name}
@@ -126,9 +131,7 @@ export function RelatedProductsSection({ currentProductIdOrSlug }: RelatedProduc
                   <h3 className="font-heading font-bold text-navy-900 group-hover:text-gold-600 transition-colors line-clamp-1">
                     {prod.name}
                   </h3>
-                  <p className="text-xs text-navy-500 line-clamp-2 mt-1">
-                    {prod.description}
-                  </p>
+                  <p className="text-xs text-navy-500 line-clamp-2 mt-1">{prod.description}</p>
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-navy-100">
@@ -136,7 +139,11 @@ export function RelatedProductsSection({ currentProductIdOrSlug }: RelatedProduc
                     ${prod.basePrice.toLocaleString()}
                   </span>
                   <Link to={`/products/${prod.slug}`}>
-                    <Button variant="ghost" size="sm" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      rightIcon={<ArrowRight className="w-4 h-4" />}
+                    >
                       View
                     </Button>
                   </Link>

@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { Upload, Link as LinkIcon, Image as ImageIcon, Trash2, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
+import {
+  Upload,
+  Link as LinkIcon,
+  Image as ImageIcon,
+  Trash2,
+  CheckCircle2,
+  Loader2,
+  Sparkles,
+} from 'lucide-react';
 import { adminService } from '../../services/adminService';
 
 export interface ImageValue {
@@ -72,7 +80,8 @@ export function ImageUploader({
             const data = await res.json();
             if (data.secure_url) {
               const uploadedUrl = data.secure_url;
-              const generatedAlt = altText || file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
+              const generatedAlt =
+                altText || file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
               setUrlInput(uploadedUrl);
               setAltText(generatedAlt);
               onChange({ url: uploadedUrl, altText: generatedAlt });
@@ -119,7 +128,11 @@ export function ImageUploader({
         {urlInput ? (
           <div className="flex items-center gap-3 p-2 bg-white rounded-xl border border-slate-200">
             <div className="w-16 h-16 rounded-lg overflow-hidden bg-slate-100 shrink-0 border border-slate-200 relative group">
-              <img src={urlInput} alt={altText || 'Uploaded asset'} className="w-full h-full object-cover" />
+              <img
+                src={urlInput}
+                alt={altText || 'Uploaded asset'}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">

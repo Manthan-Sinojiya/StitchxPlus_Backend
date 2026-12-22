@@ -30,16 +30,56 @@ router.patch('/categories/:id', requirePermission('categories'), adminController
 router.delete('/categories/:id', requirePermission('categories'), adminController.deleteCategory);
 
 // Customization options management (mapped to both /customizations and /customization-options)
-router.get('/customizations', requirePermission('customizations'), adminController.getCustomizationGroups);
-router.get('/customization-options', requirePermission('customizations'), adminController.getCustomizationGroups);
-router.post('/customizations', requirePermission('customizations'), adminController.createCustomizationGroup);
-router.post('/customization-options', requirePermission('customizations'), adminController.createCustomizationGroup);
-router.put('/customizations/:id', requirePermission('customizations'), adminController.updateCustomizationGroup);
-router.put('/customization-options/:id', requirePermission('customizations'), adminController.updateCustomizationGroup);
-router.patch('/customizations/:id', requirePermission('customizations'), adminController.updateCustomizationGroup);
-router.patch('/customization-options/:id', requirePermission('customizations'), adminController.updateCustomizationGroup);
-router.delete('/customizations/:id', requirePermission('customizations'), adminController.deleteCustomizationGroup);
-router.delete('/customization-options/:id', requirePermission('customizations'), adminController.deleteCustomizationGroup);
+router.get(
+  '/customizations',
+  requirePermission('customizations'),
+  adminController.getCustomizationGroups,
+);
+router.get(
+  '/customization-options',
+  requirePermission('customizations'),
+  adminController.getCustomizationGroups,
+);
+router.post(
+  '/customizations',
+  requirePermission('customizations'),
+  adminController.createCustomizationGroup,
+);
+router.post(
+  '/customization-options',
+  requirePermission('customizations'),
+  adminController.createCustomizationGroup,
+);
+router.put(
+  '/customizations/:id',
+  requirePermission('customizations'),
+  adminController.updateCustomizationGroup,
+);
+router.put(
+  '/customization-options/:id',
+  requirePermission('customizations'),
+  adminController.updateCustomizationGroup,
+);
+router.patch(
+  '/customizations/:id',
+  requirePermission('customizations'),
+  adminController.updateCustomizationGroup,
+);
+router.patch(
+  '/customization-options/:id',
+  requirePermission('customizations'),
+  adminController.updateCustomizationGroup,
+);
+router.delete(
+  '/customizations/:id',
+  requirePermission('customizations'),
+  adminController.deleteCustomizationGroup,
+);
+router.delete(
+  '/customization-options/:id',
+  requirePermission('customizations'),
+  adminController.deleteCustomizationGroup,
+);
 
 // Coupon management
 router.get('/coupons', requirePermission('coupons'), adminController.getCoupons);
@@ -73,7 +113,12 @@ router.get('/cloudinary-signature', adminController.getUploadSignature);
 router.post('/cloudinary-delete', adminController.deleteCloudinaryAsset);
 
 // Email Center
-router.post('/emails/send', emailRateLimiter, requirePermission('emails'), adminController.sendCustomEmail);
+router.post(
+  '/emails/send',
+  emailRateLimiter,
+  requirePermission('emails'),
+  adminController.sendCustomEmail,
+);
 router.get('/emails/logs', requirePermission('emails'), adminController.getEmailLogs);
 
 // User Role & Permissions Management

@@ -31,16 +31,19 @@ export function CMSPageDetailView() {
               const all = Array.isArray(prodRes.data.products)
                 ? prodRes.data.products
                 : Array.isArray(prodRes.data)
-                ? (prodRes.data as any)
-                : [];
-              const matched = all.filter((p: any) =>
-                data.selectedProducts!.includes(p.id) ||
-                data.selectedProducts!.includes(p._id) ||
-                data.selectedProducts!.includes(p.slug),
+                  ? (prodRes.data as any)
+                  : [];
+              const matched = all.filter(
+                (p: any) =>
+                  data.selectedProducts!.includes(p.id) ||
+                  data.selectedProducts!.includes(p._id) ||
+                  data.selectedProducts!.includes(p.slug),
               );
               setDisplayedProducts(matched);
             }
-          } catch (_e) {}
+          } catch (_e) {
+            // Keep displayed products empty if product fetch fails
+          }
         }
       })
       .catch((err) => {
@@ -72,7 +75,8 @@ export function CMSPageDetailView() {
         </div>
         <h1 className="text-3xl font-bold font-heading text-navy-900">Page Not Found</h1>
         <p className="text-navy-600 text-sm max-w-md mx-auto">
-          {error || 'The publication or policy page you are attempting to view could not be retrieved.'}
+          {error ||
+            'The publication or policy page you are attempting to view could not be retrieved.'}
         </p>
         <Link to="/">
           <Button variant="navy" leftIcon={<ArrowLeft className="w-4 h-4" />}>
@@ -112,7 +116,14 @@ export function CMSPageDetailView() {
           {page.updatedAt && (
             <div className="flex items-center gap-2 text-xs text-charcoal-500 font-mono">
               <Clock className="w-3.5 h-3.5 text-bronze-600" />
-              <span>Updated {new Date(page.updatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+              <span>
+                Updated{' '}
+                {new Date(page.updatedAt).toLocaleDateString('en-US', {
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
+              </span>
             </div>
           )}
         </div>
@@ -145,16 +156,23 @@ export function CMSPageDetailView() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 3xl:grid-cols-4 gap-6">
             {displayedProducts.map((product) => {
-              const rawImg = Array.isArray(product.images) && product.images.length > 0 ? product.images[0] : null;
+              const rawImg =
+                Array.isArray(product.images) && product.images.length > 0
+                  ? product.images[0]
+                  : null;
               const primaryImage =
                 typeof rawImg === 'string'
                   ? rawImg
                   : typeof rawImg === 'object' && rawImg !== null
-                  ? (rawImg as any).url || ''
-                  : 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80';
+                    ? (rawImg as any).url || ''
+                    : 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80';
 
               return (
-                <Card key={product.id || (product as any)._id} hoverable className="flex flex-col justify-between border-charcoal-200/70 group">
+                <Card
+                  key={product.id || (product as any)._id}
+                  hoverable
+                  className="flex flex-col justify-between border-charcoal-200/70 group"
+                >
                   <div>
                     <div className="h-64 bg-charcoal-950 relative overflow-hidden flex flex-col justify-between p-5 text-white">
                       <img
@@ -191,7 +209,10 @@ export function CMSPageDetailView() {
                   </div>
 
                   <CardFooter className="gap-2 pt-0">
-                    <Link to={`/product/${product.slug || product.id || (product as any)._id}`} className="w-full">
+                    <Link
+                      to={`/product/${product.slug || product.id || (product as any)._id}`}
+                      className="w-full"
+                    >
                       <Button variant="outline" fullWidth size="sm">
                         View Details
                       </Button>
